@@ -3,26 +3,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ViType</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #E9DFFF;
-            color: #292D42;
-            text-align: center;
-            padding: 80px 20px;
-        }
-
-        h1 {
-            color: #334E9E;
-            font-size: 48px;
-        }
-    </style>
+    <title>ViType - Khám phá tiếng Việt</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/difficulty.css">
+    <script src="/static/app.js" defer></script>
 </head>
 
 <body>
-    <h1>ViType</h1>
-    <p>Khám phá và rèn luyện tiếng Việt</p>
-    <p>Khởi tạo dự án thành công!</p>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="logo">ViType.</div>
+
+            <nav class="menu" aria-label="Điều hướng chính">
+                <button class="active" data-mode="home">Trang chủ</button>
+                <button data-mode="guess">Đoán ngôn từ</button>
+                <button data-mode="fill">Điền từ</button>
+                <button data-mode="editor">Soạn thảo</button>
+                <button data-mode="stats">Thống kê</button>
+            </nav>
+        </aside>
+
+        <main>
+
+            <!-- Màn hình trang chủ -->
+            <section id="home-screen">
+                <h1>Chào mừng đến với ViType!</h1>
+
+                <section class="banner">
+                    <h2>Khám phá tiếng Việt</h2>
+                    <p>
+                        Rèn luyện vốn từ và kỹ năng chính tả
+                        qua những thử thách thú vị.
+                    </p>
+                    <a class="primary-button" href="#modes">
+                        Bắt đầu khám phá
+                    </a>
+                </section>
+
+                <section id="modes">
+                    <h2>Chọn chế độ</h2>
+
+                    <div class="mode-grid">
+
+                        <button class="mode-card blue" data-mode="guess">
+                            <span class="card-icon">🧩</span>
+                            <span class="card-title">Đoán ngôn từ</span>
+                            <span>Khám phá thành ngữ và tục ngữ.</span>
+                        </button>
+
+                        <button class="mode-card pink" data-mode="fill">
+                            <span class="card-icon">✏️</span>
+                            <span class="card-title">Điền từ còn thiếu</span>
+                            <span>Rèn luyện vốn từ qua thử thách.</span>
+                        </button>
+
+                        <button class="mode-card purple" data-mode="editor">
+                            <span class="card-icon">📝</span>
+                            <span class="card-title">Soạn thảo tự do</span>
+                            <span>Gợi ý từ và kiểm tra chính tả.</span>
+                        </button>
+
+                        <button class="mode-card blue" data-mode="stats">
+                            <span class="card-icon">📊</span>
+                            <span class="card-title">Thống kê</span>
+                            <span>Theo dõi kết quả và hiệu năng.</span>
+                        </button>
+
+                    </div>
+                </section>
+            </section>
+
+            <!-- Màn hình chức năng riêng -->
+            <section id="mode-screen" hidden>
+
+                <header>
+                    <h1 id="mode-title"></h1>
+                    <p id="mode-description"></p>
+                </header>
+
+                <section id="level-selector" hidden>
+                <aside class="mode-guide">
+
+    <div class="guide-symbol" id="guide-symbol">✏️</div>
+
+    <h2>Cách chơi</h2>
+
+    <p id="guide-description"></p>
+
+    <div class="guide-example">
+
+        <span class="example-label">Ví dụ</span>
+
+        <div class="example-question">
+            <span id="guide-question"></span>
+            <span class="guide-blank" id="guide-blank">···</span>
+        </div>
+
+        <p id="guide-answer"></p>
+
+    </div>
+
+    <p>Chọn mức độ phù hợp, sau đó bấm Xác nhận.</p>
+
+</aside>
+    <div id="vitype-expressive-cat" data-level="1">
+        <div class="preview">
+            <section class="panel" aria-label="ViType chọn mức độ">
+
+                <h2 class="heading">Chọn độ khó</h2>
+
+                <div class="level" aria-live="polite">
+                    <h3 id="vcs-level">Trung bình</h3>
+                    <p id="vcs-desc">
+                        Thử thách vốn từ với những câu hỏi đa dạng hơn.
+                    </p>
+                </div>
+
+                <div class="slider-wrap">
+
+                    <div class="track">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                    <div class="cat-path" aria-hidden="true">
+                        <div class="cat">
+                            <div class="cat-figure">
+
+                                <div class="tail"></div>
+                                <div class="foot left"></div>
+                                <div class="foot right"></div>
+
+                                <div class="body"></div>
+                                <div class="paw left"></div>
+                                <div class="paw right"></div>
+
+                                <div class="face">
+                                    <span class="mask"></span>
+                                </div>
+
+                                <div class="ear left"></div>
+                                <div class="ear right"></div>
+
+                                <span class="brow left"></span>
+                                <span class="brow right"></span>
+
+                                <span class="eye left"></span>
+                                <span class="eye right"></span>
+
+                                <span class="blush left"></span>
+                                <span class="blush right"></span>
+
+                                <span class="mouth"></span>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <input
+                        class="range"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="50"
+                        aria-label="Kéo mèo để chọn độ khó"
+                        aria-valuetext="Trung bình"
+                    >
+
+                </div>
+
+                <p class="hint">
+                    Kéo bé mèo sang trái hoặc phải
+                </p>
+
+                <button class="confirm" type="button">
+                    Xác nhận
+                </button>
+
+                <p id="level-status"
+                   class="result"
+                   role="status">
+                </p>
+
+            </section>
+        </div>
+    </div>
+</section>
+
+                <section id="mode-info" class="info-panel" hidden></section>
+
+                <footer class="screen-footer">
+                    <button class="back-button" data-mode="home">
+                        ← Quay lại trang chủ
+                    </button>
+                </footer>
+
+            </section>
+        </main>
+
+    </div>
 </body>
 </html>
