@@ -6,6 +6,7 @@
     <title>ViType - Khám phá tiếng Việt</title>
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/difficulty.css">
+    <link rel="stylesheet" href="/static/game.css">
     <script src="/static/app.js" defer></script>
 </head>
 
@@ -192,6 +193,156 @@
 </section>
 
                 <section id="mode-info" class="info-panel" hidden></section>
+                <!-- Màn hình chơi -->
+<section id="game-screen" data-mood="thinking" hidden>
+
+    <div class="game-stage">
+
+        <div id="game-play">
+
+            <!-- Tiến độ câu hỏi -->
+            <div class="game-round">
+                <span id="game-round-label"></span>
+
+                <div class="game-steps"
+                    role="progressbar"
+                    aria-label="Tiến độ lượt chơi"
+                    aria-valuemin="0"
+                    aria-valuenow="0">
+            </div>
+
+                <span id="game-difficulty"></span>
+            </div>
+
+            <!-- Khung câu hỏi -->
+            <div class="game-challenge">
+
+                <div class="game-clue">
+
+                    <div class="game-clue-label">
+                        <span id="game-icon">🧩</span>
+                        <span id="game-clue-kind">
+                            Gợi ý ý nghĩa
+                        </span>
+                    </div>
+
+                    <p id="game-question"></p>
+
+                </div>
+
+                <!-- Bé mèo đồng hành -->
+                <div class="game-mascot">
+
+                    <div id="game-speech" aria-live="polite">
+                        Bạn đoán được không?
+                    </div>
+
+                    <div class="cat-stage" aria-hidden="true">
+
+                        <div class="cat-shadow"></div>
+
+                        <span class="spark a">✦</span>
+                        <span class="spark b">✦</span>
+                        <span class="spark c">✧</span>
+
+                        <div class="cat">
+
+                            <div class="tail"></div>
+
+                            <div class="foot left"></div>
+                            <div class="foot right"></div>
+
+                            <div class="body"></div>
+
+                            <div class="paw left"></div>
+                            <div class="paw right"></div>
+
+                            <div class="face">
+                                <span class="mask"></span>
+                            </div>
+
+                            <div class="ear left"></div>
+                            <div class="ear right"></div>
+
+                            <span class="eye left"></span>
+                            <span class="eye right"></span>
+
+                            <span class="blush left"></span>
+                            <span class="blush right"></span>
+
+                            <span class="mouth"></span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nhập đáp án -->
+            <div class="game-answer-area">
+
+                <label for="game-answer">
+                    Đáp án của bạn
+                </label>
+
+                <input
+                    id="game-answer"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Nhập đáp án..."
+                >
+
+                <!-- Phản hồi đúng hoặc sai -->
+                <div id="game-feedback"
+                     role="status"
+                     hidden>
+
+                    <strong id="feedback-title"></strong>
+                    <span id="feedback-text"></span>
+
+                </div>
+
+                <div class="game-actions">
+
+                    <button id="check-answer" type="button">
+                        Kiểm tra đáp án
+                    </button>
+
+                    <button id="next-question"
+                            type="button"
+                            disabled>
+                        Câu tiếp theo →
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Hoàn thành lượt chơi -->
+        <div id="game-finish" hidden>
+
+    <img
+        id="result-cat"
+        src="/static/images/score-medium.jpg"
+        alt="Mèo nhận xét kết quả"
+    >
+
+    <h2>Hoàn thành lượt chơi!</h2>
+
+    <div id="game-score">0/10</div>
+
+    <p id="game-result-message"></p>
+
+    <p id="game-result-summary"></p>
+
+    <button id="replay-game" type="button">
+        Chơi lại
+    </button>
+
+</div>
+    </div>
+
+</section>
 
                 <footer class="screen-footer">
                     <button class="back-button" data-mode="home">

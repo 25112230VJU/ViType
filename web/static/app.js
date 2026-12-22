@@ -223,6 +223,8 @@ function updateGuide(mode) {
 function showScreen(mode) {
     currentMode = mode;
 
+    gameScreen.hidden = true;
+
     resetDifficulty();
 
     document.querySelectorAll(".menu button").forEach(button => {
@@ -302,7 +304,7 @@ for (const eventName of [
     });
 }
 
-// Xác nhận độ khó
+// Xác nhận độ khó và bắt đầu chơi
 confirmButton.addEventListener("click", () => {
 
     if (!modes[currentMode]?.game) {
@@ -315,8 +317,530 @@ confirmButton.addEventListener("click", () => {
 
     selectedLevel = level.key;
 
-    levelStatus.textContent =
-        "Đã chọn mức " + level.name.toLowerCase() + "!";
+    startGame(level);
+});
+// ========================================
+// CHỨC NĂNG MÀN HÌNH CHƠI
+// ========================================
+
+const gameScreen =
+    document.getElementById("game-screen");
+
+const gamePlay =
+    document.getElementById("game-play");
+
+const gameFinish =
+    document.getElementById("game-finish");
+
+const gameAnswer =
+    document.getElementById("game-answer");
+
+const checkButton =
+    document.getElementById("check-answer");
+
+const nextButton =
+    document.getElementById("next-question");
+
+const gameFeedback =
+    document.getElementById("game-feedback");
+
+const gameQuestion =
+    document.getElementById("game-question");
+
+const gameSpeech =
+    document.getElementById("game-speech");
+
+// Dữ liệu mẫu phục vụ kiểm thử giao diện.
+// Sẽ thay bằng dữ liệu của nhóm khi tích hợp.
+
+// Dữ liệu mẫu phục vụ kiểm thử giao diện
+// Mỗi chế độ gồm 10 câu hỏi
+
+const gameQuestions = {
+
+    // Chế độ Đoán ngôn từ
+    guess: [
+        {
+            prompt: "Khi hưởng thành quả, hãy nhớ đến người đã tạo ra thành quả ấy. (Hình ảnh dòng nước)",
+            answer: "Uống nước nhớ nguồn"
+        },
+        {
+            prompt: "Kiên trì mài giũa thì việc khó đến đâu cũng có thể thành công.",
+            answer: "Có công mài sắt, có ngày nên kim"
+        },
+        {
+            prompt: "Người có hoàn cảnh tốt hơn nên giúp đỡ người gặp khó khăn. (Hình ảnh chiếc lá)",
+            answer: "Lá lành đùm lá rách"
+        },
+        {
+            prompt: "Khi được hưởng trái ngọt, phải nhớ ơn người đã vun trồng.",
+            answer: "Ăn quả nhớ kẻ trồng cây"
+        },
+        {
+            prompt: "Đi nhiều nơi sẽ giúp chúng ta mở rộng hiểu biết.",
+            answer: "Đi một ngày đàng, học một sàng khôn"
+        },
+        {
+            prompt: "Những người có cùng hoàn cảnh khó khăn thường thương yêu và giúp đỡ nhau.",
+            answer: "Đồng bệnh tương lân"
+        },
+        {
+            prompt: "Dù gặp nhiều khó khăn vẫn giữ gìn phẩm chất và lòng tự trọng.",
+            answer: "Đói cho sạch, rách cho thơm"
+        },
+        {
+            prompt: "Môi trường sống và những người xung quanh có thể ảnh hưởng đến tính cách của chúng ta.",
+            answer: "Gần mực thì đen, gần đèn thì sáng"
+        },
+        {
+            prompt: "Chỉ khi gặp hoạn nạn mới biết ai là người bạn thực sự.",
+            answer: "Hoạn nạn mới biết bạn hiền"
+        },
+        {
+            prompt: "Một người khó làm nên việc lớn nhưng nhiều người đoàn kết sẽ tạo nên sức mạnh. (Hình ảnh ba cây)",
+            answer: "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao"
+        }
+    ],
+
+    // Chế độ Điền từ còn thiếu
+    fill: [
+        {
+            prompt: "Uống nước nhớ ",
+            answer: "nguồn"
+        },
+        {
+            prompt: "Có công mài sắt, có ngày nên ",
+            answer: "kim"
+        },
+        {
+            prompt: "Lá lành đùm lá ",
+            answer: "rách"
+        },
+        {
+            prompt: "Ăn quả nhớ kẻ trồng ",
+            answer: "cây"
+        },
+        {
+            prompt: "Đi một ngày đàng, học một sàng ",
+            answer: "khôn"
+        },
+        {
+            prompt: "Thất bại là mẹ thành ",
+            answer: "công"
+        },
+        {
+            prompt: "Đói cho sạch, rách cho ",
+            answer: "thơm"
+        },
+        {
+            prompt: "Gần mực thì đen, gần đèn thì ",
+            answer: "sáng"
+        },
+        {
+            prompt: "Tốt gỗ hơn tốt nước ",
+            answer: "sơn"
+        },
+        {
+            prompt: "Có chí thì ",
+            answer: "nên"
+        }
+    ]
+};
+let currentQuestionIndex = 0;
+let answerGiven = false;
+let correctCount = 0;
+
+// Tự động tạo thanh tiến độ theo số câu hỏi
+// Độ phức tạp thời gian: O(n)
+// n là số câu hỏi trong lượt chơi
+
+function createProgressBar() {
+
+    const totalQuestions =
+        gameQuestions[currentMode].length;
+
+    const progressBar =
+        gameScreen.querySelector(".game-steps");
+
+    // Xóa thanh tiến độ của lượt chơi cũ
+    progressBar.replaceChildren();
+
+    // Cập nhật tổng số câu hỏi
+    progressBar.setAttribute(
+        "aria-valuemax",
+        String(totalQuestions)
+    );
+
+    // Tạo từng đoạn tiến độ
+    for (let i = 0; i < totalQuestions; i++) {
+
+        const step = document.createElement("span");
+
+        step.className = "game-step";
+
+        progressBar.appendChild(step);
+    }
+}
+
+// Bắt đầu lượt chơi
+
+function startGame(level) {
+
+    currentQuestionIndex = 0;
+    answerGiven = false;
+    correctCount = 0;
+
+    levelSelector.hidden = true;
+    modeInfo.hidden = true;
+    gameScreen.hidden = false;
+
+    const difficultyBadge =
+        document.getElementById("game-difficulty");
+
+    difficultyBadge.textContent = level.name;
+    difficultyBadge.style.background = level.soft;
+    difficultyBadge.style.color = level.accent;
+
+    createProgressBar();
+
+    renderGameQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// Hiển thị câu hỏi hiện tại
+
+function renderGameQuestion() {
+
+    const questions = gameQuestions[currentMode];
+
+    const question = questions[currentQuestionIndex];
+
+    answerGiven = false;
+
+    gamePlay.hidden = false;
+    gameFinish.hidden = true;
+
+    // Đặt lại biểu cảm của mèo
+    gameScreen.dataset.mood = "thinking";
+
+    gameSpeech.textContent =
+        "Bạn đoán được không?";
+
+    // Cập nhật tiến độ
+    document.getElementById("game-round-label")
+        .textContent =
+        `Câu ${currentQuestionIndex + 1} / ${questions.length}`;
+
+    const progressBar =
+        gameScreen.querySelector(".game-steps");
+
+    progressBar.setAttribute(
+        "aria-valuenow",
+        String(currentQuestionIndex + 1)
+    );
+
+    document.querySelectorAll(".game-step")
+        .forEach((step, index) => {
+
+            step.classList.toggle(
+                "active",
+                index === currentQuestionIndex
+            );
+
+            step.classList.toggle(
+                "past",
+                index < currentQuestionIndex
+            );
+        });
+
+    // Chế độ Đoán ngôn từ
+    if (currentMode === "guess") {
+
+        document.getElementById("game-icon")
+            .textContent = "🧩";
+
+        document.getElementById("game-clue-kind")
+            .textContent = "Gợi ý ý nghĩa";
+
+        gameQuestion.textContent = question.prompt;
+
+        gameAnswer.placeholder =
+            "Nhập thành ngữ, tục ngữ...";
+
+    } else {
+
+        // Chế độ Điền từ còn thiếu
+
+        document.getElementById("game-icon")
+            .textContent = "✏️";
+
+        document.getElementById("game-clue-kind")
+            .textContent = "Điền từ còn thiếu";
+
+        gameQuestion.textContent = question.prompt;
+
+        const blank = document.createElement("span");
+
+        blank.className = "game-blank";
+        blank.textContent = "···";
+
+        gameQuestion.appendChild(blank);
+
+        gameAnswer.placeholder =
+            "Nhập từ còn thiếu...";
+    }
+
+    // Đặt lại ô nhập đáp án
+
+    gameAnswer.value = "";
+    gameAnswer.disabled = false;
+
+    checkButton.disabled = false;
+    nextButton.disabled = true;
+
+    gameFeedback.hidden = true;
+
+    gameFeedback.classList.remove("correct");
+
+    nextButton.textContent =
+        currentQuestionIndex === questions.length - 1
+            ? "Hoàn thành →"
+            : "Câu tiếp theo →";
+}
+
+
+// Chuẩn hóa chuỗi để so sánh đáp án.
+// Không phân biệt chữ hoa/thường,
+// khoảng trắng dư thừa và một số dấu câu.
+
+function normalizeAnswer(text) {
+
+    return text
+        .normalize("NFC")
+        .toLowerCase()
+        .replace(/[,!.?;:]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+
+// Hiển thị thông báo
+
+function showGameFeedback(title, message, correct) {
+
+    document.getElementById("feedback-title")
+        .textContent = title;
+
+    document.getElementById("feedback-text")
+        .textContent = message;
+
+    gameFeedback.classList.toggle(
+        "correct",
+        correct
+    );
+
+    gameFeedback.hidden = false;
+}
+
+
+// Kiểm tra đáp án
+
+function checkGameAnswer() {
+
+    if (answerGiven || gameScreen.hidden) {
+        return;
+    }
+
+    const userAnswer =
+        normalizeAnswer(gameAnswer.value);
+
+    // Kiểm tra ô nhập trống
+
+    if (!userAnswer) {
+
+        showGameFeedback(
+            "Chưa nhập đáp án",
+            "Bạn hãy nhập câu trả lời trước nhé.",
+            false
+        );
+
+        gameAnswer.focus();
+
+        return;
+    }
+
+    const question =
+        gameQuestions[currentMode][currentQuestionIndex];
+
+    const correctAnswer =
+        normalizeAnswer(question.answer);
+
+    // So sánh hai chuỗi đã chuẩn hóa
+
+    const isCorrect =
+        userAnswer === correctAnswer;
+
+    answerGiven = true;
+
+    if (isCorrect) {
+        correctCount++;
+
+        // Mèo vui vẻ
+
+        gameScreen.dataset.mood = "correct";
+
+        gameSpeech.textContent =
+            "Giỏi quá đi!";
+
+        showGameFeedback(
+            "Chính xác!",
+            "Bạn đã tìm ra đáp án.",
+            true
+        );
+
+    } else {
+
+        // Mèo động viên người chơi
+
+        gameScreen.dataset.mood = "wrong";
+
+        gameSpeech.textContent =
+            "Không sao, cố lên!";
+
+        showGameFeedback(
+            "Chưa đúng rồi.",
+            "Đáp án đúng: " + question.answer,
+            false
+        );
+    }
+
+    // Không cho trả lời lại cùng một câu
+
+    checkButton.disabled = true;
+    gameAnswer.disabled = true;
+
+    nextButton.disabled = false;
+}
+
+
+// Khi bấm Kiểm tra đáp án
+
+checkButton.addEventListener("click", checkGameAnswer);
+
+
+// Khi người chơi nhấn Enter
+
+gameAnswer.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" && !event.isComposing) {
+
+        event.preventDefault();
+
+        checkGameAnswer();
+    }
 });
 
-showScreen("home");
+
+// Chuyển sang câu hỏi tiếp theo
+
+nextButton.addEventListener("click", () => {
+
+    if (!answerGiven) {
+        return;
+    }
+
+    const questions = gameQuestions[currentMode];
+
+    if (currentQuestionIndex < questions.length - 1) {
+
+        currentQuestionIndex++;
+
+        renderGameQuestion();
+
+        gameAnswer.focus({ preventScroll: true });
+
+    } else {
+
+        showGameResult();
+    }
+});
+
+
+// Chơi lại
+
+document.getElementById("replay-game")
+    .addEventListener("click", () => {
+
+        currentQuestionIndex = 0;
+        correctCount = 0;
+
+        renderGameQuestion();
+    });
+
+// Hiển thị kết quả lượt chơi
+
+function showGameResult() {
+
+    const totalQuestions =
+        gameQuestions[currentMode].length;
+
+    const score = Math.round(
+        correctCount / totalQuestions * 10
+    );
+
+    const resultCat =
+        document.getElementById("result-cat");
+
+    const resultMessage =
+        document.getElementById("game-result-message");
+
+    document.getElementById("game-score")
+        .textContent = score + "/10";
+
+    document.getElementById("game-result-summary")
+        .textContent =
+        `Bạn đã trả lời đúng ${correctCount}/${totalQuestions} câu.`;
+
+    if (score >= 9) {
+
+        resultCat.src =
+            "/static/images/score-high.webp";
+
+        resultCat.alt = "Mèo thả tim";
+
+        resultMessage.textContent =
+            "Bạn xuất sắc quá đi!";
+
+    } else if (score >= 6) {
+
+        resultCat.src =
+            "/static/images/score-medium.jpg";
+
+        resultCat.alt = "Mèo nháy mắt";
+
+        resultMessage.textContent =
+            "Làm tốt lắm!";
+
+    } else {
+
+        resultCat.src =
+            "/static/images/score-low.jpg";
+
+        resultCat.alt = "Mèo đang suy nghĩ";
+
+        resultMessage.textContent =
+            "Cố thêm chút nữa nha!";
+    }
+
+    gamePlay.hidden = true;
+    gameFinish.hidden = false;
+
+    answerGiven = false;
+}
+
+    showScreen("home");

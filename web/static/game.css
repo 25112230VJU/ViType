@@ -1,0 +1,900 @@
+/* MÀN HÌNH CHƠI <span id="game-round-label"></span>ITYPE */
+
+#game-screen {
+    --purple: #7053B5;
+    --navy: #334E9E;
+    --lavender: #E9DFFF;
+    --pink: #FCE1EE;
+    --blue: #DCEEFF;
+    color: #292D42;
+    margin-top: 30px;
+}
+
+#game-screen * {
+    box-sizing: border-box;
+}
+
+#game-screen[hidden],
+#game-screen [hidden],
+#level-selector[hidden] {
+    display: none !important;
+}
+
+/* Khung chơi */
+
+#game-screen .game-stage {
+    background: white;
+    border: 1px solid #ede8f5;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 9px 32px #334e9e0e;
+}
+
+/* Thanh tiến độ */
+
+#game-screen .game-round {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#game-round-label {
+    font-size: 14px;
+    font-weight: 750;
+    color: #7053B5;
+    white-space: nowrap;
+}
+
+#game-screen .game-steps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+#game-screen .game-step {
+    height: 7px;
+    background: #eeebf3;
+    border-radius: 12px;
+    transition: background .25s;
+}
+
+#game-screen .game-step.active {
+    background: #9c85d9;
+}
+
+#game-screen .game-step.past {
+    background: #7053B5;
+}
+
+#game-difficulty {
+    background: var(--lavender);
+    color: var(--purple);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* Khung câu hỏi */
+
+#game-screen .game-challenge {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    min-height: 250px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(
+        120deg,
+        #E9DFFF,
+        #e4dffd 60%,
+        #DCEEFF
+    );
+}
+
+#game-screen .game-challenge::before {
+    content: "";
+    position: absolute;
+    right: -32px;
+    bottom: -74px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: #fce1ee99;
+    pointer-events: none;
+}
+
+#game-screen .game-clue {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    padding: 28px;
+    min-width: 0;
+}
+
+#game-screen .game-clue-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 750;
+    color: #7053B5;
+}
+
+#game-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    background: #ffffff95;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+#game-question {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 740;
+    line-height: 1.5;
+    color: #362b57;
+    overflow-wrap: break-word;
+}
+
+#game-screen .game-blank {
+    display: inline-block;
+    min-width: 74px;
+    background: #ffffffad;
+    border-bottom: 3px solid #7053B5;
+    border-radius: 8px 8px 0 0;
+    color: #7053B5;
+    text-align: center;
+}
+
+/* Khu vực mèo đồng hành */
+
+#game-screen .game-mascot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+#game-speech {
+    position: relative;
+    z-index: 3;
+    background: white;
+    color: #544277;
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 650;
+    text-align: center;
+    box-shadow: 0 3px 8px #7053b511;
+}
+
+#game-speech::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: white;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 2px;
+}
+
+#game-screen .cat-stage {
+    position: relative;
+    width: 155px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#game-screen .cat-shadow {
+    position: absolute;
+    bottom: 8px;
+    left: 27px;
+    right: 22px;
+    height: 11px;
+    background: #7053b51d;
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+/* Ngoại hình bé mèo */
+
+#game-screen .cat {
+    position: relative;
+    width: 76px;
+    height: 84px;
+    transform: scale(1.5);
+    --cat: #d8c9ff;
+    --patch: #b4a4cc;
+    --ink: #282335;
+}
+
+#game-screen .cat * {
+    position: absolute;
+}
+
+#game-screen .tail {
+    top: 65px;
+    left: 5px;
+    width: 22px;
+    height: 12px;
+    border: 2px solid var(--ink);
+    background: var(--patch);
+    border-radius: 70% 40% 55% 60%;
+    transform: rotate(-9deg);
+}
+
+#game-screen .foot {
+    top: 74px;
+    width: 11px;
+    height: 8px;
+    background: var(--patch);
+    border: 2px solid var(--ink);
+    border-radius: 0 0 55% 55%;
+}
+
+#game-screen .foot.left {
+    left: 26px;
+    transform: rotate(12deg);
+}
+
+#game-screen .foot.right {
+    right: 16px;
+    transform: rotate(-15deg);
+}
+
+#game-screen .body {
+    top: 56px;
+    left: 18px;
+    width: 49px;
+    height: 23px;
+    background: var(--cat);
+    border: 2px solid var(--ink);
+    border-radius: 32% 31% 44% 47%;
+    transform: rotate(-6deg);
+}
+
+#game-screen .paw {
+    top: 66px;
+    width: 9px;
+    height: 13px;
+    background: var(--cat);
+    border: 2px solid var(--ink);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+}
+
+#game-screen .paw.left {
+    left: 18px;
+    transform: rotate(-16deg);
+}
+
+#game-screen .paw.right {
+    right: 10px;
+    transform: rotate(19deg);
+}
+
+#game-screen .face {
+    left: 5px;
+    top: 19px;
+    width: 67px;
+    height: 49px;
+    background: var(--cat);
+    border: 2px solid var(--ink);
+    border-top-color: transparent;
+    border-radius: 45% 45% 47% 47% / 48% 48% 46% 46%;
+    z-index: 2;
+}
+
+#game-screen .mask {
+    left: 20px;
+    bottom: 2px;
+    width: 29px;
+    height: 34px;
+    background: var(--patch);
+    border-radius: 60% 55% 32% 30%;
+    z-index: 3;
+}
+
+#game-screen .ear {
+    top: 1px;
+    width: 27px;
+    height: 36px;
+    background: var(--cat);
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+    border-radius: 60% 52% 30% 20% / 68% 68% 15% 14%;
+    transform-origin: 50% 88%;
+    z-index: 3;
+}
+
+#game-screen .ear.left {
+    left: 13px;
+    transform: rotate(-10deg);
+}
+
+#game-screen .ear.right {
+    right: 12px;
+    transform: rotate(8deg) scaleX(-1);
+}
+
+#game-screen .ear::after {
+    content: "";
+    position: absolute;
+    background: var(--patch);
+    width: 8px;
+    height: 13px;
+    border-radius: 70% 56% 32% 28%;
+    top: 12px;
+    left: 9px;
+}
+
+#game-screen .eye {
+    top: 37px;
+    width: 27px;
+    height: 25px;
+    border-radius: 49% 51% 43% 48%;
+    background: #fffdf9;
+    border: 2px solid var(--ink);
+    overflow: hidden;
+    z-index: 4;
+}
+
+#game-screen .eye.left {
+    left: 11px;
+    transform: rotate(30deg);
+}
+
+#game-screen .eye.right {
+    right: 9px;
+    transform: rotate(-30deg);
+}
+
+#game-screen .eye::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 20px;
+    top: -2px;
+    left: 1px;
+    background: #17151a;
+    border-radius: 46% 46% 50% 50%;
+}
+
+#game-screen .eye::after {
+    content: "";
+    position: absolute;
+    background: white;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    top: 3px;
+    left: 5px;
+}
+
+#game-screen .mouth {
+    top: 60px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translateX(-50%);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: #FCE1EE;
+    z-index: 5;
+}
+
+#game-screen .blush {
+    display: none;
+    top: 57px;
+    width: 10px;
+    height: 5px;
+    background: #e99bb8;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+#game-screen .blush.left {
+    left: 11px;
+}
+
+#game-screen .blush.right {
+    right: 9px;
+}
+
+/* Biểu cảm khi trả lời đúng */
+
+#game-screen[data-mood="correct"] .cat {
+    --cat: #c9e7ff;
+    --patch: #a0bfd9;
+    animation: game-cat-jump .55s ease-in-out;
+}
+
+#game-screen[data-mood="correct"] .eye {
+    top: 43px;
+    width: 21px;
+    height: 14px;
+    background: transparent;
+    border: 0;
+    border-top: 3px solid var(--ink);
+    border-radius: 55% 55% 0 0;
+}
+
+#game-screen[data-mood="correct"] .eye.left {
+    left: 14px;
+    transform: rotate(-6deg);
+}
+
+#game-screen[data-mood="correct"] .eye.right {
+    right: 12px;
+    transform: rotate(6deg);
+}
+
+#game-screen[data-mood="correct"] .eye::before,
+#game-screen[data-mood="correct"] .eye::after {
+    display: none;
+}
+
+#game-screen[data-mood="correct"] .blush {
+    display: block;
+}
+
+#game-screen[data-mood="correct"] .mouth {
+    top: 56px;
+    width: 12px;
+    height: 9px;
+    background: var(--ink);
+    border: 0;
+    border-radius: 3px 3px 7px 7px;
+}
+
+#game-screen[data-mood="correct"] .mouth::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 2px;
+    width: 8px;
+    height: 4px;
+    background: #e99bb8;
+    border-radius: 60% 60% 0 0;
+}
+
+/* Biểu cảm khi trả lời sai */
+
+#game-screen[data-mood="wrong"] .cat {
+    --cat: #f7bbd6;
+    --patch: #cba1bb;
+    animation: game-cat-wiggle .4s ease-in-out;
+}
+
+#game-screen[data-mood="wrong"] .eye.left {
+    transform: rotate(18deg) scaleY(.85);
+}
+
+#game-screen[data-mood="wrong"] .eye.right {
+    transform: rotate(-18deg) scaleY(.85);
+}
+
+#game-screen[data-mood="wrong"] .mouth {
+    background: transparent;
+    width: 10px;
+    height: 4px;
+    border: 0;
+    border-top: 2px solid var(--ink);
+    border-radius: 60% 60% 0 0;
+}
+
+/* Hiệu ứng ngôi sao */
+
+#game-screen .spark {
+    display: none;
+    position: absolute;
+    font-size: 24px;
+    color: #C44F85;
+    z-index: 6;
+    pointer-events: none;
+}
+
+#game-screen .spark.a {
+    top: 22px;
+    left: 6px;
+}
+
+#game-screen .spark.b {
+    top: 5px;
+    right: 6px;
+    color: #7053B5;
+    font-size: 20px;
+}
+
+#game-screen .spark.c {
+    top: 67px;
+    right: 0;
+    color: #334E9E;
+    font-size: 16px;
+}
+
+#game-screen[data-mood="correct"] .spark {
+    display: block;
+    animation: game-star .65s ease-out both;
+}
+
+@keyframes game-cat-jump {
+    0%, 100% {
+        transform: scale(1.5) translateY(0);
+    }
+    40% {
+        transform: scale(1.55) translateY(-12px);
+    }
+    70% {
+        transform: scale(1.48) translateY(1px);
+    }
+}
+
+@keyframes game-cat-wiggle {
+    0%, 100% {
+        transform: scale(1.5) rotate(0);
+    }
+    30% {
+        transform: scale(1.5) rotate(-7deg);
+    }
+    70% {
+        transform: scale(1.5) rotate(7deg);
+    }
+}
+
+@keyframes game-star {
+    0% {
+        opacity: 0;
+        transform: scale(.1) translateY(5px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) translateY(-6px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(.85) translateY(-9px);
+    }
+}
+
+/* Khu vực nhập đáp án */
+
+#game-screen .game-answer-area {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#game-screen label {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#game-answer {
+    width: 100%;
+    min-height: 53px;
+    padding: 13px 15px;
+    border: 1.5px solid #d8d1e7;
+    border-radius: 13px;
+    background: #faf9fd;
+    color: #292D42;
+    font: inherit;
+}
+
+#game-answer:focus {
+    outline: 2px solid #7053B5;
+    outline-offset: 2px;
+}
+
+#game-answer:disabled {
+    opacity: 1;
+}
+
+/* Thông báo kết quả */
+
+#game-feedback {
+    padding: 14px 16px;
+    background: #FCE1EE;
+    color: #9d376a;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#game-feedback.correct {
+    background: #DCEEFF;
+    color: #334E9E;
+}
+
+#game-feedback strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* Các nút chức năng */
+
+#game-screen .game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+#check-answer,
+#next-question,
+#replay-game {
+    min-height: 46px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+#check-answer,
+#replay-game {
+    background: #7053B5;
+    color: white;
+    border: none;
+    box-shadow: 0 3px 0 #554099;
+}
+
+#check-answer:not(:disabled):active,
+#replay-game:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #554099;
+}
+
+#next-question {
+    background: #f7f1ff;
+    color: #7053B5;
+    border: 1px solid #dbd0f3;
+}
+
+#game-screen button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Màn hình hoàn thành */
+
+#game-finish {
+    min-height: 325px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 15px;
+    padding: 25px;
+    text-align: center;
+    background: linear-gradient(125deg, #E9DFFF, #DCEEFF);
+    border-radius: 18px;
+}
+
+#game-finish h2 {
+    color: #7053B5;
+    margin: 0;
+}
+
+#game-finish p {
+    color: #544277;
+    margin: 0;
+}
+
+#game-finish .finish-icon {
+    font-size: 40px;
+}
+
+/* Thích ứng với màn hình nhỏ */
+
+@media (max-width: 760px) {
+    #game-screen .game-stage {
+        padding: 16px;
+    }
+
+    #game-screen .game-challenge {
+        grid-template-columns: 1fr;
+    }
+
+    #game-screen .game-clue {
+        padding: 20px;
+    }
+
+    #game-question {
+        font-size: 21px;
+    }
+
+    #game-screen .game-mascot {
+        flex-direction: row-reverse;
+        gap: 10px;
+    }
+
+    #game-screen .cat-stage {
+        transform: scale(.8);
+    }
+
+    #game-screen .game-round {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #game-screen * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* Hiệu ứng giọt mưa khi trả lời sai */
+
+#game-screen[data-mood="wrong"] .spark {
+    display: block;
+    font-size: 0;
+    animation: sad-drop 1.8s ease-in-out infinite;
+}
+
+#game-screen[data-mood="wrong"] .spark::before {
+    content: "";
+    display: block;
+    width: 9px;
+    height: 9px;
+    background: #B4C8EB;
+    border: 1px solid #91A8D5;
+    border-radius: 0 60% 60% 60%;
+    transform: rotate(45deg);
+}
+
+/* Các giọt rơi lệch nhịp để trông tự nhiên */
+
+#game-screen[data-mood="wrong"] .spark.a {
+    top: 30px;
+    left: 6px;
+    animation-delay: 0s;
+}
+
+#game-screen[data-mood="wrong"] .spark.b {
+    top: 15px;
+    right: 7px;
+    animation-delay: .3s;
+}
+
+#game-screen[data-mood="wrong"] .spark.c {
+    top: 75px;
+    right: 2px;
+    animation-delay: .6s;
+}
+
+@keyframes sad-drop {
+    0% {
+        opacity: 0;
+        transform: translateY(-7px) scale(.7);
+    }
+
+    30% {
+        opacity: .9;
+    }
+
+    75% {
+        opacity: .7;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(14px) scale(1);
+    }
+}
+/* CHUYỂN ĐỘNG LIÊN TỤC SAU KHI TRẢ LỜI */
+
+/* Mèo vui */
+
+#game-screen[data-mood="correct"] .cat {
+    animation:
+        game-cat-jump .55s ease-in-out,
+        cat-happy-dance 1.5s .55s ease-in-out infinite;
+}
+
+@keyframes cat-happy-dance {
+    0%, 100% {
+        transform: scale(1.5) rotate(0deg);
+    }
+
+    25% {
+        transform: scale(1.5)
+                   translateY(-3px)
+                   rotate(-9deg);
+    }
+
+    75% {
+        transform: scale(1.5)
+                   translateY(-3px)
+                   rotate(9deg);
+    }
+}
+
+/* Mèo buồn */
+
+#game-screen[data-mood="wrong"] .cat {
+    animation:
+        game-cat-wiggle .4s ease-in-out,
+        cat-sad-sway 2.8s .4s ease-in-out infinite;
+}
+
+@keyframes cat-sad-sway {
+    0%, 100% {
+        transform: scale(1.5) rotate(0deg);
+    }
+
+    25% {
+        transform: scale(1.5)
+                   translateY(2px)
+                   rotate(-5deg);
+    }
+
+    75% {
+        transform: scale(1.5)
+                   translateY(2px)
+                   rotate(5deg);
+    }
+}
+/* Giao diện kết quả và điểm số */
+
+#result-cat {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 5px solid #ffffff;
+    box-shadow: 0 6px 20px #7053b520;
+    animation: result-cat-pop .6s ease-out;
+}
+
+#game-score {
+    font-size: 48px;
+    font-weight: 800;
+    color: #7053B5;
+    line-height: 1.2;
+}
+
+#game-result-message {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+#game-result-summary {
+    font-size: 14px;
+    opacity: .8;
+}
+
+@keyframes result-cat-pop {
+    0% {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
