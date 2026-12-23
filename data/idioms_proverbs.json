@@ -1,0 +1,62 @@
+[
+  {
+    "text": "có chí thì nên",
+    "level": "basic",
+    "freq": 1380,
+    "meaning": "Có ý chí kiên trì thì sẽ làm được việc."
+  },
+  {
+    "text": "ở hiền gặp lành",
+    "level": "basic",
+    "freq": 1420,
+    "meaning": "Sống lương thiện sẽ gặp điều tốt đẹp."
+  },
+  {
+    "text": "uống nước nhớ nguồn",
+    "level": "basic",
+    "freq": 1950,
+    "meaning": "Biết ơn những người đi trước đã tạo ra thành quả."
+  },
+  {
+    "text": "lá lành đùm lá rách",
+    "level": "basic",
+    "freq": 1850,
+    "meaning": "Người có điều kiện giúp đỡ người gặp khó khăn."
+  },
+  {
+    "text": "có công mài sắt có ngày nên kim",
+    "level": "intermediate",
+    "freq": 2000,
+    "meaning": "Kiên trì rèn luyện sẽ đạt được thành công."
+  },
+  {
+    "text": "đi một ngày đàng học một sàng khôn",
+    "level": "intermediate",
+    "freq": 1520,
+    "meaning": "Đi nhiều, tiếp xúc nhiều sẽ học hỏi được nhiều điều."
+  },
+  {
+    "text": "gần mực thì đen gần đèn thì rạng",
+    "level": "intermediate",
+    "freq": 1440,
+    "meaning": "Môi trường sống ảnh hưởng lớn đến tính cách con người."
+  },
+  {
+    "text": "đường đi khó không khó vì ngăn sông cách núi",
+    "level": "advanced",
+    "freq": 1040,
+    "meaning": "Khó khăn lớn nhất nằm ở lòng người ngại khó."
+  },
+  {
+    "text": "thuận vợ thuận chồng tát biển đông cũng cạn",
+    "level": "advanced",
+    "freq": 640,
+    "meaning": "Đồng lòng thì việc khó đến đâu cũng làm được."
+  },
+  {
+    "text": "bầu ơi thương lấy bí cùng",
+    "level": "intermediate",
+    "freq": 1800,
+    "meaning": "Dù khác nhau nhưng vẫn cần yêu thương, đùm bọc lẫn nhau."
+  }
+]
