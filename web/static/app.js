@@ -31,6 +31,7 @@ const modeScreen = document.getElementById("mode-screen");
 const levelSelector = document.getElementById("level-selector");
 const levelStatus = document.getElementById("level-status");
 const modeInfo = document.getElementById("mode-info");
+const editorScreen = document.getElementById("editor-screen");
 
 let currentMode = "home";
 let selectedLevel = null;
@@ -224,6 +225,7 @@ function showScreen(mode) {
     currentMode = mode;
 
     gameScreen.hidden = true;
+    editorScreen.hidden = mode !== "editor";
 
     resetDifficulty();
 
@@ -259,7 +261,7 @@ function showScreen(mode) {
             selectedMode.description;
 
         levelSelector.hidden = !selectedMode.game;
-        modeInfo.hidden = selectedMode.game;
+        modeInfo.hidden = selectedMode.game || mode === "editor";
 
         modeInfo.textContent = selectedMode.info || "";
         if (selectedMode.game) {

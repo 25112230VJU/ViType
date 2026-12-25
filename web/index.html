@@ -7,7 +7,10 @@
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/difficulty.css">
     <link rel="stylesheet" href="/static/game.css">
-    <script src="/static/app.js" defer></script>
+    <link rel="stylesheet" href="/static/editor.css">
+
+<script src="/static/editor.js" defer></script>
+<script src="/static/app.js" defer></script>
 </head>
 
 <body>
@@ -193,6 +196,200 @@
 </section>
 
                 <section id="mode-info" class="info-panel" hidden></section>
+                <!-- Màn hình soạn thảo tự do -->
+<section id="editor-screen" hidden>
+
+    <div class="editor-layout">
+
+        <!-- KHU VỰC BÊN TRÁI -->
+        <section class="editor-panel">
+
+            <div class="editor-header">
+
+                <h2>Văn bản của bạn</h2>
+
+                <button id="editor-example" type="button">
+                    Thử câu mẫu
+                </button>
+
+            </div>
+
+            <!-- Khu vực nhập văn bản -->
+            <div class="editor-input-wrapper">
+
+                <div id="editor-highlight"
+                     aria-hidden="true"></div>
+
+                <textarea
+                    id="editor-input"
+                    placeholder="Nhập văn bản của bạn tại đây..."
+                    aria-label="Văn bản của bạn"
+                    spellcheck="false"
+                    autocomplete="off"
+                    maxlength="5000"
+                ></textarea>
+
+            </div>
+
+            <!-- Đếm từ và các thao tác -->
+            <div class="editor-toolbar">
+
+                <span id="editor-count">
+                    0 từ · 0 ký tự
+                </span>
+
+                <div class="editor-tools">
+
+                    <button id="editor-undo"
+                            type="button"
+                            disabled>
+                        ↶ Hoàn tác
+                    </button>
+
+                    <button id="editor-copy"
+                            type="button">
+                        Sao chép
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Gợi ý từ khi nhập -->
+            <div class="editor-suggestions">
+
+                <strong>Gợi ý</strong>
+
+                <div id="word-suggestions"
+                     aria-live="polite">
+
+                    <span class="suggestion-placeholder">
+                        Gợi ý sẽ xuất hiện khi bạn nhập...
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Các nút chức năng -->
+            <div class="editor-actions">
+
+                <div class="editor-input-method">
+
+                    <select id="input-method"
+                            aria-label="Chọn kiểu gõ">
+
+                        <option value="telex">
+                            Telex
+                        </option>
+
+                        <option value="vni">
+                            VNI
+                        </option>
+
+                    </select>
+
+                    <button id="convert-text"
+                            type="button">
+                        Chuyển kiểu gõ
+                    </button>
+
+                </div>
+
+                <button id="check-spelling"
+                        type="button">
+                    Kiểm tra chính tả
+                </button>
+
+            </div>
+
+            <p id="editor-status" role="status"></p>
+
+        </section>
+
+
+        <!-- KHU VỰC BÊN PHẢI -->
+        <aside class="editor-review">
+
+            <div class="review-header">
+
+                <div class="review-heading">
+
+                    <h2>Gợi ý chỉnh sửa</h2>
+
+                    <p id="review-summary">
+                        Mình cùng kiểm tra nhé!
+                    </p>
+
+                </div>
+
+                <!-- Bé mèo đọc sách -->
+                <!-- Bé mèo trắng đọc sách -->
+<div id="editor-mascot"
+     data-mood="idle"
+     data-motion="on"
+     aria-hidden="true">
+
+    <!-- Ngôi sao lấp lánh -->
+    <span class="editor-star star-one">✦</span>
+    <span class="editor-star star-two">✧</span>
+    <span class="editor-star star-three">✦</span>
+
+    <!-- Vương miện -->
+    <div class="princess-crown"></div>
+
+    <!-- Bé mèo -->
+    <div class="princess-cat">
+
+        <img
+            src="/static/images/reading-cat.png"
+            alt=""
+            class="princess-image"
+            draggable="false"
+        >
+
+        <!-- Hiệu ứng chớp mắt -->
+        <span class="princess-eye left"></span>
+        <span class="princess-eye right"></span>
+
+    </div>
+
+</div>
+            </div>
+
+            <!-- Danh sách lỗi chính tả -->
+            <div id="spelling-results"
+                 aria-live="polite">
+
+                <div class="review-empty">
+
+                    <p>Chưa có nội dung cần kiểm tra.</p>
+
+                    <span>
+                        Nhập văn bản và nhấn
+                        Kiểm tra chính tả để bắt đầu nhé!
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Thông báo quyền riêng tư -->
+    <div class="editor-privacy">
+
+        <span aria-hidden="true">🔒</span>
+
+        <span>
+            Văn bản chỉ được xử lý trên máy này.
+        </span>
+
+    </div>
+
+</section>
                 <!-- Màn hình chơi -->
 <section id="game-screen" data-mood="thinking" hidden>
 
