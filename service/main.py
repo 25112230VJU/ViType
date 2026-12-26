@@ -6,9 +6,14 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from core.word_suggestion import engine
+from core.suggest import SpellChecker
 app = FastAPI(title="ViType")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Khởi tạo bộ kiểm tra chính tả một lần
+spell_checker = SpellChecker.from_json(
+    BASE_DIR / "data" / "word_freq.json"
+)
 
 app.mount(
     "/static",
@@ -125,4 +130,41 @@ def learn_word(request: LearnWordRequest):
         "success": True,
         "phrase": phrase,
         "message": "Đã học từ mới thành công."
+    }
+# ==========================================
+# API KIỂM TRA CHÍNH TẢ
+# ==========================================
+
+class SpellCheckRequest(BaseModel):
+    text: str = Field(max_length=5000)
+
+
+@app.post("/api/spell-check")
+def check_spelling(request: SpellCheckRequest):
+    text = request.text
+
+    if not text.strip():
+        return {
+            "total_errors": 0,
+            "errors": []
+        }
+
+    errors = spell_checker.check_text(text, k=3)
+
+    # Quy đổi vị trí ký tự sang UTF-16
+    # để đồng bộ với textarea trong JavaScript
+    offsets = [0]
+
+    for char in text:
+        offsets.append(
+            offsets[-1] + (2 if ord(char) > 0xFFFF else 1)
+        )
+
+    for error in errors:
+        error["start"] = offsets[error["start"]]
+        error["end"] = offsets[error["end"]]
+
+    return {
+        "total_errors": len(errors),
+        "errors": errors
     }

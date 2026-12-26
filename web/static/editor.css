@@ -2206,3 +2206,184 @@
         animation: none;
     }
 }
+/* ==========================================
+   MÈO CĂNG THẲNG KHI CÓ TỪ 3 LỖI CHÍNH TẢ
+   ========================================== */
+
+/* Đổi hình ảnh mèo */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-image {
+    content: url("/static/images/cat-stressed.png");
+}
+
+/* Điều chỉnh kích thước và vị trí */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-cat {
+    width: 155px;
+    left: -8px;
+    bottom: -5px;
+
+    animation: stressedCatShake 2.8s ease-in-out infinite;
+}
+
+/* Tắt hiệu ứng chớp mắt của ảnh đọc sách */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-cat::after {
+    display: none;
+}
+
+/* Ẩn vương miện, trái tim và các ngôi sao cũ */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-crown,
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.editor-star,
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)::before {
+    display: none;
+}
+
+/* Mèo run nhẹ vì quá nhiều lỗi */
+
+@keyframes stressedCatShake {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    15% {
+        transform: translateY(-3px) rotate(-2deg);
+    }
+
+    20% {
+        transform: translateX(2px) rotate(2deg);
+    }
+
+    25% {
+        transform: translateX(-2px) rotate(-2deg);
+    }
+
+    30% {
+        transform: translateX(2px) rotate(1deg);
+    }
+
+    35% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    65% {
+        transform: translateY(-3px);
+    }
+
+    80% {
+        transform: translateY(0);
+    }
+}
+
+/* Tắt chuyển động khi người dùng yêu cầu */
+
+#editor-mascot[data-mood="worried"][data-motion="off"]:not(.learn-happy):not(.changing-pose)
+.princess-cat {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+    .princess-cat {
+        animation: none;
+    }
+}
+/* ==========================================
+   MÈO VUI VẺ KHI KHÔNG CÒN LỖI CHÍNH TẢ
+   ========================================== */
+
+/* Chuyển sang ảnh mèo cười */
+
+#editor-mascot[data-mood="happy"]:not(.learn-happy):not(.changing-pose)
+.princess-image {
+    content: url("/static/images/cat-smile.png");
+}
+
+/* Tắt chớp mắt của ảnh mèo đọc sách */
+
+#editor-mascot[data-mood="happy"]:not(.learn-happy):not(.changing-pose)
+.princess-cat::after {
+    display: none;
+}
+
+/* Mèo nhún nhảy vui vẻ */
+
+#editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+.princess-cat {
+    animation:
+        happyCatBounce 1s ease-in-out 1,
+        princessSway 3.6s ease-in-out 1s infinite;
+}
+
+@keyframes happyCatBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    12% {
+        transform: translateY(3px) scale(1.03, 0.95);
+    }
+
+    30% {
+        transform: translateY(-12px) rotate(-5deg);
+    }
+
+    48% {
+        transform: translateY(0) scale(1.03, 0.96);
+    }
+
+    68% {
+        transform: translateY(-7px) rotate(4deg);
+    }
+
+    85% {
+        transform: translateY(0);
+    }
+}
+
+/* Ngôi sao lấp lánh */
+
+#editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+.editor-star {
+    animation: happyStarSparkle 1.8s ease-in-out infinite;
+}
+
+#editor-mascot[data-mood="happy"] .star-two {
+    animation-delay: 0.3s;
+}
+
+#editor-mascot[data-mood="happy"] .star-three {
+    animation-delay: 0.6s;
+}
+
+@keyframes happyStarSparkle {
+    0%, 100% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.35) rotate(25deg);
+        opacity: 1;
+    }
+}
+
+/* Hỗ trợ giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+    .princess-cat,
+
+    #editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+    .editor-star {
+        animation: none;
+    }
+}
