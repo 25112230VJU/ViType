@@ -2387,3 +2387,36 @@
         animation: none;
     }
 }
+/* =====================================
+   THÔNG BÁO CHUYỂN KIỂU GÕ
+   ===================================== */
+
+#editor-screen #convert-status {
+    margin-top: 14px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+#editor-screen #convert-status:empty {
+    display: none;
+}
+
+#editor-screen #convert-status:not(:empty) {
+    animation: convertMessageShow 0.3s ease-out;
+}
+
+@keyframes convertMessageShow {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

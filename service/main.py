@@ -1,3 +1,6 @@
+import re
+from typing import Literal
+from core.vietnamese_ime import process_telex, process_vni
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -167,4 +170,39 @@ def check_spelling(request: SpellCheckRequest):
     return {
         "total_errors": len(errors),
         "errors": errors
+    }
+# ==========================================
+# API CHUYỂN ĐỔI KIỂU GÕ TELEX / VNI
+# ==========================================
+
+class ConvertRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=50000)
+    mode: Literal["telex", "vni"]
+
+
+@app.post("/api/convert")
+def convert_typing(request: ConvertRequest):
+    """Chuyển đổi văn bản Telex/VNI sang tiếng Việt."""
+
+    # Lựa chọn thuật toán chuyển đổi
+    converter = (
+        process_telex
+        if request.mode == "telex"
+        else process_vni
+    )
+
+    # Xử lý từng từ, giữ nguyên dấu câu,
+    # khoảng trắng và ký tự xuống dòng
+    converted = re.sub(
+        r"\b[A-Za-z][A-Za-z0-9]*\b",
+        lambda match: converter(match.group(0)),
+        request.text
+    )
+
+    # Trả kết quả cho giao diện
+    return {
+        "original": request.text,
+        "converted": converted,
+        "mode": request.mode,
+        "changed": converted != request.text
     }

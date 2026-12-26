@@ -1078,3 +1078,220 @@ function celebrateNewWord() {
         resetCatCelebration();
     }, 2600);
 }
+// ==========================================
+// CHUYỂN ĐỔI KIỂU GÕ TELEX / VNI
+// ==========================================
+
+const inputMethodSelect =
+    document.getElementById("input-method");
+
+const convertTextButton =
+    document.getElementById("convert-text");
+
+
+// Thông báo kết quả chuyển đổi
+
+const convertStatus = document.createElement("div");
+
+convertStatus.id = "convert-status";
+convertStatus.setAttribute("role", "status");
+convertStatus.setAttribute("aria-live", "polite");
+
+const convertContainer =
+    document.getElementById("check-spelling").parentElement;
+
+convertContainer.insertAdjacentElement(
+    "afterend",
+    convertStatus
+);
+
+let convertMessageTimer;
+
+function showConvertMessage(message, isError = false) {
+
+    clearTimeout(convertMessageTimer);
+
+    convertStatus.textContent = message;
+
+    convertStatus.style.color =
+        isError ? "#C44F85" : "#27845A";
+
+    convertStatus.style.fontSize = "14px";
+    convertStatus.style.fontWeight = "500";
+
+    convertMessageTimer = setTimeout(() => {
+        convertStatus.textContent = "";
+    }, 3500);
+}
+
+
+// Xử lý chuyển đổi văn bản
+
+async function convertEditorText() {
+
+    const originalText = editorInput.value;
+
+    const start = editorInput.selectionStart;
+    const end = editorInput.selectionEnd;
+
+    const hasSelection = start !== end;
+
+    // Nếu có bôi đen thì chỉ chuyển đổi phần được chọn
+
+    const textToConvert = hasSelection
+        ? originalText.slice(start, end)
+        : originalText;
+
+    const mode = inputMethodSelect.value;
+
+    if (!textToConvert.trim()) {
+
+        showConvertMessage(
+            "Bạn hãy nhập văn bản trước nhé!",
+            true
+        );
+
+        editorInput.focus();
+
+        return;
+    }
+
+    if (textToConvert.length > 50000) {
+
+        showConvertMessage(
+            "Văn bản vượt quá 50.000 ký tự.",
+            true
+        );
+
+        return;
+    }
+
+    const originalButtonText =
+        convertTextButton.textContent;
+
+    convertTextButton.disabled = true;
+    convertTextButton.textContent = "Đang chuyển...";
+
+    try {
+
+        const response = await fetch("/api/convert", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                text: textToConvert,
+                mode: mode
+            })
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Không thể chuyển đổi.");
+        }
+
+        const data = await response.json();
+
+        if (typeof data.converted !== "string") {
+            throw new Error("Kết quả không hợp lệ.");
+        }
+
+        // Tránh ghi đè nếu người dùng vừa nhập thêm
+
+        if (editorInput.value !== originalText) {
+
+            showConvertMessage(
+                "Văn bản đã thay đổi. Hãy thử lại nhé!",
+                true
+            );
+
+            return;
+        }
+
+        if (data.converted === textToConvert) {
+
+            showConvertMessage(
+                "Không có nội dung cần chuyển đổi."
+            );
+
+            return;
+        }
+
+        // Ghép lại phần văn bản đã chuyển đổi
+
+        const newText = hasSelection
+            ? originalText.slice(0, start)
+                + data.converted
+                + originalText.slice(end)
+            : data.converted;
+
+        // Cập nhật nội dung soạn thảo
+
+        editorInput.value = newText;
+
+        // Kích hoạt các chức năng đang lắng nghe input
+        // bao gồm lưu lịch sử, đếm từ và gợi ý
+
+        editorInput.dispatchEvent(
+            new Event("input", {
+                bubbles: true
+            })
+        );
+
+        // Khôi phục vị trí con trỏ
+
+        editorInput.focus();
+
+        if (hasSelection) {
+
+            editorInput.setSelectionRange(
+                start,
+                start + data.converted.length
+            );
+
+        } else {
+
+            editorInput.setSelectionRange(
+                newText.length,
+                newText.length
+            );
+        }
+
+        const modeName =
+            mode === "telex" ? "Telex" : "VNI";
+
+        showConvertMessage(
+            `Đã chuyển đổi ${modeName} thành công ♡`
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Lỗi chuyển đổi kiểu gõ:",
+            error
+        );
+
+        showConvertMessage(
+            "Không thể chuyển đổi. Vui lòng thử lại!",
+            true
+        );
+
+    } finally {
+
+        convertTextButton.disabled = false;
+
+        convertTextButton.textContent =
+            originalButtonText;
+    }
+}
+
+
+// Gắn sự kiện cho nút chuyển kiểu gõ
+
+convertTextButton.addEventListener(
+    "click",
+    convertEditorText
+);
