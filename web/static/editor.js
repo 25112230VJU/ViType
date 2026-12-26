@@ -132,6 +132,10 @@ editorExampleButton.addEventListener("click", () => {
 
     lastExample = example;
 
+    // Cập nhật gợi ý từ
+
+    updateWordSuggestions();
+
     // Cập nhật bộ đếm
 
     updateEditorCount();
@@ -314,6 +318,8 @@ function undoEditor() {
 
     updateUndoButton();
 
+    updateWordSuggestions();
+
     editorStatus.textContent = "";
 
     // Đưa con trỏ về cuối văn bản
@@ -380,3 +386,477 @@ editorInput.addEventListener("keydown", event => {
 // Khởi tạo trạng thái nút
 
 updateUndoButton();
+// ========================================
+// GỢI Ý TỪ THEO THỜI GIAN THỰC
+// ========================================
+
+// Khu vực hiển thị các từ gợi ý
+
+const wordSuggestions =
+    document.getElementById("word-suggestions");
+
+// Bộ đếm thời gian chờ
+
+let suggestionTimer;
+
+// Quản lý thứ tự các yêu cầu gửi đến API
+
+let suggestionRequestId = 0;
+
+
+// Hiển thị thông báo trên thanh gợi ý
+
+function showSuggestionMessage(message) {
+
+    wordSuggestions.replaceChildren();
+
+    const placeholder = document.createElement("span");
+
+    placeholder.className = "suggestion-placeholder";
+
+    placeholder.textContent = message;
+
+    wordSuggestions.appendChild(placeholder);
+
+}
+
+
+// Lấy phần từ đang nhập trước con trỏ
+
+function getCurrentPrefix() {
+
+    const cursorPosition = editorInput.selectionStart;
+
+    const textBeforeCursor =
+        editorInput.value.slice(0, cursorPosition);
+
+    const match =
+        textBeforeCursor.match(/[\p{L}\p{M}]+$/u);
+
+    return match ? match[0] : "";
+
+}
+
+
+// Hiển thị danh sách từ gợi ý
+
+function displayWordSuggestions(suggestions, isPrediction = false) {
+
+    // Xóa gợi ý cũ
+
+    wordSuggestions.replaceChildren();
+
+    // Không tìm thấy từ phù hợp
+
+    if (suggestions.length === 0) {
+
+        showSuggestionMessage(
+            "Chưa tìm thấy từ gợi ý phù hợp."
+        );
+
+        return;
+    }
+
+    // Tạo nút cho từng từ gợi ý
+
+    suggestions.forEach(word => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.textContent = word;
+
+        button.className = "suggestion-word";
+
+// Ghi nhận phiên bản gợi ý hiện tại
+
+const requestAtRender = suggestionRequestId;
+
+// Giữ vị trí con trỏ khi bấm chuột
+
+button.addEventListener("mousedown", event => {
+
+    event.preventDefault();
+
+});
+
+// Xử lý khi người dùng chọn từ
+
+button.addEventListener("click", () => {
+
+    if (requestAtRender === suggestionRequestId) {
+
+        insertSuggestedWord(word, isPrediction);
+
+    }
+
+});
+
+wordSuggestions.appendChild(button);
+
+    });
+
+}
+
+
+// Gửi yêu cầu đến FastAPI
+
+async function fetchWordSuggestions(prefix, requestId) {
+
+    try {
+
+        const response = await fetch("/api/suggest", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                prefix: prefix,
+                top_k: 5
+
+            })
+
+        });
+
+        // Kiểm tra phản hồi từ máy chủ
+
+        if (!response.ok) {
+
+            throw new Error("Không thể lấy gợi ý từ.");
+
+        }
+
+        const data = await response.json();
+
+        // Bỏ qua kết quả cũ nếu người dùng đã nhập tiếp
+
+        if (requestId !== suggestionRequestId) {
+            return;
+        }
+
+        // Hiển thị kết quả
+
+        displayWordSuggestions(data.suggestions);
+
+    } catch (error) {
+
+        if (requestId !== suggestionRequestId) {
+            return;
+        }
+
+        console.error(error);
+
+        showSuggestionMessage(
+            "Không thể kết nối dịch vụ gợi ý từ."
+        );
+
+    }
+
+}
+
+
+// Cập nhật gợi ý khi nội dung thay đổi
+
+// Cập nhật gợi ý theo nội dung đang nhập
+
+function updateWordSuggestions() {
+
+    clearTimeout(suggestionTimer);
+
+    const requestId = ++suggestionRequestId;
+
+    const prefix = getCurrentPrefix();
+
+    const previousWord = getPreviousWord();
+
+    // Trường hợp 1: Đang nhập một từ
+    // Sử dụng thuật toán Trie
+
+    if (prefix && prefix.length <= 100) {
+
+        suggestionTimer = setTimeout(() => {
+
+            fetchWordSuggestions(
+                prefix,
+                requestId
+            );
+
+        }, 200);
+
+        return;
+    }
+
+    // Trường hợp 2: Vừa nhập dấu cách
+    // Sử dụng mô hình Bigram
+
+    if (previousWord && previousWord.length <= 100) {
+
+        suggestionTimer = setTimeout(() => {
+
+            fetchNextWordSuggestions(
+                previousWord,
+                requestId
+            );
+
+        }, 200);
+
+        return;
+    }
+
+    // Trường hợp 3: Không có dữ liệu phù hợp
+
+    showSuggestionMessage(
+        "Gợi ý sẽ xuất hiện khi bạn nhập..."
+    );
+
+}
+
+
+// Theo dõi thao tác nhập văn bản
+
+editorInput.addEventListener("input", event => {
+
+    if (!event.isComposing) {
+
+        updateWordSuggestions();
+
+    }
+
+});
+
+
+// Cập nhật khi hoàn thành gõ tiếng Việt
+
+editorInput.addEventListener(
+    "compositionend",
+    updateWordSuggestions
+);
+
+
+// Cập nhật khi người dùng di chuyển con trỏ
+
+editorInput.addEventListener(
+    "click",
+    updateWordSuggestions
+);
+// ========================================
+// CHÈN TỪ GỢI Ý VÀO VĂN BẢN
+// ========================================
+
+// ========================================
+// CHÈN TỪ GỢI Ý TRIE VÀ BIGRAM
+// ========================================
+
+function insertSuggestedWord(word, isPrediction = false) {
+
+    const text = editorInput.value;
+
+    const cursorPosition =
+        editorInput.selectionStart;
+
+    let start;
+    let end;
+
+    let selectedWord = word;
+
+    // Trường hợp 1: Dự đoán bằng Bigram
+
+    if (isPrediction) {
+
+        // Kiểm tra còn từ đứng trước dấu cách
+
+        if (!getPreviousWord()) {
+            return;
+        }
+
+        // Chèn thêm từ tại vị trí con trỏ
+
+        start = cursorPosition;
+        end = cursorPosition;
+
+        // Tránh dính vào từ phía sau
+
+        if (/^[\p{L}\p{M}\p{N}]/u.test(
+            text.slice(cursorPosition)
+        )) {
+
+            selectedWord += " ";
+
+        }
+
+    } else {
+
+        // Trường hợp 2: Gợi ý bằng Trie
+
+        const prefix = getCurrentPrefix();
+
+        if (!prefix) {
+            return;
+        }
+
+        start = cursorPosition - prefix.length;
+
+        const remainingWord =
+            text.slice(cursorPosition)
+                .match(/^[\p{L}\p{M}]+/u);
+
+        end =
+            cursorPosition +
+            (remainingWord
+                ? remainingWord[0].length
+                : 0);
+
+        // Giữ chữ cái đầu viết hoa
+
+        if (/^\p{Lu}/u.test(prefix)) {
+
+            selectedWord =
+                word.charAt(0).toUpperCase()
+                + word.slice(1);
+
+        }
+
+    }
+
+    // Kiểm tra giới hạn ký tự
+
+    if (
+        text.length - (end - start)
+        + selectedWord.length > editorInput.maxLength
+    ) {
+
+        editorStatus.textContent =
+            "Văn bản vượt quá giới hạn ký tự.";
+
+        return;
+    }
+
+    // Chèn văn bản được chọn
+
+    editorInput.setRangeText(
+        selectedWord,
+        start,
+        end,
+        "end"
+    );
+
+    // Lưu lịch sử hoàn tác
+
+    saveEditorHistory();
+
+    // Cập nhật bộ đếm
+
+    updateEditorCount();
+
+    // Xóa thông báo cũ
+
+    editorStatus.textContent = "";
+
+    // Hủy yêu cầu gợi ý cũ
+
+    clearTimeout(suggestionTimer);
+
+    suggestionRequestId++;
+
+    // Đặt lại thanh gợi ý
+
+    showSuggestionMessage(
+        "Gợi ý sẽ xuất hiện khi bạn nhập..."
+    );
+
+    // Đưa con trỏ trở lại ô nhập
+
+    editorInput.focus();
+
+}
+// ========================================
+// DỰ ĐOÁN TỪ TIẾP THEO - BIGRAM
+// ========================================
+
+// Lấy từ đứng trước khoảng trắng
+
+function getPreviousWord() {
+
+    const cursorPosition =
+        editorInput.selectionStart;
+
+    const textBeforeCursor =
+        editorInput.value.slice(0, cursorPosition);
+
+    // Tìm từ cuối cùng trước dấu cách
+
+    const match =
+        textBeforeCursor.match(/([\p{L}\p{M}]+)[ \t]+$/u);
+
+    return match ? match[1] : "";
+
+}
+// Gửi yêu cầu dự đoán từ tiếp theo
+
+async function fetchNextWordSuggestions(
+    lastWord,
+    requestId
+) {
+
+    try {
+
+        const response = await fetch("/api/predict", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                last_word: lastWord,
+                top_k: 5
+
+            })
+
+        });
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Không thể dự đoán từ tiếp theo."
+            );
+
+        }
+
+        const data = await response.json();
+
+        // Bỏ qua kết quả cũ
+
+        if (requestId !== suggestionRequestId) {
+            return;
+        }
+
+        // Hiển thị kết quả Bigram
+
+        displayWordSuggestions(
+            data.suggestions,
+            true
+        );
+
+    } catch (error) {
+
+        if (requestId !== suggestionRequestId) {
+            return;
+        }
+
+        console.error(error);
+
+        showSuggestionMessage(
+            "Không thể kết nối dịch vụ dự đoán từ."
+        );
+
+    }
+
+}

@@ -3,7 +3,9 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
+from core.word_suggestion import engine
 app = FastAPI(title="ViType")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,3 +25,78 @@ def home():
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "message": "ViType is running"}
+
+# ========================================
+# API GỢI Ý TỪ - TRIE
+# ========================================
+
+# Cấu trúc dữ liệu đầu vào
+
+class SuggestionRequest(BaseModel):
+    prefix: str = Field(max_length=100)
+    top_k: int = Field(default=5, ge=1, le=5)
+
+
+# Nhận tiền tố và trả về danh sách gợi ý
+
+@app.post("/api/suggest")
+def suggest_words(request: SuggestionRequest):
+
+    # Loại bỏ khoảng trắng dư thừa
+    prefix = request.prefix.strip()
+
+    # Không xử lý khi chưa nhập nội dung
+    if not prefix:
+        return {
+            "prefix": "",
+            "suggestions": []
+        }
+
+    # Gọi thuật toán Trie của Phương
+    suggestions = engine.suggest_words(
+        prefix,
+        top_k=request.top_k
+    )
+
+    # Trả kết quả về giao diện
+    return {
+        "prefix": prefix,
+        "suggestions": suggestions
+    }
+    # ========================================
+# API DỰ ĐOÁN TỪ TIẾP THEO - BIGRAM
+# ========================================
+
+# Cấu trúc dữ liệu đầu vào
+
+class PredictionRequest(BaseModel):
+    last_word: str = Field(max_length=100)
+    top_k: int = Field(default=5, ge=1, le=5)
+
+
+# Dự đoán từ tiếp theo
+
+@app.post("/api/predict")
+def predict_next_word(request: PredictionRequest):
+
+    # Loại bỏ khoảng trắng dư thừa
+    last_word = request.last_word.strip()
+
+    # Kiểm tra dữ liệu đầu vào
+    if not last_word:
+        return {
+            "last_word": "",
+            "suggestions": []
+        }
+
+    # Gọi mô hình Bigram của Phương
+    suggestions = engine.predict_next_word(
+        last_word,
+        top_k=request.top_k
+    )
+
+    # Trả kết quả về giao diện
+    return {
+        "last_word": last_word,
+        "suggestions": suggestions
+    }
