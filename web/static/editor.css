@@ -1870,3 +1870,32 @@
     }
 
 }
+/* =====================================
+   HIỆU ỨNG SAO CHÉP THÀNH CÔNG
+   ===================================== */
+
+#editor-screen #editor-copy.copied {
+    background: #DCF5E8;
+
+    color: #27845A;
+
+    border-radius: 10px;
+
+    animation: copySuccess 0.35s ease;
+}
+
+@keyframes copySuccess {
+
+    0% {
+        transform: scale(0.9);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
