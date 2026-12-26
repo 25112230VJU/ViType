@@ -4,7 +4,10 @@ from core.vietnamese_ime import normalize_unicode, process_telex, process_vni
 
 def test_dfa_valid_syllables():
     dfa = VietnameseSyllableDFA()
-    valid_words = ["a", "em", "tiếng", "việt", "nghiêng", "khuya", "toán", "trường", "nghĩa", "kẻ", "qua"]
+    valid_words = [
+        "a", "em", "tiếng", "việt", "nghiêng", "khuya", "toán", "trường",
+        "nghĩa", "kẻ", "qua", "cây", "cầu", "nếu", "ký", "kỹ", "kỳ",
+    ]
     for word in valid_words:
         assert dfa.accepts(word) is True, f"Lẽ ra phải chấp nhận từ: {word}"
 
