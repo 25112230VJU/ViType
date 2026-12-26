@@ -67,7 +67,8 @@ def test_empty_and_multiword_input(sc):
 def test_check_text(sc):
     errors = sc.check_text("hoc sinh viet nam")
     assert [e["word"] for e in errors] == ["hoc", "viet"]     # sinh, nam là âm tiết hợp lệ
-    assert errors[0] == {"index": 0, "word": "hoc", "suggestions": ["học"]}
+    assert errors[0]["index"] == 0
+    assert errors[0]["suggestions"] == ["học"]
     assert errors[1]["index"] == 2
     assert errors[1]["suggestions"][0] == "việt"
 
@@ -90,3 +91,17 @@ def test_from_json(tmp_path):
     path.write_text(json.dumps(WORD_FREQ, ensure_ascii=False), encoding="utf-8")
     sc = SpellChecker.from_json(path)
     assert sc.suggest("viet")[0]["word"] == "việt"
+    
+
+def test_check_text_ignores_punctuation():
+    sc = SpellChecker({"tôi đi học": 100, "ở trường": 90, "xin chào bạn": 80})
+    assert sc.check_text("Tôi đi học ở trường.") == []
+    assert sc.check_text("Xin chào bạn!") == []
+
+
+def test_check_text_positions_use_original_text():
+    sc = SpellChecker({"tôi đi học": 100, "ở trường": 90})
+    text = "Tôi đi hocc, ở trường."
+    errors = sc.check_text(text)
+    assert [e["original"] for e in errors] == ["hocc"]
+    assert text[errors[0]["start"]:errors[0]["end"]] == "hocc"
