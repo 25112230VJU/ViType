@@ -10,6 +10,7 @@ Xếp hạng gợi ý: khoảng cách Levenshtein nhỏ hơn thì đứng trư�
 thì từ có tần suất cao hơn đứng trước; vẫn bằng nhau thì theo chữ cái.
 """
 import json
+import re
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -21,6 +22,15 @@ def clean(text: str) -> str:
     """Chuẩn hóa giống normalize_text của word_suggestion: thường, gọn khoảng trắng, NFC."""
     return unicodedata.normalize("NFC", " ".join(text.strip().lower().split()))
 
+WORD_RE = re.compile(r"(?:[^\W\d_]|[\u0300-\u036f])+")
+
+def match_case(original: str, suggestion: str) -> str:
+    """Giữ kiểu chữ người dùng gõ: HỌC / Học / học."""
+    if len(original) > 1 and original.isupper():
+        return suggestion.upper()
+    if original[:1].isupper():
+        return suggestion[:1].upper() + suggestion[1:]
+    return suggestion
 
 def default_tolerance(syllable: str) -> int:
     """Âm tiết ngắn thì chỉ cho sai 1 ký tự, nếu không sẽ khớp quá nhiều từ."""
@@ -64,12 +74,20 @@ class SpellChecker:
                 for d, w in found[:k]]
 
     def check_text(self, text: str, k: int = 3) -> list[dict]:
-        """Kiểm tra cả câu, trả về danh sách các âm tiết sai:
-        [{"index": vị_trí, "word": âm_tiết_gõ, "suggestions": [..]}, ...]."""
         errors = []
-        for i, syllable in enumerate(clean(text).split()):
-            if syllable not in self.syllable_freq:
-                options = self.suggest(syllable, k=k)
-                errors.append({"index": i, "word": syllable,
-                               "suggestions": [o["word"] for o in options]})
+        for index, m in enumerate(WORD_RE.finditer(text)):
+            original = m.group()
+            syllable = clean(original)
+            if syllable in self.syllable_freq:
+                continue
+            options = self.suggest(syllable, k=k)
+            errors.append({
+                "index": index,
+                "word": syllable,
+                "original": original,
+                "start": m.start(),
+                "end": m.end(),
+                "suggestions": [match_case(original, o["word"]) for o in options],
+            })
         return errors
+            
