@@ -860,3 +860,221 @@ async function fetchNextWordSuggestions(
     }
 
 }
+// ==========================================
+// HỌC TỪ MỚI - KIỂM TRA VĂN BẢN ĐƯỢC CHỌN
+// ==========================================
+
+const editorLearnButton = document.getElementById("editor-learn");
+
+function getSelectedPhrase() {
+    const start = editorInput.selectionStart;
+    const end = editorInput.selectionEnd;
+
+    return editorInput.value
+        .slice(start, end)
+        .trim()
+        .replace(/\s+/g, " ");
+}
+
+function updateLearnButton() {
+    const phrase = getSelectedPhrase();
+
+    const isValid =
+        phrase.length > 0 &&
+        phrase.length <= 100 &&
+        /\p{L}/u.test(phrase);
+
+    editorLearnButton.disabled = !isValid;
+
+    editorLearnButton.title = isValid
+        ? "Học từ hoặc cụm từ đã chọn"
+        : "Bôi đen từ hoặc cụm từ để học";
+}
+
+editorInput.addEventListener("select", updateLearnButton);
+editorInput.addEventListener("input", updateLearnButton);
+editorInput.addEventListener("click", updateLearnButton);
+editorInput.addEventListener("keyup", updateLearnButton);
+
+document.addEventListener("selectionchange", () => {
+    if (document.activeElement === editorInput) {
+        updateLearnButton();
+    }
+});
+
+updateLearnButton();
+// ==========================================
+// GỬI YÊU CẦU HỌC TỪ MỚI
+// ==========================================
+
+let isLearning = false;
+
+async function learnSelectedPhrase() {
+    const phrase = getSelectedPhrase();
+
+    if (isLearning || !phrase ||
+        phrase.length > 100 || !/\p{L}/u.test(phrase)) {
+        return;
+    }
+
+    isLearning = true;
+
+    editorLearnButton.disabled = true;
+    editorLearnButton.textContent = "Đang học...";
+    editorStatus.textContent = "";
+
+    try {
+        const response = await fetch("/api/learn", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                phrase: phrase
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Không thể học từ mới.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("Học từ mới thất bại.");
+        }
+
+        editorStatus.textContent =
+            `Đã học thành công “${phrase}” ♡`;
+
+        editorStatus.style.color = "#B8457B";
+        celebrateNewWord();
+
+        updateWordSuggestions();
+s
+    } catch (error) {
+        editorStatus.textContent =
+            "Chưa thể học từ mới. Vui lòng thử lại.";
+
+        editorStatus.style.color = "#C44F65";
+
+        console.error("Lỗi học từ mới:", error);
+
+    } finally {
+        isLearning = false;
+
+        editorLearnButton.textContent = "＋ Học từ mới";
+
+        updateLearnButton();
+    }
+}
+
+editorLearnButton.addEventListener(
+    "click",
+    learnSelectedPhrase
+);
+// ==========================================
+// BÉ MÈO VUI VẺ KHI HỌC ĐƯỢC TỪ MỚI
+// ==========================================
+
+// ==========================================
+// ĐIỀU KHIỂN TƯ THẾ BÉ MÈO
+// ==========================================
+
+const catBookDown = editorMascot.querySelector(".pose-book-down");
+const catJump = editorMascot.querySelector(".pose-jump");
+const catSmile = editorMascot.querySelector(".pose-smile");
+
+const catPoses = [catBookDown, catJump, catSmile];
+
+let celebrationTimers = [];
+
+// Chuyển đổi hình ảnh bé mèo
+function showCatPose(pose = null) {
+    catPoses.forEach(image => {
+        image.hidden = image !== pose;
+    });
+
+    editorMascot.classList.toggle(
+        "changing-pose",
+        pose !== null
+    );
+}
+
+// Đặt lịch chuyển động
+function scheduleCelebration(callback, delay) {
+    const timer = setTimeout(callback, delay);
+    celebrationTimers.push(timer);
+}
+
+// Hủy hiệu ứng cũ
+function resetCatCelebration() {
+    celebrationTimers.forEach(timer => {
+        clearTimeout(timer);
+    });
+
+    celebrationTimers = [];
+
+    editorMascot.classList.remove("learn-happy");
+
+    showCatPose();
+}
+
+// ==========================================
+// ĂN MỪNG KHI HỌC ĐƯỢC TỪ MỚI
+// ==========================================
+
+function celebrateNewWord() {
+    if (!editorMascot || catPoses.some(image => !image)) {
+        return;
+    }
+
+    resetCatCelebration();
+
+    // Kiểm tra cài đặt chuyển động
+    if (
+        editorMascot.dataset.motion !== "on" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        return;
+    }
+
+    // Không đổi tư thế nếu ảnh chưa tải thành công
+    if (catPoses.some(image =>
+        !image.complete || image.naturalWidth === 0
+    )) {
+        return;
+    }
+
+    // 0,2 giây: đặt sách xuống
+    scheduleCelebration(() => {
+        showCatPose(catBookDown);
+    }, 200);
+
+    // 0,6 giây: nhảy lần thứ nhất
+    scheduleCelebration(() => {
+        showCatPose(catJump);
+
+        editorMascot.classList.add("learn-happy");
+    }, 600);
+
+    // 1,2 giây: chạm đất
+    scheduleCelebration(() => {
+        showCatPose(catBookDown);
+    }, 1200);
+
+    // 1,4 giây: nhảy lần hai và cười
+    scheduleCelebration(() => {
+        showCatPose(catSmile);
+    }, 1400);
+
+    // 2,1 giây: chuẩn bị cầm sách
+    scheduleCelebration(() => {
+        showCatPose(catBookDown);
+    }, 2100);
+
+    // 2,6 giây: trở lại đọc sách
+    scheduleCelebration(() => {
+        resetCatCelebration();
+    }, 2600);
+}

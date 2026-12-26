@@ -356,8 +356,9 @@
 #editor-screen .editor-tools {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
 
-    gap: 12px;
+    gap: 8px;
 }
 
 #editor-screen .editor-tools button {
@@ -1898,4 +1899,310 @@
         transform: scale(1);
     }
 
+}
+/* ==============================
+   NÚT HỌC TỪ MỚI
+   ============================== */
+
+#editor-screen #editor-learn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+    border: 1px solid #f3c5dc;
+    border-radius: 10px;
+
+    background: #fce1ee;
+    color: #b8457b;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+}
+
+/* Khi di chuột vào */
+#editor-screen #editor-learn:hover:not(:disabled) {
+    background: #facde3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 79, 133, 0.16);
+}
+
+/* Khi nhấn nút */
+#editor-screen #editor-learn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* Khi chưa bôi đen văn bản */
+#editor-screen #editor-learn:disabled {
+    background: #fdf1f7;
+    border-color: #f5ddea;
+    color: #bd8da5;
+
+    opacity: 0.7;
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* Khi sử dụng bàn phím */
+#editor-screen #editor-learn:focus-visible {
+    outline: 2px solid #e995bd;
+    outline-offset: 3px;
+}
+/* ==========================================
+   BÉ MÈO VUI VẺ KHI HỌC ĐƯỢC TỪ MỚI
+   ========================================== */
+
+#editor-mascot .learn-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#editor-mascot .learn-heart {
+    position: absolute;
+    opacity: 0;
+    line-height: 1;
+    filter: drop-shadow(0 2px 3px #efa3c566);
+}
+
+#editor-mascot .heart-one {
+    left: 17%;
+    top: 45%;
+    color: #f28db7;
+    font-size: 18px;
+    --heart-x: -12px;
+    --heart-delay: 0s;
+}
+
+#editor-mascot .heart-two {
+    left: 33%;
+    top: 32%;
+    color: #ffa6cb;
+    font-size: 13px;
+    --heart-x: -7px;
+    --heart-delay: 0.15s;
+}
+
+#editor-mascot .heart-three {
+    right: 15%;
+    top: 40%;
+    color: #ed79a9;
+    font-size: 20px;
+    --heart-x: 12px;
+    --heart-delay: 0.1s;
+}
+
+#editor-mascot .heart-four {
+    right: 30%;
+    top: 28%;
+    color: #ffbbd8;
+    font-size: 15px;
+    --heart-x: 6px;
+    --heart-delay: 0.28s;
+}
+
+/* Trái tim bay lên */
+
+#editor-mascot[data-motion="on"].learn-happy .learn-heart {
+    animation: learnHeartFloat 1.15s ease-out
+               var(--heart-delay) both;
+}
+
+@keyframes learnHeartFloat {
+    0% {
+        opacity: 0;
+        transform: translate(0, 8px) scale(0.3);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1.15);
+    }
+
+    65% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--heart-x), -35px)
+                   scale(0.65);
+    }
+}
+
+/* ==========================================
+   CHUYỂN ĐỔI TƯ THẾ BÉ MÈO
+   ========================================== */
+
+#editor-mascot .cat-pose {
+    position: absolute;
+
+    width: 100%;
+    height: auto;
+
+    bottom: 0;
+    left: 0;
+
+    object-fit: contain;
+    transform-origin: center bottom;
+
+    pointer-events: none;
+    user-select: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(100, 73, 150, 0.12)
+    );
+
+    z-index: 3;
+}
+
+#editor-mascot .cat-pose[hidden] {
+    display: none;
+}
+
+/* Tạm ẩn ảnh đọc sách khi đổi tư thế */
+
+#editor-mascot.changing-pose .princess-image {
+    visibility: hidden;
+}
+
+/* Tạm tắt lớp chớp mắt */
+
+#editor-mascot.changing-pose .princess-cat::after {
+    animation: none;
+    opacity: 0;
+}
+
+/* Tạm dừng đung đưa khi ăn mừng */
+
+#editor-mascot.changing-pose .princess-cat {
+    animation-play-state: paused;
+}
+
+/* ==========================================
+   MÈO ĐẶT SÁCH XUỐNG
+   ========================================== */
+
+#editor-mascot .pose-book-down:not([hidden]) {
+    animation: kittenPutBookDown 0.35s ease-out;
+}
+
+@keyframes kittenPutBookDown {
+    0% {
+        transform: translateY(-3px);
+    }
+
+    65% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   MÈO NHẢY VUI MỪNG
+   ========================================== */
+
+#editor-mascot .pose-jump:not([hidden]) {
+    animation: kittenJump 0.6s ease-in-out;
+}
+
+@keyframes kittenJump {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    20% {
+        transform: translateY(2px) scale(1.02, 0.97);
+    }
+
+    50% {
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    80% {
+        transform: translateY(1px) scale(1.01, 0.99);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================
+   MÈO CƯỜI HÍP MẮT
+   ========================================== */
+
+#editor-mascot .pose-smile:not([hidden]) {
+    animation: kittenSmile 0.7s ease-in-out;
+}
+
+@keyframes kittenSmile {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    35% {
+        transform: translateY(-6px) rotate(-3deg);
+    }
+
+    65% {
+        transform: translateY(-2px) rotate(3deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* ==========================================
+   VƯƠNG MIỆN NẢY THEO BÉ MÈO
+   ========================================== */
+
+#editor-mascot.learn-happy .princess-crown {
+    animation: happyCrownBounce 0.65s
+               ease-in-out 2;
+}
+
+@keyframes happyCrownBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-12deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(5deg);
+    }
+}
+
+/* Hỗ trợ chế độ giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot[data-motion="on"].learn-happy .learn-heart,
+    #editor-mascot.learn-happy .princess-crown,
+    #editor-mascot .cat-pose:not([hidden]) {
+        animation: none;
+    }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot.learn-happy .learn-heart,
+    #editor-mascot[data-motion="on"].learn-happy .princess-cat {
+        animation: none;
+    }
 }

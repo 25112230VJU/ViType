@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -99,4 +99,30 @@ def predict_next_word(request: PredictionRequest):
     return {
         "last_word": last_word,
         "suggestions": suggestions
+    }
+
+# ==============================
+# API học từ mới
+# ==============================
+
+class LearnWordRequest(BaseModel):
+    phrase: str = Field(min_length=1, max_length=100)
+
+
+@app.post("/api/learn")
+def learn_word(request: LearnWordRequest):
+    phrase = " ".join(request.phrase.split())
+
+    if not phrase or not any(char.isalpha() for char in phrase):
+        raise HTTPException(
+            status_code=400,
+            detail="Vui lòng nhập từ hoặc cụm từ hợp lệ."
+        )
+
+    engine.learn_new_word(phrase)
+
+    return {
+        "success": True,
+        "phrase": phrase,
+        "message": "Đã học từ mới thành công."
     }

@@ -240,6 +240,13 @@
 
                 <div class="editor-tools">
 
+                    <button id="editor-learn"
+                            type="button"
+                            title="Bôi đen từ hoặc cụm từ để học"
+                            disabled>
+                        ＋ Học từ mới
+                    </button>
+
                     <button id="editor-undo"
                             type="button"
                             disabled>
@@ -338,21 +345,57 @@
     <!-- Vương miện -->
     <div class="princess-crown"></div>
 
+    <!-- Trái tim khi học được từ mới -->
+<div class="learn-hearts">
+    <span class="learn-heart heart-one">♥</span>
+    <span class="learn-heart heart-two">♥</span>
+    <span class="learn-heart heart-three">♥</span>
+    <span class="learn-heart heart-four">♥</span>
+</div>
+
     <!-- Bé mèo -->
     <div class="princess-cat">
 
-        <img
-            src="/static/images/reading-cat.png"
-            alt=""
-            class="princess-image"
-            draggable="false"
-        >
+    <!-- Mèo đọc sách bình thường -->
+    <img
+        src="/static/images/reading-cat.png"
+        alt=""
+        class="princess-image"
+        draggable="false"
+    >
 
-        <!-- Hiệu ứng chớp mắt -->
-        <span class="princess-eye left"></span>
-        <span class="princess-eye right"></span>
+    <!-- Hiệu ứng chớp mắt -->
+    <span class="princess-eye left"></span>
+    <span class="princess-eye right"></span>
 
-    </div>
+    <!-- Mèo đặt sách xuống -->
+    <img
+        src="/static/images/cat-book-down.png"
+        alt=""
+        class="cat-pose pose-book-down"
+        draggable="false"
+        hidden
+    >
+
+    <!-- Mèo nhảy vui mừng -->
+    <img
+        src="/static/images/cat-jump.png"
+        alt=""
+        class="cat-pose pose-jump"
+        draggable="false"
+        hidden
+    >
+
+    <!-- Mèo cười híp mắt -->
+    <img
+        src="/static/images/cat-smile.png"
+        alt=""
+        class="cat-pose pose-smile"
+        draggable="false"
+        hidden
+    >
+
+</div>
 
 </div>
             </div>
