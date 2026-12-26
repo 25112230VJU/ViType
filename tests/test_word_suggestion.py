@@ -18,6 +18,11 @@ def main():
 
     print("\n=== 4. GAME: DỮ LIỆU THEO CẤP ĐỘ ===")
     print("Ca dao basic:", len(engine.get_game_idioms("basic")), "câu")
+    print("Ca dao intermediate:", len(engine.get_game_idioms("intermediate")), "câu")
+    print("Ca dao advanced:", len(engine.get_game_idioms("advanced")), "câu")
+    print("Demo Dễ:", engine.generate_fill_in_blank("basic"))
+    print("Demo Trung bình:", engine.generate_fill_in_blank("intermediate"))
+    print("Demo Khó:", engine.generate_fill_in_blank("advanced"))
 
     print("\n=== 5. DASHBOARD: SO SÁNH TRIE VS RADIX TREE ===")
     stats = engine.benchmark_trees()

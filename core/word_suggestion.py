@@ -1,4 +1,5 @@
 import json
+import random
 import time
 import unicodedata
 from collections import defaultdict
@@ -230,7 +231,7 @@ class ViTypeSuggestionEngine:
                 self.idioms = json.load(f)
 
     def suggest_words(self, prefix: str, top_k: int = 5) -> list[str]:
-        """Gợi ý từ theo tiền tố (tự động hỗ trợ cả có dấu và không dấu, đổi đ -> d)."""
+        """Gợi ý từ theo tiền tố (hỗ trợ cả có dấu và không dấu, đổi đ -> d)."""
         clean = normalize_text(prefix)
         if not clean:
             return []
@@ -256,11 +257,51 @@ class ViTypeSuggestionEngine:
         self.bigram.train_sentence(clean)
 
     def get_game_idioms(self, level: str = "basic") -> list[dict]:
-        """Lọc ca dao/tục ngữ theo cấp độ cho Phong cách 2 (Game)."""
+        """Lọc ca dao/tục ngữ theo cấp độ (basic / intermediate / advanced)."""
         return [item for item in self.idioms if item.get("level") == level]
 
+    def generate_fill_in_blank(self, level: str = "basic") -> dict | None:
+        """
+        Sinh 1 câu hỏi điền từ còn thiếu:
+        - basic: ẩn 1 từ
+        - intermediate: ẩn 2 hoặc 3 từ
+        - advanced: ẩn 4 hoặc 5 từ
+        """
+        pool = self.get_game_idioms(level)
+        if not pool:
+            pool = self.idioms
+        if not pool:
+            return None
+
+        item = random.choice(pool)
+        words = item["text"].split()
+        total_words = len(words)
+
+        if level == "basic":
+            num_blanks = 1
+        elif level == "intermediate":
+            num_blanks = random.choice([2, 3])
+        else:
+            num_blanks = random.choice([4, 5])
+
+        num_blanks = min(num_blanks, max(1, total_words - 1))
+        blank_indices = sorted(random.sample(range(total_words), num_blanks))
+        blank_set = set(blank_indices)
+
+        masked_words = ["___" if i in blank_set else w for i, w in enumerate(words)]
+        answers = [words[i] for i in blank_indices]
+
+        return {
+            "level": level,
+            "question": " ".join(masked_words),
+            "answers": answers,
+            "full_text": item["text"],
+            "meaning": item.get("meaning", ""),
+            "blank_count": num_blanks,
+        }
+
     def benchmark_trees(self, test_prefixes: list[str] | None = None) -> dict:
-        """Số liệu so sánh Trie vs Radix Tree cho Phong cách 3 (Dashboard)."""
+        """Số liệu so sánh Trie vs Radix Tree cho Dashboard."""
         prefixes = test_prefixes or ["c", "ch", "h", "có", "ăn", "người", "uống", "lá"]
 
         t0 = time.perf_counter()
@@ -285,6 +326,5 @@ class ViTypeSuggestionEngine:
         }
 
 
-# Khởi tạo sẵn để service/main.py import dùng ngay
 engine = ViTypeSuggestionEngine()
 suggest_words = engine.suggest_words

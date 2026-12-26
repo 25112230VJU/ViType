@@ -1,6 +1,8 @@
 class VietnameseSyllableDFA:
     """Ô-tô-mát hữu hạn xác định (DFA) kiểm tra cấu trúc âm tiết tiếng Việt hợp lệ."""
 
+    accepting_states = {"q2", "q3"}
+
     def __init__(self):
         self.initial_consonants = {
             "", "b", "c", "ch", "d", "đ", "g", "gh", "gi", "h", "k", "kh",
@@ -34,7 +36,7 @@ class VietnameseSyllableDFA:
 
         nuclei = {
             "a", "ă", "â", "e", "ê", "i", "o", "ô", "ơ", "u", "ư", "y",
-            "ai", "ao", "au", "ay", "eo", "eu", "ia", "iu", "oa", "oe", "oi",
+            "ai", "ao", "au", "âu", "ây", "ay", "eo", "eu", "êu", "ia", "iu", "oa", "oe", "oi",
             "ôi", "ơi", "ua", "uă", "uâ", "uê", "ui", "uô", "ưi", "ưa", "ưa",
             "ưu", "uy", "uya", "uyê", "yê",
             "iê", "uơ", "ươ",
@@ -44,12 +46,16 @@ class VietnameseSyllableDFA:
         final_consonants = sorted(self.final_consonants - {""}, key=len, reverse=True)
 
         for onset_len in range(min(len(word), 3), -1, -1):
+            state = "q0"
             onset = word[:onset_len]
             if onset not in self.initial_consonants:
                 continue
+            if onset:
+                state = "q1"
             if onset in {"k", "gh", "ngh"}:
                 remainder = word[onset_len:]
-                if remainder and not remainder.startswith(("e", "ê", "i")):
+                allowed_vowels = ("e", "ê", "i", "y") if onset == "k" else ("e", "ê", "i")
+                if remainder and not remainder.startswith(allowed_vowels):
                     continue
             if onset == "qu":
                 remainder = word[onset_len:]
@@ -66,7 +72,13 @@ class VietnameseSyllableDFA:
                     continue
                 nucleus = remainder[:-len(final)] if final else remainder
                 nucleus = "".join(base_tone_chars.get(char, char) for char in nucleus)
-                if nucleus in nuclei:
+                if nucleus not in nuclei:
+                    continue
+
+                state = "q2"
+                if final:
+                    state = "q3"
+                if state in self.accepting_states:
                     return True
         return False
 
