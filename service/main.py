@@ -218,11 +218,18 @@ def convert_typing(request: ConvertRequest):
         # Xử lý từ gõ chưa chuyển đổi
         # hoặc từ đã có dấu nhưng còn phím đặt thanh
         if word.isascii() or word[-1].lower() in tone_keys:
-            return converter(word)
+
+            candidate = converter(word)
+
+            # Kiểm tra kết quả chuyển đổi Telex bằng từ điển
+            # Giữ nguyên từ gốc nếu kết quả không hợp lệ
+            if request.mode == "telex" and not spell_checker.is_correct(candidate):
+                return word
+
+            return candidate
 
         # Giữ nguyên các từ còn lại
         return word
-
     # Nhận diện chữ cái Unicode và chữ số
     converted = re.sub(
         r"\b[^\W\d_][^\W_]*\b",
