@@ -1,14 +1,3 @@
-"""Đề xuất sửa lỗi chính tả: BK-Tree (tìm từ gần) + tần suất (xếp hạng).
-
-Dữ liệu đầu vào là dict {cụm từ: tần suất}, đúng định dạng của
-data/word_freq.json do phần "Dữ liệu và gợi ý từ" tạo ra (engine.word_freq).
-Vì khóa của dict có thể là cụm nhiều âm tiết ("có công mài sắt"), ta tách
-thành từng âm tiết và cộng dồn tần suất. Mỗi âm tiết hợp lệ là một nút của
-BK-Tree. Sửa lỗi được thực hiện trên từng âm tiết.
-
-Xếp hạng gợi ý: khoảng cách Levenshtein nhỏ hơn thì đứng trước; bằng nhau
-thì từ có tần suất cao hơn đứng trước; vẫn bằng nhau thì theo chữ cái.
-"""
 import json
 import re
 import unicodedata
@@ -25,9 +14,7 @@ def clean(text: str) -> str:
     return unicodedata.normalize("NFC", " ".join(text.strip().lower().split()))
 
 
-# Một "từ" = chuỗi chữ cái (kể cả chữ có dấu). Dải U+0300–U+036F là các dấu rời của
-# Unicode NFD, nên văn bản gõ ở dạng NFD cũng được tách đúng.
-WORD_RE = re.compile(r"(?:[^\W\d_]|[\u0300-\u036f])+")
+WORD_RE = re.compile(r"(?:[^\W_]|[\u0300-\u036f])+")
 
 
 def match_case(original: str, suggestion: str) -> str:
@@ -108,19 +95,41 @@ class SpellChecker:
         return results[:k]
 
     def check_text(self, text: str, k: int = 3) -> list[dict]:
+        """Kiểm tra cả đoạn văn. Dấu câu, chữ số, khoảng trắng bị bỏ qua khi kiểm tra,
+        nhưng vị trí luôn tính trên văn bản GỐC để gạch chân / thay thế trên web.
+
+        Với mỗi âm tiết sai trả về:
+          index        thứ tự từ trong văn bản (tính từ 0, chỉ đếm từ)
+          word         dạng chuẩn hóa (chữ thường, NFC)
+          original     đúng như người dùng gõ
+          start, end   vị trí trong văn bản gốc: text[start:end] == original
+          suggestions  danh sách từ gợi ý, đã khớp hoa/thường với original
+        """
         errors = []
-        for index, m in enumerate(WORD_RE.finditer(text)):
+        index = -1
+        for m in WORD_RE.finditer(text):
             original = m.group()
             syllable = clean(original)
+            if not any(ch.isalpha() for ch in syllable):
+                continue  # chỉ có chữ số, không phải từ
+            index += 1
             if syllable in self.syllable_freq:
                 continue
-            options = self.suggest(syllable, k=k)
+            if any(ch.isdigit() for ch in syllable):
+                # Có chữ số: chỉ coi là gõ VNI nếu giải mã ra âm tiết có trong từ điển.
+                words = self.ime_candidates(syllable)[:k] if self.use_ime else []
+                if not words:
+                    continue  # mã, số hiệu như "mp3", "A12"
+                suggestions = [match_case(original, w) for w in words]
+            else:
+                options = self.suggest(syllable, k=k)
+                suggestions = [match_case(original, o["word"]) for o in options]
             errors.append({
                 "index": index,
                 "word": syllable,
                 "original": original,
                 "start": m.start(),
                 "end": m.end(),
-                "suggestions": [match_case(original, o["word"]) for o in options],
+                "suggestions": suggestions,
             })
         return errors

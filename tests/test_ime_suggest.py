@@ -57,3 +57,15 @@ def test_use_ime_false_restores_old_behaviour(sc):
 def test_check_text_uses_ime(sc):
     errors = sc.check_text("Tôi hiêur bài")
     assert errors[0]["suggestions"][0] == "hiểu"
+
+
+def test_check_text_vni_digits(sc):
+    text = "to6i hoc5. Năm 2026, file mp3 và A12."
+    errs = sc.check_text(text)
+    by_orig = {e["original"]: e for e in errs}
+    assert by_orig["to6i"]["suggestions"][0] == "tôi"
+    assert by_orig["hoc5"]["suggestions"][0] == "học"
+    for skipped in ("2026", "mp3", "A12"):
+        assert skipped not in by_orig
+    for e in errs:
+        assert text[e["start"]:e["end"]] == e["original"]
