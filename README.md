@@ -1,54 +1,162 @@
-# ViType
+# ViType — Khám phá tiếng Việt
 
-Bài tập lớn Toán rời rạc - Nhóm 10 - Đề tài 34.
+**Bài tập lớn Toán rời rạc · Nhóm 3 · Đề tài 34**
 
-Website rèn luyện tiếng Việt thông qua trò chơi,
-tích hợp gợi ý từ và kiểm tra chính tả.
+ViType giúp người dùng luyện thành ngữ, tục ngữ và kiểm tra chính tả tiếng Việt. Trang **Thống kê** cho phép theo dõi kết quả chơi và so sánh các thuật toán tìm kiếm trên cùng dữ liệu.
 
-## Công nghệ
+[Chạy trên Windows](#chay) · [Dùng thử](#demo) · [Thuật toán](#algorithms) · [Kiểm thử](#tests) · [Thực nghiệm](#results)
 
-- Python 3.13
-- FastAPI và Uvicorn
-- HTML, CSS, JavaScript
+<a id="chay"></a>
+## 1. Chạy trên Windows
 
-## Kiến trúc dự án
+Cần Python 3.13 và Git. Nếu đã có mã nguồn, mở PowerShell tại thư mục chứa `requirements.txt` và bỏ qua bước tải dự án.
 
-- core/: Lõi thuật toán.
-- service/: Lớp dịch vụ.
-- web/: Lớp giao diện.
-- data/: Dữ liệu tiếng Việt.
-- tests/: Kiểm thử.
+```powershell
+git clone https://github.com/25112230VJU/ViType.git
+Set-Location ViType
+```
 
-## Hướng dẫn chạy trên Windows
-
-Tạo môi trường Python:
+Tạo môi trường ảo và cài các thư viện chạy web trong lần đầu. Nếu đã có môi trường `.venv` phù hợp, bỏ qua lệnh tạo môi trường.
 
 ```powershell
 py -3.13 -m venv .venv
-```
-
-Cài đặt thư viện:
-
-```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Khởi chạy website:
+Khởi động máy chủ từ thư mục gốc của dự án. Các lệnh dùng trực tiếp Python trong môi trường ảo nên không cần kích hoạt bằng PowerShell.
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn service.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Truy cập: http://127.0.0.1:8000
+Sau khi máy chủ báo `Application startup complete`, mở [ViType](http://127.0.0.1:8000/). Giữ cửa sổ PowerShell mở khi sử dụng. Nhấn **Ctrl+C** để dừng máy chủ.
 
-## Quy trình làm việc nhóm
+- [Kiểm tra máy chủ](http://127.0.0.1:8000/api/health) trả về trường `status` có giá trị `ok`.
+- [Tài liệu API](http://127.0.0.1:8000/docs) cho phép thử trực tiếp các yêu cầu FastAPI.
 
-- Mỗi thành viên làm việc trên nhánh riêng.
-- Commit thường xuyên.
-- Tạo Pull Request trước khi merge vào main.
-- Mỗi Pull Request cần ít nhất một thành viên khác duyệt.
+<a id="demo"></a>
+## 2. Dùng thử các chức năng
 
-## Tiến độ
+| Chức năng | Cách thử |
+|---|---|
+| Đoán ngôn từ | Chọn độ khó, đọc gợi ý về ý nghĩa rồi nhập đầy đủ thành ngữ hoặc tục ngữ. |
+| Điền từ còn thiếu | Nhập các từ bị ẩn theo thứ tự từ trái sang phải, cách nhau bằng dấu cách. |
+| Soạn thảo tự do | Gõ `học` để xem gợi ý theo tiền tố. Thêm dấu cách sau `học` để dự đoán từ tiếp theo. |
+| Kết quả của bạn | Hoàn thành một lượt chơi rồi lọc lịch sử theo chế độ để xem điểm, độ chính xác và tổng thời gian. |
+| Hiệu năng thuật toán | So sánh Trie với Radix Tree, đổi ngưỡng tìm kiếm của BK-Tree và sắp xếp độ chính xác theo loại lỗi. |
 
-Đang khởi tạo kiến trúc và phát triển các chức năng.
-Các thuật toán lõi sẽ được tích hợp trong những giai đoạn tiếp theo.
+Mỗi lượt chơi có 10 câu và 3 lượt gợi ý. Thời gian cho mỗi câu ở mức Dễ, Trung bình và Khó lần lượt là 60, 50 và 45 giây. Dùng gợi ý làm giảm một nửa phần thưởng tốc độ của câu đó.
+
+### Thử chuyển kiểu gõ và kiểm tra chính tả
+
+Dán văn bản vào trình soạn thảo, chọn kiểu gõ rồi bấm **Chuyển kiểu gõ**.
+
+| Kiểu gõ | Đầu vào | Kết quả mong đợi |
+|---|---|---|
+| Telex | `Tooi ddang hocj tieengs Vieetj.` | Tôi đang học tiếng Việt. |
+| VNI | `To6i d9ang hoc5 tie6ng1 Vie6t5.` | Tôi đang học tiếng Việt. |
+
+Để thử **Kiểm tra chính tả**, dán `Tooi hiêur.` rồi bấm nút kiểm tra ngay. Chọn **Thay thế** hoặc **Bỏ qua** cho từng gợi ý. Dùng **Hoàn tác** để khôi phục nội dung trước khi thay thế.
+
+<a id="algorithms"></a>
+## 3. Cấu trúc dữ liệu và thuật toán
+
+| Thành phần | Cách áp dụng trong ViType |
+|---|---|
+| [Trie và Radix Tree](core/word_suggestion.py) | Trie lưu sẵn các gợi ý ưu tiên tại nút. Radix Tree nén đường đi thành cạnh chứa chuỗi, sau đó thu thập và sắp xếp các từ khớp tiền tố. |
+| [Bigram](core/word_suggestion.py) | Đếm các cặp từ kề nhau trong dữ liệu và xếp hạng từ có thể xuất hiện sau từ vừa nhập. |
+| [Levenshtein](core/levenshtein.py) | Dùng quy hoạch động để tìm số phép chèn, xóa và thay thế ký tự tối thiểu giữa hai chuỗi. |
+| [BK-Tree](core/bktree.py) | Dùng khoảng cách Levenshtein và bất đẳng thức tam giác để loại những nhánh không thể chứa đáp án. |
+| [DFA](core/automata.py) và [Lean 4](core/syllable_proofs.lean) | DFA kiểm tra cấu trúc âm tiết theo các quy tắc đã khai báo. Tệp Lean mô hình hóa một phần quá trình chuyển trạng thái. |
+| [Telex/VNI](core/vietnamese_ime.py) và [gợi ý sửa lỗi](core/suggest.py) | Chuẩn hóa Unicode, giải mã chuỗi phím và kết hợp ứng viên hợp lệ với kết quả tìm gần đúng. |
+| [Tập hợp, bộ đếm và Fisher–Yates](service/main.py) | Lọc câu trùng, loại gợi ý nghĩa trùng trong chế độ Đoán ngôn từ và xáo trộn một phần để chọn 10 câu. |
+| [Ngăn xếp](web/static/editor.js) | Hoàn tác theo nguyên tắc vào sau, ra trước (LIFO), lưu tối đa 50 trạng thái. |
+
+### Chi phí tính toán
+
+- Với tiền tố dài `p` và tối đa `k` gợi ý đã lưu sẵn, Trie truy vấn trong thời gian trung bình `O(p + k)` khi tra cạnh bằng bảng băm.
+- Với hai chuỗi dài `m` và `n`, Levenshtein dùng bảng đầy đủ tốn `O(mn)` thời gian và bộ nhớ. Phiên bản hai hàng giảm bộ nhớ phụ xuống `O(min(m, n))`.
+- Tại một nút BK-Tree cách truy vấn một khoảng `d`, nhánh có nhãn `k` chỉ cần xét khi `|d − k| ≤ t`, với `t` là ngưỡng sai cho phép. Khi `t` tăng, cây có thể phải duyệt gần như toàn bộ từ điển.
+- Thống kê người chơi duyệt một lần qua `n` lượt được chọn để tính các chỉ số tổng hợp, mất `O(n)` thời gian. Độ chính xác bằng tổng số câu đúng chia cho tổng số câu, kể cả câu hết giờ.
+
+## 4. Kiến trúc và công nghệ
+
+Trình duyệt chạy HTML, CSS và JavaScript. Giao diện gửi yêu cầu đến FastAPI qua HTTP. Máy chủ Uvicorn chạy ứng dụng Python và trả kết quả cho giao diện.
+
+| Thư mục | Nội dung |
+|---|---|
+| [core/](core/) | Thuật toán, xử lý tiếng Việt, sinh lỗi và đánh giá |
+| [service/](service/) | API trò chơi, trình soạn thảo và thống kê |
+| [web/](web/) | Giao diện, hình ảnh, biểu đồ và lịch sử chơi |
+| [data/](data/) | Từ điển, câu hỏi, mẫu lỗi và kết quả thực nghiệm |
+| [tests/](tests/) | Kiểm thử tự động bằng pytest |
+
+<a id="tests"></a>
+## 5. Kiểm thử
+
+Trong PowerShell tại thư mục gốc, cài thêm pytest và Matplotlib nếu cần chạy đầy đủ kiểm thử hoặc tạo biểu đồ. Có thể mở cửa sổ PowerShell thứ hai nếu máy chủ đang chạy.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pytest matplotlib
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q -rs
+```
+
+Kết quả tham chiếu trên Windows với Python 3.13 tại commit [8cbc053](https://github.com/25112230VJU/ViType/commit/8cbc053) là **126 bài kiểm thử đạt**. Tùy chọn `-rs` hiển thị lý do bỏ qua kiểm thử, chẳng hạn khi thiếu Matplotlib. Bộ kiểm thử Python không bao quát mọi thao tác giao diện.
+
+<a id="results"></a>
+## 6. Kết quả thực nghiệm
+
+### Độ chính xác gợi ý
+
+Bộ [mẫu lỗi](data/spelling_errors.csv) gồm 2.200 mẫu mô phỏng thuộc 11 nhóm, mỗi nhóm 200 mẫu. Trong [kết quả đánh giá](data/eval_accuracy.csv), đáp án đúng đứng đầu ở **29,2%** số mẫu và nằm trong ba gợi ý đầu ở **42,3%** số mẫu. Chênh lệch là 13,1 điểm phần trăm.
+
+Bộ sinh lỗi loại những trường hợp chuỗi sai vẫn là một âm tiết có trong từ điển. Vì vậy, hai tỷ lệ trên chưa đánh giá được khả năng phân biệt các từ hợp lệ trong những ngữ cảnh khác nhau.
+
+### So sánh cấu trúc tìm kiếm
+
+Trên 72.528 mục từ và cụm từ, Trie có 297.042 nút và Radix Tree có 94.947 nút. Radix Tree giảm khoảng 68,04% số nút. Số nút chưa phản ánh trực tiếp dung lượng bộ nhớ. Trang thống kê đo thời gian truy vấn 8 tiền tố, mỗi tiền tố lấy tối đa 5 gợi ý, rồi hiển thị trung vị của 31 lượt đo sau khi khởi động thử.
+
+Bảng dưới lấy từ [eval_benchmark.csv](data/eval_benchmark.csv) với 11.057 âm tiết và 300 truy vấn. Thời gian là **trung bình theo truy vấn**. Hệ số tăng tốc bằng thời gian vét cạn chia cho thời gian BK-Tree.
+
+| Ngưỡng | BK-Tree (ms) | Vét cạn (ms) | Tăng tốc | Tỷ lệ nút đã duyệt |
+|---:|---:|---:|---:|---:|
+| 1 | 4,3451 | 55,0136 | 12,66 lần | 7,3% |
+| 2 | 23,5024 | 61,4586 | 2,61 lần | 35,3% |
+| 3 | 53,6588 | 66,7225 | 1,24 lần | 70,1% |
+
+Ở ngưỡng 3, BK-Tree duyệt hơn 70% số nút nên lợi thế về tốc độ thu hẹp đáng kể so với ngưỡng 1.
+
+### Tái lập phép đo
+
+Các lệnh sau là tùy chọn và **sẽ ghi lại các tệp kết quả**. Nếu chỉ muốn xem số liệu đã lưu, mở các tệp CSV hoặc trang Thống kê.
+
+```powershell
+.\.venv\Scripts\python.exe -m core.evaluate
+.\.venv\Scripts\python.exe -m core.perf_stats
+```
+
+- [core.evaluate](core/evaluate.py) ghi hai bảng CSV nêu trên và xuất biểu đồ vào `data/charts/` nếu có Matplotlib.
+- [core.perf_stats](core/perf_stats.py) ghi [perf_stats.csv](data/perf_stats.csv). Phép đo bổ sung lấy 100 truy vấn, đo 3 vòng cho mỗi truy vấn rồi tổng hợp các trung vị. Thời gian trung vị của `suggest()` trong lần đo đã lưu là 4,5865 ms. Phép đo chi phí Levenshtein riêng dùng 2.000 cặp chuỗi và đơn vị micro giây mỗi cặp.
+
+Thời gian phụ thuộc thiết bị và môi trường chạy. Khi so sánh, cần giữ cùng phương pháp đo, kích thước mẫu và đơn vị.
+
+## 7. Phân công chính
+
+| Thành viên | Phụ trách |
+|---|---|
+| Phương | Dữ liệu tiếng Việt, Trie, Radix Tree và Bigram |
+| Trang | Levenshtein, BK-Tree, sửa lỗi chính tả và đánh giá hiệu năng |
+| Ly | DFA, Telex/VNI, chuẩn hóa Unicode, Lean 4 và kiểm thử |
+| Linh | Giao diện web, trò chơi, lớp dịch vụ, tích hợp thuật toán và thống kê |
+
+## 8. Giới hạn và hướng phát triển
+
+- Bộ kiểm tra chủ yếu xử lý từng âm tiết. Tên riêng, từ nước ngoài và lỗi dùng nhầm từ có nghĩa cần thêm dữ liệu ngữ cảnh.
+- Từ mới học được cập nhật trong bộ gợi ý của tiến trình máy chủ hiện tại. Khởi động lại máy chủ sẽ mất các mục học thêm. Bộ kiểm tra chính tả dùng từ điển riêng nên vẫn có thể đánh dấu những mục này.
+- [Lịch sử chơi](web/static/game-history.js) lưu tối đa 100 lượt gần nhất trong `localStorage` của trình duyệt. Cần dùng cùng trình duyệt, địa chỉ và cổng để xem lại lịch sử.
+- Hướng phát triển gồm đồng bộ từ điển học thêm và mở rộng kiểm thử với câu thực tế có cả trường hợp đúng lẫn sai.
+
+## 9. Quy trình đóng góp
+
+Mỗi thành viên làm việc trên nhánh riêng, commit theo từng thay đổi và tạo Pull Request vào `main`. Nhóm yêu cầu ít nhất một thành viên khác duyệt trước khi merge.
