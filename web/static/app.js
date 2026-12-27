@@ -222,6 +222,8 @@ function updateGuide(mode) {
 }
 // Chuyển màn hình
 function showScreen(mode) {
+    // Dừng đồng hồ khi chuyển màn hình
+    stopGameTimer();
     currentMode = mode;
 
     gameScreen.hidden = true;
@@ -497,6 +499,59 @@ const gameQuestions = {
 let currentQuestionIndex = 0;
 let answerGiven = false;
 let correctCount = 0;
+// ========================================
+// QUẢN LÝ THỜI GIAN TRÒ CHƠI
+// ========================================
+
+const gameTimer =
+    document.getElementById("game-timer");
+
+const timerValue =
+    document.getElementById("timer-value");
+
+// Thời gian tương ứng từng độ khó
+const timeLimits = {
+    easy: 60,
+    medium: 50,
+    hard: 45
+};
+
+let timerInterval = null;
+let timeRemaining = 0;
+let totalTime = 0;
+let timerDeadline = 0;
+// ==========================================
+// QUẢN LÝ ĐIỂM THƯỞNG
+// ==========================================
+
+let totalPoints = 0;
+let usedHint = false;
+// Số lượt gợi ý tối đa mỗi ván
+const MAX_HINTS = 3;
+
+let hintsRemaining = MAX_HINTS;
+
+const hintButton =
+    document.getElementById("game-hint");
+
+const hintCount =
+    document.getElementById("hint-count");
+
+const hintPanel =
+    document.getElementById("game-hint-panel");
+
+const hintText =
+    document.getElementById("game-hint-text");
+let pointsAnimationTimer = null;
+
+const pointsBox =
+    document.getElementById("game-points");
+
+const pointsValue =
+    document.getElementById("points-value");
+
+const pointsPopup =
+    document.getElementById("points-popup");
 
 // Tự động tạo thanh tiến độ theo số câu hỏi
 // Độ phức tạp thời gian: O(n)
@@ -637,11 +692,367 @@ async function loadGuessQuestions(level) {
         };
     });
 }
+// ========================================
+// CẬP NHẬT GIAO DIỆN ĐỒNG HỒ
+// ========================================
+
+function updateTimerDisplay() {
+
+    timerValue.textContent = timeRemaining;
+
+    // Tính góc còn lại của vòng tròn
+    const angle =
+        totalTime > 0
+            ? (timeRemaining / totalTime) * 360
+            : 0;
+
+    gameTimer.style.setProperty(
+        "--timer-angle",
+        angle + "deg"
+    );
+
+    // Xóa trạng thái cảnh báo cũ
+    gameTimer.classList.remove(
+        "warning",
+        "urgent",
+        "expired"
+    );
+
+    // Thay đổi màu theo thời gian
+    if (timeRemaining <= 0) {
+
+        gameTimer.classList.add("expired");
+
+    } else if (timeRemaining <= 5) {
+
+        gameTimer.classList.add("urgent");
+
+    } else if (timeRemaining <= 10) {
+
+        gameTimer.classList.add("warning");
+    }
+}
+
+
+// ========================================
+// DỪNG ĐỒNG HỒ
+// ========================================
+
+function stopGameTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+    timerDeadline = 0;
+
+    // Dừng hiệu ứng rung
+    gameTimer.classList.remove("urgent");
+}
+
+
+// ========================================
+// XỬ LÝ KHI HẾT THỜI GIAN
+// ========================================
+
+function handleTimeUp() {
+
+    if (
+        answerGiven ||
+        gameScreen.hidden ||
+        gamePlay.hidden
+    ) {
+        return;
+    }
+
+    stopGameTimer();
+
+    timeRemaining = 0;
+
+    updateTimerDisplay();
+
+    answerGiven = true;
+    updateHintButton();
+    hintPanel.hidden = true;
+
+    const question =
+        gameQuestions[currentMode][currentQuestionIndex];
+
+    // Chuyển sang biểu cảm buồn
+    gameScreen.dataset.mood = "wrong";
+
+    gameSpeech.textContent =
+        "Ôi, hết giờ mất rồi!";
+
+    // Hiển thị đáp án
+    showGameFeedback(
+        "⏰ Hết thời gian!",
+        "Đáp án đúng: " + question.answer,
+        false
+    );
+
+    // Khóa câu trả lời
+    gameAnswer.disabled = true;
+    checkButton.disabled = true;
+
+    // Cho phép chuyển câu tiếp theo
+    nextButton.disabled = false;
+}
+
+
+// ========================================
+// BẮT ĐẦU ĐẾM NGƯỢC
+// ========================================
+
+function startGameTimer() {
+
+    // Hủy bộ đếm của câu trước
+    stopGameTimer();
+
+    totalTime = timeLimits[selectedLevel] ?? 60;
+
+    timeRemaining = totalTime;
+
+    // Xác định thời điểm kết thúc
+    timerDeadline =
+        performance.now() + totalTime * 1000;
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+
+        // Dừng khi đã thoát hoặc trả lời
+        if (
+            gameScreen.hidden ||
+            gamePlay.hidden ||
+            answerGiven
+        ) {
+            stopGameTimer();
+            return;
+        }
+
+        // Tính thời gian thực tế còn lại
+        const remaining = Math.max(
+            0,
+            Math.ceil(
+                (timerDeadline - performance.now()) / 1000
+            )
+        );
+
+        // Chỉ cập nhật khi số giây thay đổi
+        if (remaining !== timeRemaining) {
+
+            timeRemaining = remaining;
+
+            updateTimerDisplay();
+
+            // Cảnh báo người chơi
+            if (timeRemaining === 5) {
+
+                gameSpeech.textContent =
+                    "Nhanh lên nào!";
+            }
+        }
+
+        // Khi hết thời gian
+        if (timeRemaining <= 0) {
+            handleTimeUp();
+        }
+
+    }, 100);
+}
+// ==========================================
+// TÍNH ĐIỂM THEO TỐC ĐỘ TRẢ LỜI
+// ==========================================
+
+function calculateQuestionPoints() {
+
+    const basePoints = 100;
+
+    // Tỷ lệ thời gian còn lại
+    const timeRatio = totalTime > 0
+        ? Math.min(1, Math.max(
+            0, timeRemaining / totalTime
+        ))
+        : 0;
+
+    // Giảm thưởng nếu đã sử dụng gợi ý
+    const hintFactor = usedHint ? 0.5 : 1;
+
+    // Điểm thưởng tối đa 50
+    const speedBonus = Math.round(
+        50 * timeRatio * hintFactor
+    );
+
+    return basePoints + speedBonus;
+}
+
+
+// ==========================================
+// CẬP NHẬT VÀ HIỆU ỨNG CỘNG ĐIỂM
+// ==========================================
+
+function addGamePoints(points) {
+
+    totalPoints += points;
+
+    // Cập nhật tổng điểm
+    pointsValue.textContent = totalPoints;
+
+    // Xóa hiệu ứng trước đó
+    clearTimeout(pointsAnimationTimer);
+
+    pointsBox.classList.remove("earned");
+    pointsPopup.classList.remove("show");
+
+    // Hiển thị số điểm nhận được
+    pointsPopup.textContent = "+" + points;
+
+    // Cho phép chạy lại hiệu ứng CSS
+    void pointsBox.offsetWidth;
+
+    pointsBox.classList.add("earned");
+    pointsPopup.classList.add("show");
+
+    // Kết thúc hiệu ứng
+    pointsAnimationTimer = setTimeout(() => {
+
+        pointsBox.classList.remove("earned");
+        pointsPopup.classList.remove("show");
+
+        pointsPopup.textContent = "";
+
+    }, 1400);
+}
+
+
+// ==========================================
+// ĐẶT LẠI ĐIỂM KHI BẮT ĐẦU LƯỢT MỚI
+// ==========================================
+
+function resetGamePoints() {
+
+    totalPoints = 0;
+    usedHint = false;
+
+    clearTimeout(pointsAnimationTimer);
+
+    pointsValue.textContent = "0";
+    pointsPopup.textContent = "";
+
+    pointsBox.classList.remove("earned");
+    pointsPopup.classList.remove("show");
+}
+// ==========================================
+// TẠO GỢI Ý TỪ ĐÁP ÁN
+// ==========================================
+
+// ==========================================
+// TẠO GỢI Ý THEO ĐỘ DÀI TỪ
+// ==========================================
+
+function generateGameHint(answer) {
+
+    const words = normalizeFillAnswer(answer)
+        .normalize("NFC")
+        .split(/\s+/)
+        .filter(Boolean);
+
+    const hints = words.map(word => {
+
+        const letters = Array.from(word);
+
+        const firstLetter = letters[0];
+
+        const hiddenLetters =
+            " _".repeat(letters.length - 1);
+
+        return firstLetter + hiddenLetters;
+    });
+
+    return hints.join("    ");
+}
+
+
+// ==========================================
+// CẬP NHẬT TRẠNG THÁI NÚT GỢI Ý
+// ==========================================
+
+function updateHintButton() {
+
+    hintCount.textContent =
+        `${hintsRemaining}/${MAX_HINTS}`;
+
+    hintButton.disabled =
+        hintsRemaining <= 0 ||
+        usedHint ||
+        answerGiven;
+}
+
+
+// ==========================================
+// XỬ LÝ KHI NGƯỜI CHƠI SỬ DỤNG GỢI Ý
+// ==========================================
+
+function useGameHint() {
+
+    if (
+        hintsRemaining <= 0 ||
+        usedHint ||
+        answerGiven ||
+        gameScreen.hidden ||
+        gamePlay.hidden
+    ) {
+        return;
+    }
+
+    // Không cho sử dụng khi hết giờ
+    if (
+        timerDeadline > 0 &&
+        performance.now() >= timerDeadline
+    ) {
+        handleTimeUp();
+        return;
+    }
+
+    const question =
+        gameQuestions[currentMode][currentQuestionIndex];
+
+    // Đánh dấu đã sử dụng gợi ý
+    usedHint = true;
+
+    hintsRemaining--;
+
+    // Tạo nội dung gợi ý
+    hintText.textContent =
+        generateGameHint(question.answer);
+
+    // Hiển thị khung gợi ý
+    hintPanel.hidden = false;
+
+    // Linh vật động viên người chơi
+    gameSpeech.textContent =
+        "Mình bật mí một chút nha!";
+
+    updateHintButton();
+
+    gameAnswer.focus({
+        preventScroll: true
+    });
+}
+
+
+// Sự kiện nhấn nút gợi ý
+
+hintButton.addEventListener("click", useGameHint);
 function startGame(level) {
 
     currentQuestionIndex = 0;
     answerGiven = false;
     correctCount = 0;
+    // Đặt lại điểm thưởng cho lượt chơi mới
+    resetGamePoints();
+    // Khôi phục số lượt gợi ý
+    hintsRemaining = MAX_HINTS;
 
     levelSelector.hidden = true;
     modeInfo.hidden = true;
@@ -650,7 +1061,14 @@ function startGame(level) {
     const difficultyBadge =
         document.getElementById("game-difficulty");
 
-    difficultyBadge.textContent = level.name;
+    const difficultyIcons = {
+    easy: "🌱",
+    medium: "⚡",
+    hard: "🔥"
+};
+
+difficultyBadge.textContent =
+    difficultyIcons[level.key] + " " + level.name;
     difficultyBadge.style.background = level.soft;
     difficultyBadge.style.color = level.accent;
 
@@ -668,6 +1086,9 @@ function startGame(level) {
 // Hiển thị câu hỏi hiện tại
 
 function renderGameQuestion() {
+    
+    // Đặt lại trạng thái gợi ý của câu mới
+    usedHint = false;
 
     const questions = gameQuestions[currentMode];
 
@@ -790,7 +1211,18 @@ gameAnswer.placeholder =
         currentQuestionIndex === questions.length - 1
             ? "Hoàn thành →"
             : "Câu tiếp theo →";
-}
+    // Bắt đầu đếm ngược cho câu hỏi mới
+    // Đặt lại khung gợi ý
+    usedHint = false;
+
+    hintPanel.hidden = true;
+
+    hintText.textContent = "";
+
+    updateHintButton();
+    // Bắt đầu đếm ngược cho câu hỏi mới
+    startGameTimer();
+    }
 
 
 // Chuẩn hóa chuỗi để so sánh đáp án.
@@ -856,6 +1288,14 @@ function checkGameAnswer() {
     if (answerGiven || gameScreen.hidden) {
         return;
     }
+    // Không nhận đáp án khi đã hết thời gian
+if (
+    timerDeadline > 0 &&
+    performance.now() >= timerDeadline
+) {
+    handleTimeUp();
+    return;
+}
 
     // Chọn cách chuẩn hóa theo từng trò chơi
 const normalize = currentMode === "fill"
@@ -889,12 +1329,37 @@ const userAnswer =
     // So sánh hai chuỗi đã chuẩn hóa
 
     const isCorrect =
-        userAnswer === correctAnswer;
+    userAnswer === correctAnswer;
 
-    answerGiven = true;
+// Ghi nhận thời gian còn lại
+if (timerDeadline > 0) {
+
+    timeRemaining = Math.max(
+        0,
+        Math.ceil(
+            (timerDeadline - performance.now()) / 1000
+        )
+    );
+
+    updateTimerDisplay();
+}
+
+answerGiven = true;
+updateHintButton();
+hintPanel.hidden = true;
+
+
+// Dừng đồng hồ sau khi trả lời
+stopGameTimer();
 
     if (isCorrect) {
         correctCount++;
+        
+        // Tính điểm theo thời gian còn lại
+        const earnedPoints = calculateQuestionPoints();
+
+        // Cộng điểm và chạy hiệu ứng
+        addGamePoints(earnedPoints);
 
         // Mèo vui vẻ
 
@@ -904,9 +1369,9 @@ const userAnswer =
             "Giỏi quá đi!";
 
         showGameFeedback(
-            "Chính xác!",
-            "Bạn đã tìm ra đáp án.",
-            true
+        "Chính xác! ✨",
+        `Bạn đã tìm ra đáp án và nhận được +${earnedPoints} điểm!`,
+        true
         );
 
     } else {
@@ -1038,6 +1503,8 @@ document.getElementById("replay-game")
 // Hiển thị kết quả lượt chơi
 
 function showGameResult() {
+    // Dừng đồng hồ khi kết thúc lượt chơi
+    stopGameTimer();
 
     const totalQuestions =
         gameQuestions[currentMode].length;
