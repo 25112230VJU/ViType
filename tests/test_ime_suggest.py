@@ -29,8 +29,7 @@ def test_partially_composed_telex(sc):
 
 def test_vni_keys_rank_first(sc):
     assert sc.suggest("to6i")[0]["word"] == "tôi"
-    assert sc.suggest("ho5c")[0]["word"] == "học"
-
+    assert sc.suggest("hoc5")[0]["word"] == "học"
 
 def test_edit_distance_results_still_present(sc):
     words = [o["word"] for o in sc.suggest("tooi", k=3)]
