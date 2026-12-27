@@ -8,21 +8,20 @@ inductive State
   | q_err -- Trạng thái bẫy lỗi
   deriving DecidableEq, Repr
 
-inductive CharClass
-  | consonant
+inductive Segment
+  | onset
   | vowel
+  | coda
   | invalid
   deriving DecidableEq
 
-def delta : State → CharClass → State
-  | State.q0, CharClass.consonant => State.q1
-  | State.q0, CharClass.vowel     => State.q2
-  | State.q1, CharClass.consonant => State.q1
-  | State.q1, CharClass.vowel     => State.q2
-  | State.q2, CharClass.vowel     => State.q2
-  | State.q2, CharClass.consonant => State.q3
-  | State.q3, CharClass.consonant => State.q3
-  | _, _                          => State.q_err
+def delta : State → Segment → State
+  | State.q0, Segment.onset => State.q1
+  | State.q0, Segment.vowel => State.q2
+  | State.q1, Segment.vowel => State.q2
+  | State.q2, Segment.vowel => State.q2
+  | State.q2, Segment.coda => State.q3
+  | _, _ => State.q_err
 
 def isAccepting : State → Bool
   | State.q2 => true
@@ -31,9 +30,15 @@ def isAccepting : State → Bool
 
 theorem empty_string_rejected : isAccepting State.q0 = false := rfl
 
-theorem error_state_absorbing (c : CharClass) : delta State.q_err c = State.q_err := by
-  cases c <;> rfl
+theorem error_state_absorbing (s : Segment) : delta State.q_err s = State.q_err := by
+  cases s <;> rfl
 
-theorem single_vowel_accepted : isAccepting (delta State.q0 CharClass.vowel) = true := rfl
+theorem coda_after_vowel_accepted :
+    isAccepting (delta (delta State.q0 Segment.vowel) Segment.coda) = true := rfl
+
+theorem segment_after_coda_rejected :
+    isAccepting (delta (delta (delta State.q0 Segment.vowel) Segment.coda) Segment.vowel) = false := rfl
+
+theorem single_vowel_accepted : isAccepting (delta State.q0 Segment.vowel) = true := rfl
 
 end ViTypeProofs
