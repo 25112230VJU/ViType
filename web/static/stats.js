@@ -197,6 +197,9 @@ renderGameHistory(history);
         document.getElementById("stats-empty");
 
     emptyState.hidden = stats.totalGames > 0;
+    // Mở đúng trò chơi theo bộ lọc đang chọn
+    emptyState.querySelector(".stats-play-button").dataset.mode =
+        selectedMode === "fill" ? "fill" : "guess";
 
     // Điều khiển khu vực biểu đồ
 const charts =

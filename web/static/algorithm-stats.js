@@ -142,7 +142,7 @@ function renderAlgorithmDescriptions() {
     document.getElementById(
         "algo-accuracy-description"
     ).textContent =
-        `Levenshtein · Bản cơ sở · ${
+        `Levenshtein + Telex/VNI · ${
             formatAlgoNumber(summary.total_samples)
         } mẫu kiểm thử`;
 
