@@ -128,7 +128,7 @@ def accuracy_chart(acc: list[dict], path: Path, plt) -> None:
     _axis_labels(ax, rows, ys, total["n"] if total else None)
     _style_x(ax, 108)
     ax.set_xlabel("Độ chính xác (%)")
-    ax.set_title("Độ chính xác gợi ý theo loại lỗi (baseline Levenshtein)",
+    ax.set_title("Độ chính xác gợi ý theo loại lỗi",
                  loc="left", fontsize=13, color=TEXT, pad=26)
     ax.text(0, 1.02, "Top-1: gợi ý đầu tiên đúng.   Top-3: đáp án nằm trong 3 gợi ý đầu.",
             transform=ax.transAxes, fontsize=9, color=TEXT_2)
