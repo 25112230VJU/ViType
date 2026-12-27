@@ -14,6 +14,7 @@ from pathlib import Path
 from core.error_gen import generate, read_csv, write_csv
 from core.levenshtein import levenshtein_fast
 from core.suggest import SpellChecker
+from core.charts import make_charts
 
 
 # ----------------------------------------------------------------------
@@ -102,46 +103,6 @@ def print_table(rows: list[dict]) -> None:
     print("  ".join(c.ljust(width[c]) for c in cols))
     for r in rows:
         print("  ".join(str(r[c]).ljust(width[c]) for c in cols))
-
-
-def make_charts(acc: list[dict], bench: list[dict], out_dir: Path) -> bool:
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-    except ImportError:
-        return False
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    types = [r["error_type"] for r in acc]
-    x = range(len(types))
-    fig, ax = plt.subplots(figsize=(10, 4.5))
-    ax.bar([i - 0.2 for i in x], [r["top1_pct"] for r in acc], 0.4, label="Top-1")
-    ax.bar([i + 0.2 for i in x], [r["top3_pct"] for r in acc], 0.4, label="Top-3")
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(types, rotation=35, ha="right")
-    ax.set_ylabel("Độ chính xác (%)")
-    ax.set_ylim(0, 105)
-    ax.set_title("Độ chính xác theo loại lỗi")
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(out_dir / "accuracy_by_type.png", dpi=150)
-    plt.close(fig)
-
-    tols = [str(r["tol"]) for r in bench]
-    fig, ax = plt.subplots(figsize=(6, 4))
-    ax.bar([i - 0.2 for i in range(len(tols))], [r["bruteforce_ms"] for r in bench], 0.4, label="Vét cạn")
-    ax.bar([i + 0.2 for i in range(len(tols))], [r["bktree_ms"] for r in bench], 0.4, label="BK-Tree")
-    ax.set_xticks(range(len(tols)))
-    ax.set_xticklabels(tols)
-    ax.set_xlabel("Ngưỡng sai (tol)")
-    ax.set_ylabel("Thời gian trung bình mỗi truy vấn (ms)")
-    ax.set_title("BK-Tree so với vét cạn")
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(out_dir / "bktree_vs_bruteforce.png", dpi=150)
-    plt.close(fig)
-    return True
 
 
 def main() -> None:
