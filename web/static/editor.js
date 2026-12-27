@@ -951,7 +951,7 @@ async function learnSelectedPhrase() {
         celebrateNewWord();
 
         updateWordSuggestions();
-s
+
     } catch (error) {
         editorStatus.textContent =
             "Chưa thể học từ mới. Vui lòng thử lại.";
