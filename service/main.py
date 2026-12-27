@@ -1,4 +1,5 @@
 import re
+import unicodedata
 import random
 import csv
 from statistics import median
@@ -196,12 +197,37 @@ def convert_typing(request: ConvertRequest):
         else process_vni
     )
 
-    # Xử lý từng từ, giữ nguyên dấu câu,
-    # khoảng trắng và ký tự xuống dòng
-    converted = re.sub(
-        r"\b[A-Za-z][A-Za-z0-9]*\b",
-        lambda match: converter(match.group(0)),
+        # Chuẩn hóa Unicode tiếng Việt
+    normalized_text = unicodedata.normalize(
+        "NFC",
         request.text
+    )
+
+    # Xác định các phím đặt dấu thanh
+    tone_keys = (
+        "sfrxjz"
+        if request.mode == "telex"
+        else "012345"
+    )
+
+    # Xử lý từng từ
+    def convert_word(match):
+
+        word = match.group(0)
+
+        # Xử lý từ gõ chưa chuyển đổi
+        # hoặc từ đã có dấu nhưng còn phím đặt thanh
+        if word.isascii() or word[-1].lower() in tone_keys:
+            return converter(word)
+
+        # Giữ nguyên các từ còn lại
+        return word
+
+    # Nhận diện chữ cái Unicode và chữ số
+    converted = re.sub(
+        r"\b[^\W\d_][^\W_]*\b",
+        convert_word,
+        normalized_text
     )
 
     # Trả kết quả cho giao diện
