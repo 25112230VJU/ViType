@@ -318,50 +318,51 @@ confirmButton.addEventListener("click", async () => {
         getLevelIndex(Number(range.value))
     ];
 
+    const mode = currentMode;
+
     selectedLevel = level.key;
 
-    // Chỉ tải API cho chế độ Điền từ
-    if (currentMode === "fill") {
+    confirmButton.disabled = true;
+    range.disabled = true;
 
-        confirmButton.disabled = true;
-        range.disabled = true;
+    confirmButton.textContent = "Đang tải...";
+    levelStatus.textContent = "";
 
-        confirmButton.textContent = "Đang tải...";
-        levelStatus.textContent = "";
+    try {
 
-        try {
+        // Tải dữ liệu theo chế độ chơi
+        const questions = mode === "fill"
+            ? await loadFillQuestions(level.key)
+            : await loadGuessQuestions(level.key);
 
-            const questions =
-                await loadFillQuestions(level.key);
-
-            // Không mở trò chơi nếu đã chuyển màn hình
-            if (
-                currentMode !== "fill" ||
-                selectedLevel !== level.key
-            ) {
-                return;
-            }
-
-            gameQuestions.fill = questions;
-
-        } catch (error) {
-
-            if (currentMode === "fill") {
-                levelStatus.textContent =
-                    "Chưa tải được câu hỏi. Bạn thử lại nhé!";
-            }
-
-            console.error(error);
-
+        // Ngăn mở game nếu đã chuyển màn hình
+        if (
+            currentMode !== mode ||
+            selectedLevel !== level.key
+        ) {
             return;
-
-        } finally {
-
-            confirmButton.disabled = false;
-            range.disabled = false;
-
-            confirmButton.textContent = "Xác nhận";
         }
+
+        // Cập nhật bộ câu hỏi
+        gameQuestions[mode] = questions;
+
+    } catch (error) {
+
+        if (currentMode === mode) {
+            levelStatus.textContent =
+                "Chưa tải được câu hỏi. Bạn thử lại nhé!";
+        }
+
+        console.error(error);
+
+        return;
+
+    } finally {
+
+        confirmButton.disabled = false;
+        range.disabled = false;
+
+        confirmButton.textContent = "Xác nhận";
     }
 
     startGame(level);
@@ -581,6 +582,58 @@ async function loadFillQuestions(level) {
             answer: item.answers.join(" "),
             answers: item.answers,
             fullText: item.full_text
+        };
+    });
+}
+// ========================================
+// LẤY DỮ LIỆU TRÒ CHƠI ĐOÁN NGÔN TỪ
+// ========================================
+
+async function loadGuessQuestions(level) {
+
+    const response = await fetch(
+        `/api/game/guess/round?level=${encodeURIComponent(level)}`
+    );
+
+    // Kiểm tra phản hồi từ máy chủ
+    if (!response.ok) {
+        throw new Error(
+            "Không thể tải câu hỏi Đoán ngôn từ."
+        );
+    }
+
+    const data = await response.json();
+
+    // Kiểm tra dữ liệu trả về
+    if (
+        data.mode !== "guess" ||
+        data.level !== level ||
+        !Array.isArray(data.questions) ||
+        data.questions.length !== 10
+    ) {
+        throw new Error(
+            "Dữ liệu câu hỏi không hợp lệ."
+        );
+    }
+
+    // Chuyển dữ liệu API sang cấu trúc giao diện
+    return data.questions.map(item => {
+
+        if (
+            typeof item.question !== "string" ||
+            !item.question.trim() ||
+            typeof item.answer !== "string" ||
+            !item.answer.trim()
+        ) {
+            throw new Error(
+                "Câu hỏi hoặc đáp án bị thiếu."
+            );
+        }
+
+        return {
+            id: item.id,
+            prompt: item.question,
+            answer: item.answer
         };
     });
 }
@@ -933,49 +986,50 @@ document.getElementById("replay-game")
             item => item.key === selectedLevel
         );
 
-        if (!level) {
+        if (!level || !modes[currentMode]?.game) {
             return;
         }
 
-        if (currentMode === "fill") {
+        const mode = currentMode;
 
-            const originalText = this.textContent;
+        const originalText = this.textContent;
 
-            this.disabled = true;
-            this.textContent = "Đang tải...";
+        this.disabled = true;
+        this.textContent = "Đang tải...";
 
-            try {
+        try {
 
-                const questions =
-                    await loadFillQuestions(level.key);
+            // Tải bộ câu hỏi mới
+            const questions = mode === "fill"
+                ? await loadFillQuestions(level.key)
+                : await loadGuessQuestions(level.key);
 
-                if (
-                    currentMode !== "fill" ||
-                    selectedLevel !== level.key ||
-                    gameFinish.hidden
-                ) {
-                    return;
-                }
-
-                gameQuestions.fill = questions;
-
-            } catch (error) {
-
-                console.error(error);
-
-                if (currentMode === "fill") {
-                    alert(
-                        "Chưa tải được câu hỏi mới. Bạn thử lại nhé!"
-                    );
-                }
-
+            if (
+                currentMode !== mode ||
+                selectedLevel !== level.key ||
+                gameFinish.hidden
+            ) {
                 return;
-
-            } finally {
-
-                this.disabled = false;
-                this.textContent = originalText;
             }
+
+            gameQuestions[mode] = questions;
+
+        } catch (error) {
+
+            console.error(error);
+
+            if (currentMode === mode) {
+                alert(
+                    "Chưa tải được câu hỏi mới. Bạn thử lại nhé!"
+                );
+            }
+
+            return;
+
+        } finally {
+
+            this.disabled = false;
+            this.textContent = originalText;
         }
 
         startGame(level);

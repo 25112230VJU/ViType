@@ -1,6 +1,7 @@
 import re
 import random
 from copy import copy
+from collections import Counter
 from typing import Literal
 from core.vietnamese_ime import process_telex, process_vni
 from pathlib import Path
@@ -349,6 +350,114 @@ def get_fill_round(
     # Trả dữ liệu về giao diện
     return {
         "mode": "fill",
+        "level": level,
+        "total": len(questions),
+        "questions": questions
+    }
+
+# ==========================================
+# API TRÒ CHƠI ĐOÁN NGÔN TỪ
+# ==========================================
+
+@app.get("/api/game/guess/round")
+def get_guess_round(
+    level: Literal["easy", "medium", "hard"] = "easy"
+):
+    """Tạo 10 câu hỏi đoán thành ngữ từ ý nghĩa."""
+
+    question_count = 10
+
+    # Ánh xạ cấp độ giao diện sang dữ liệu
+    level_mapping = {
+        "easy": "basic",
+        "medium": "intermediate",
+        "hard": "advanced"
+    }
+
+    data_level = level_mapping[level]
+
+    # Lấy dữ liệu đúng cấp độ
+    idioms = engine.get_game_idioms(data_level)
+
+    # Chuẩn hóa dữ liệu để kiểm tra trùng lặp
+    def normalize_game_text(text):
+        return " ".join(
+            text.casefold().split()
+        ).strip(".,!?;: ")
+
+    # Đếm số lần xuất hiện của mỗi ý nghĩa
+    meaning_counts = Counter(
+        normalize_game_text(item.get("meaning") or "")
+        for item in engine.idioms
+    )
+
+    valid_idioms = []
+    seen_answers = set()
+
+    # Lọc dữ liệu hợp lệ
+    for item in idioms:
+
+        text = (item.get("text") or "").strip()
+        meaning = (item.get("meaning") or "").strip()
+
+        normalized_text = normalize_game_text(text)
+        normalized_meaning = normalize_game_text(meaning)
+
+        # Bỏ qua câu thiếu dữ liệu
+        if not normalized_text or not normalized_meaning:
+            continue
+
+        # Bỏ qua ý nghĩa bị trùng
+        if meaning_counts[normalized_meaning] > 1:
+            continue
+
+        # Bỏ qua đáp án đã xuất hiện
+        if normalized_text in seen_answers:
+            continue
+
+        seen_answers.add(normalized_text)
+
+        valid_idioms.append({
+            "text": text,
+            "meaning": meaning
+        })
+
+    # Kiểm tra số lượng câu hỏi hợp lệ
+    if len(valid_idioms) < question_count:
+        raise HTTPException(
+            status_code=400,
+            detail="Không đủ 10 câu hỏi hợp lệ."
+        )
+
+    # Fisher-Yates Shuffle một phần
+    # Chọn 10 câu hỏi ngẫu nhiên không hoàn lại
+    n = len(valid_idioms)
+
+    for i in range(question_count):
+
+        j = random.randrange(i, n)
+
+        valid_idioms[i], valid_idioms[j] = (
+            valid_idioms[j],
+            valid_idioms[i]
+        )
+
+    selected_idioms = valid_idioms[:question_count]
+
+    # Tạo danh sách câu hỏi
+    questions = []
+
+    for index, item in enumerate(selected_idioms):
+
+        questions.append({
+            "id": index + 1,
+            "question": item["meaning"],
+            "answer": item["text"]
+        })
+
+    # Trả dữ liệu về giao diện
+    return {
+        "mode": "guess",
         "level": level,
         "total": len(questions),
         "questions": questions
