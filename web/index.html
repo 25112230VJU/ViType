@@ -7,11 +7,15 @@
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/difficulty.css">
     <link rel="stylesheet" href="/static/game.css?v=2">
+    <link rel="stylesheet" href="/static/stats.css">
     <link rel="stylesheet" href="/static/editor.css?v=4">
     <link rel="stylesheet" href="/static/editor-spelling.css">
 
 <script src="/static/editor.js" defer></script>
 <script src="/static/editor-spelling.js" defer></script>
+<script src="/static/game-history.js" defer></script>
+<script src="/static/stats-charts.js" defer></script>
+<script src="/static/stats.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
 
@@ -198,6 +202,247 @@
 </section>
 
                 <section id="mode-info" class="info-panel" hidden></section>
+                <!-- =====================================
+     MÀN HÌNH THỐNG KÊ
+     ===================================== -->
+
+<section id="stats-screen" hidden>
+
+    <!-- Thanh chuyển đổi thống kê -->
+
+    <div class="stats-tabs">
+
+        <button class="stats-tab active"
+                type="button"
+                data-stats="player"
+                aria-pressed="true">
+
+            🎮 Kết quả của bạn
+
+        </button>
+
+        <button class="stats-tab"
+                type="button"
+                data-stats="algorithm"
+                aria-pressed="false">
+
+            📊 Hiệu năng thuật toán
+
+        </button>
+
+    </div>
+
+
+    <!-- THỐNG KÊ NGƯỜI CHƠI -->
+
+    <section id="player-stats">
+
+        <h2 class="stats-heading">
+            Tổng quan thành tích
+        </h2>
+
+        <div class="stats-overview">
+
+            <!-- Tổng số lượt chơi -->
+
+            <div class="stats-card stats-blue">
+
+                <span class="stats-icon">🏆</span>
+
+                <span class="stats-label">
+                    Tổng lượt chơi
+                </span>
+
+                <strong id="stats-total-games">
+                    0
+                </strong>
+
+                <span class="stats-unit">
+                    lượt chơi
+                </span>
+
+            </div>
+
+            <!-- Điểm cao nhất -->
+
+            <div class="stats-card stats-yellow">
+
+                <span class="stats-icon">⭐</span>
+
+                <span class="stats-label">
+                    Điểm cao nhất
+                </span>
+
+                <strong id="stats-best-score">
+                    0
+                </strong>
+
+                <span class="stats-unit">
+                    điểm
+                </span>
+
+            </div>
+
+            <!-- Độ chính xác -->
+
+            <div class="stats-card stats-purple">
+
+                <span class="stats-icon">🎯</span>
+
+                <span class="stats-label">
+                    Độ chính xác
+                </span>
+
+                <strong id="stats-accuracy">
+                    0%
+                </strong>
+
+                <span class="stats-unit">
+                    câu trả lời đúng
+                </span>
+
+            </div>
+
+            <!-- Thời gian chơi -->
+
+            <div class="stats-card stats-pink">
+
+                <span class="stats-icon">⏱️</span>
+
+                <span class="stats-label">
+                    Thời gian trả lời
+                </span>
+
+                <strong id="stats-total-time">
+                    00:00
+                </strong>
+
+                <span class="stats-unit">
+                    phút : giây
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+     BIỂU ĐỒ THỐNG KÊ NGƯỜI CHƠI
+     ===================================== -->
+
+<div id="stats-charts"
+     class="stats-charts"
+     hidden>
+
+    <!-- Biểu đồ đường -->
+
+    <section class="chart-panel">
+
+        <div class="chart-header">
+
+            <h3>Tiến độ điểm số</h3>
+
+            <span class="chart-badge">
+                ● Điểm thưởng
+            </span>
+
+        </div>
+
+        <p id="chart-progress-description"
+           class="chart-description">
+
+            10 lượt chơi gần nhất
+
+        </p>
+
+        <div id="score-chart"
+             class="score-chart">
+
+        </div>
+
+    </section>
+
+
+    <!-- Biểu đồ tròn -->
+
+    <section class="chart-panel">
+
+        <div class="chart-header">
+
+            <h3>Kết quả trả lời</h3>
+
+        </div>
+
+        <p id="chart-answer-description"
+           class="chart-description">
+
+            Tổng hợp kết quả các lượt chơi
+
+        </p>
+
+        <div id="answer-chart"
+             class="answer-chart">
+
+        </div>
+
+        <div id="answer-legend"
+             class="answer-legend">
+
+        </div>
+
+    </section>
+
+</div>
+
+        <!-- Khi chưa có lịch sử -->
+
+        <div id="stats-empty" class="stats-empty">
+
+            <span class="stats-empty-icon">📚</span>
+
+            <h3>Hành trình của bạn bắt đầu từ đây!</h3>
+
+            <p>
+                Hoàn thành một lượt chơi để khám phá
+                những thành tích đầu tiên của bạn nhé.
+            </p>
+
+            <button class="stats-play-button"
+                    data-mode="guess"
+                    type="button">
+
+                Bắt đầu chơi ✨
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- THỐNG KÊ THUẬT TOÁN -->
+
+    <section id="algorithm-stats" hidden>
+
+        <h2 class="stats-heading">
+            Hiệu năng thuật toán
+        </h2>
+
+        <div class="stats-empty">
+
+            <span class="stats-empty-icon">📊</span>
+
+            <h3>So sánh hiệu năng thuật toán</h3>
+
+            <p>
+                Khu vực hiển thị kết quả thực nghiệm
+                của các thuật toán trong ViType.
+            </p>
+
+        </div>
+
+    </section>
+
+</section>
                 <!-- Màn hình soạn thảo tự do -->
 <section id="editor-screen" hidden>
 
@@ -651,6 +896,112 @@
     <p id="game-result-message"></p>
 
     <p id="game-result-summary"></p>
+    <!-- Tổng điểm thưởng -->
+
+<div class="result-points-box">
+
+    <span class="result-star">⭐</span>
+
+    <div class="result-points-content">
+
+        <span class="result-points-label">
+            Tổng điểm thưởng
+        </span>
+
+        <div class="result-points-number">
+
+            <span id="result-total-points">0</span>
+
+            <span class="result-points-unit">
+                điểm
+            </span>
+
+        </div>
+
+    </div>
+
+    <span class="result-star">⭐</span>
+
+</div>
+
+
+<!-- Thống kê thành tích -->
+
+<div class="result-stats-grid">
+
+    <!-- Số câu đúng -->
+
+    <div class="result-stat stat-blue">
+
+        <span class="stat-icon">✅</span>
+
+        <span class="stat-title">Câu đúng</span>
+
+        <strong id="result-correct">0</strong>
+
+    </div>
+
+    <!-- Độ chính xác -->
+
+    <div class="result-stat stat-purple">
+
+        <span class="stat-icon">🎯</span>
+
+        <span class="stat-title">Độ chính xác</span>
+
+        <strong id="result-accuracy">0%</strong>
+
+    </div>
+
+    <!-- Số câu sai -->
+
+    <div class="result-stat stat-pink">
+
+        <span class="stat-icon">❌</span>
+
+        <span class="stat-title">Câu sai</span>
+
+        <strong id="result-wrong">0</strong>
+
+    </div>
+
+    <!-- Thời gian -->
+
+    <div class="result-stat stat-blue">
+
+        <span class="stat-icon">⏱️</span>
+
+        <span class="stat-title">Thời gian trả lời</span>
+
+        <strong id="result-time">00:00</strong>
+
+    </div>
+
+    <!-- Gợi ý -->
+
+    <div class="result-stat stat-purple">
+
+        <span class="stat-icon">💡</span>
+
+        <span class="stat-title">Gợi ý đã dùng</span>
+
+        <strong id="result-hints">0/3</strong>
+
+    </div>
+
+    <!-- Hết giờ -->
+
+    <div class="result-stat stat-pink">
+
+        <span class="stat-icon">⏰</span>
+
+        <span class="stat-title">Hết giờ</span>
+
+        <strong id="result-timeout">0</strong>
+
+    </div>
+
+</div>
 
     <button id="replay-game" type="button">
         Chơi lại

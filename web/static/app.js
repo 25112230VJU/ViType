@@ -228,6 +228,12 @@ function showScreen(mode) {
 
     gameScreen.hidden = true;
     editorScreen.hidden = mode !== "editor";
+    // Điều khiển màn hình thống kê
+statsScreen.hidden = mode !== "stats";
+
+if (mode === "stats") {
+    openStatsScreen();
+}
 
     resetDifficulty();
 
@@ -263,7 +269,10 @@ function showScreen(mode) {
             selectedMode.description;
 
         levelSelector.hidden = !selectedMode.game;
-        modeInfo.hidden = selectedMode.game || mode === "editor";
+        modeInfo.hidden =
+    selectedMode.game ||
+    mode === "editor" ||
+    mode === "stats";
 
         modeInfo.textContent = selectedMode.info || "";
         if (selectedMode.game) {
@@ -525,6 +534,12 @@ let timerDeadline = 0;
 // ==========================================
 
 let totalPoints = 0;
+// Thống kê trong một lượt chơi
+let totalPlayTime = 0;
+let questionStartTime = null;
+let timeoutCount = 0;
+// Mã định danh của lượt chơi hiện tại
+let currentGameId = null;
 let usedHint = false;
 // Số lượt gợi ý tối đa mỗi ván
 const MAX_HINTS = 3;
@@ -764,6 +779,11 @@ function handleTimeUp() {
         return;
     }
 
+    // Ghi nhận câu hỏi hết thời gian
+    timeoutCount++;
+
+    recordQuestionTime();
+
     stopGameTimer();
 
     timeRemaining = 0;
@@ -798,7 +818,28 @@ function handleTimeUp() {
     nextButton.disabled = false;
 }
 
+// ==========================================
+// GHI NHẬN THỜI GIAN TRẢ LỜI
+// ==========================================
 
+function recordQuestionTime() {
+
+    if (questionStartTime === null) {
+        return;
+    }
+
+    const elapsed =
+        (performance.now() - questionStartTime) / 1000;
+
+    // Không vượt quá giới hạn của câu hỏi
+    totalPlayTime += Math.min(
+        elapsed,
+        totalTime
+    );
+
+    // Tránh ghi nhận hai lần
+    questionStartTime = null;
+}
 // ========================================
 // BẮT ĐẦU ĐẾM NGƯỢC
 // ========================================
@@ -811,6 +852,8 @@ function startGameTimer() {
     totalTime = timeLimits[selectedLevel] ?? 60;
 
     timeRemaining = totalTime;
+    // Ghi nhận thời điểm bắt đầu câu hỏi
+    questionStartTime = performance.now();
 
     // Xác định thời điểm kết thúc
     timerDeadline =
@@ -1045,12 +1088,18 @@ function useGameHint() {
 
 hintButton.addEventListener("click", useGameHint);
 function startGame(level) {
+    // Tạo mã riêng cho mỗi lượt chơi
+currentGameId = crypto.randomUUID();
 
     currentQuestionIndex = 0;
     answerGiven = false;
     correctCount = 0;
     // Đặt lại điểm thưởng cho lượt chơi mới
     resetGamePoints();
+    // Đặt lại thống kê lượt chơi
+    totalPlayTime = 0;
+    questionStartTime = null;
+    timeoutCount = 0;
     // Khôi phục số lượt gợi ý
     hintsRemaining = MAX_HINTS;
 
@@ -1349,6 +1398,9 @@ updateHintButton();
 hintPanel.hidden = true;
 
 
+// Ghi nhận thời gian thực tế trả lời
+recordQuestionTime();
+
 // Dừng đồng hồ sau khi trả lời
 stopGameTimer();
 
@@ -1499,7 +1551,86 @@ document.getElementById("replay-game")
 
         startGame(level);
     });
+// ==========================================
+// CHUYỂN THỜI GIAN SANG PHÚT VÀ GIÂY
+// ==========================================
 
+function formatGameTime(seconds) {
+
+    const roundedSeconds = Math.round(seconds);
+
+    const minutes = Math.floor(
+        roundedSeconds / 60
+    );
+
+    const remainingSeconds =
+        roundedSeconds % 60;
+
+    return (
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0")
+    );
+}
+// ==========================================
+// HIỆU ỨNG ĐẾM ĐIỂM TĂNG DẦN
+// ==========================================
+
+let resultAnimationFrame = null;
+
+function animateResultPoints(finalPoints) {
+
+    const element =
+        document.getElementById("result-total-points");
+
+    cancelAnimationFrame(resultAnimationFrame);
+
+    const duration = 1200;
+
+    const startTime = performance.now();
+
+    element.textContent = "0";
+
+    // Hỗ trợ người dùng giảm chuyển động
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        element.textContent =
+            finalPoints.toLocaleString("vi-VN");
+
+        return;
+    }
+
+    function updatePoints(currentTime) {
+
+        const progress = Math.min(
+            Math.max((currentTime - startTime) / duration, 0),
+            1
+        );
+
+        // Tăng nhanh lúc đầu, chậm dần khi kết thúc
+        const easing =
+            1 - Math.pow(1 - progress, 3);
+
+        const currentPoints = Math.round(
+            finalPoints * easing
+        );
+
+        element.textContent =
+            currentPoints.toLocaleString("vi-VN");
+
+        if (progress < 1) {
+
+            resultAnimationFrame =
+                requestAnimationFrame(updatePoints);
+        }
+    }
+
+    resultAnimationFrame =
+        requestAnimationFrame(updatePoints);
+}
 // Hiển thị kết quả lượt chơi
 
 function showGameResult() {
@@ -1512,6 +1643,46 @@ function showGameResult() {
     const score = Math.round(
         correctCount / totalQuestions * 10
     );
+    // ==========================================
+// THỐNG KÊ KẾT QUẢ LƯỢT CHƠI
+// ==========================================
+
+// Số câu trả lời sai, không gồm hết giờ
+const wrongCount =
+    totalQuestions - correctCount - timeoutCount;
+
+// Tỷ lệ chính xác
+const accuracy = Math.round(
+    correctCount / totalQuestions * 100
+);
+
+// Tổng số lượt gợi ý đã sử dụng
+const usedHints =
+    MAX_HINTS - hintsRemaining;
+
+// Hiển thị số câu đúng
+document.getElementById("result-correct")
+    .textContent = correctCount;
+
+// Hiển thị số câu sai
+document.getElementById("result-wrong")
+    .textContent = wrongCount;
+
+// Hiển thị tỷ lệ chính xác
+document.getElementById("result-accuracy")
+    .textContent = accuracy + "%";
+
+// Hiển thị số câu hết giờ
+document.getElementById("result-timeout")
+    .textContent = timeoutCount;
+
+// Hiển thị tổng thời gian
+document.getElementById("result-time")
+    .textContent = formatGameTime(totalPlayTime);
+
+// Hiển thị số lượt gợi ý
+document.getElementById("result-hints")
+    .textContent = `${usedHints}/${MAX_HINTS}`;
 
     const resultCat =
         document.getElementById("result-cat");
@@ -1558,9 +1729,59 @@ function showGameResult() {
     }
 
     gamePlay.hidden = true;
-    gameFinish.hidden = false;
+gameFinish.hidden = false;
 
-    answerGiven = false;
+answerGiven = false;
+
+// Chạy hiệu ứng tổng điểm thưởng
+animateResultPoints(totalPoints);
+// ==========================================
+// TỰ ĐỘNG LƯU LỊCH SỬ LƯỢT CHƠI
+// ==========================================
+
+const gameResult = {
+
+    // Thông tin lượt chơi
+    id: currentGameId,
+
+    playedAt: new Date().toISOString(),
+
+    mode: currentMode,
+
+    level: selectedLevel,
+
+    // Thống kê câu hỏi
+    totalQuestions: totalQuestions,
+
+    correct: correctCount,
+
+    wrong: wrongCount,
+
+    timeout: timeoutCount,
+
+    accuracy: accuracy,
+
+    // Điểm số
+    score: score,
+
+    points: totalPoints,
+
+    // Thời gian trả lời thực tế
+    duration: Number(totalPlayTime.toFixed(2)),
+
+    // Số lượt gợi ý
+    hintsUsed: usedHints
+};
+
+// Lưu vào trình duyệt
+const saved = saveGameHistory(gameResult);
+
+if (!saved) {
+
+    console.warn(
+        "Lượt chơi chưa được lưu vào lịch sử."
+    );
+}
 }
 
     showScreen("home");
