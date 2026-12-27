@@ -1,4 +1,6 @@
 import re
+import random
+from copy import copy
 from typing import Literal
 from core.vietnamese_ime import process_telex, process_vni
 from pathlib import Path
@@ -205,4 +207,149 @@ def convert_typing(request: ConvertRequest):
         "converted": converted,
         "mode": request.mode,
         "changed": converted != request.text
+    }
+# ==========================================
+# API TRÒ CHƠI ĐIỀN TỪ CÒN THIẾU
+# ==========================================
+
+@app.get("/api/game/fill")
+def get_fill_question(
+    level: Literal["easy", "medium", "hard"] = "easy"
+):
+    """Lấy một câu hỏi điền từ theo độ khó."""
+
+    # Ánh xạ độ khó giao diện sang dữ liệu
+    level_mapping = {
+        "easy": "basic",
+        "medium": "intermediate",
+        "hard": "advanced"
+    }
+
+    data_level = level_mapping[level]
+
+    # Kiểm tra dữ liệu đúng cấp độ
+    if not engine.get_game_idioms(data_level):
+        raise HTTPException(
+            status_code=404,
+            detail="Chưa có câu hỏi cho cấp độ này."
+        )
+
+    # Sử dụng hàm sinh câu hỏi có sẵn
+    question = engine.generate_fill_in_blank(
+        data_level
+    )
+
+    if question is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Không thể tạo câu hỏi."
+        )
+
+    return {
+        "level": level,
+        "question": question["question"],
+        "answers": question["answers"],
+        "full_text": question["full_text"]
+    }
+
+# ==========================================
+# TẠO BỘ 10 CÂU HỎI ĐIỀN TỪ KHÔNG TRÙNG
+# ==========================================
+
+@app.get("/api/game/fill/round")
+def get_fill_round(
+    level: Literal["easy", "medium", "hard"] = "easy"
+):
+    """Tạo một lượt chơi gồm 10 câu hỏi khác nhau."""
+
+    # Số câu hỏi trong mỗi lượt chơi
+    question_count = 10
+
+    # Ánh xạ cấp độ giao diện sang dữ liệu
+    level_mapping = {
+        "easy": "basic",
+        "medium": "intermediate",
+        "hard": "advanced"
+    }
+
+    data_level = level_mapping[level]
+
+    # Lấy danh sách câu hỏi đúng độ khó
+    idioms = engine.get_game_idioms(data_level)
+
+    # Loại bỏ các câu trùng lặp bằng tập hợp Set
+    unique_idioms = []
+    seen = set()
+
+    for item in idioms:
+        text = item.get("text", "")
+
+        normalized_text = (
+            " ".join(text.casefold().split())
+            .strip(".,!?;:")
+        )
+
+        if len(normalized_text.split()) < 2:
+            continue
+
+        if normalized_text not in seen:
+            seen.add(normalized_text)
+            unique_idioms.append(item)
+
+    # Kiểm tra số lượng dữ liệu
+    if len(unique_idioms) < question_count:
+        raise HTTPException(
+            status_code=400,
+            detail="Không đủ 10 câu hỏi khác nhau."
+        )
+
+    # Fisher-Yates Shuffle một phần
+    # Chọn ngẫu nhiên 10 câu không hoàn lại
+    n = len(unique_idioms)
+
+    for i in range(question_count):
+        j = random.randrange(i, n)
+
+        unique_idioms[i], unique_idioms[j] = (
+            unique_idioms[j],
+            unique_idioms[i]
+        )
+
+    selected_idioms = unique_idioms[:question_count]
+
+    # Tạo danh sách câu hỏi cho lượt chơi
+    questions = []
+
+    # Tạo bản sao để không thay đổi dữ liệu engine gốc
+    game_engine = copy(engine)
+
+    for index, item in enumerate(selected_idioms):
+
+        # Chỉ cho phép chọn câu đã được xáo trộn
+        game_engine.idioms = [item]
+
+        # Sử dụng hàm tạo câu hỏi của Phương
+        question = game_engine.generate_fill_in_blank(
+            data_level
+        )
+
+        if question is None:
+            raise HTTPException(
+                status_code=500,
+                detail="Không thể tạo câu hỏi."
+            )
+
+        questions.append({
+            "id": index + 1,
+            "question": question["question"],
+            "answers": question["answers"],
+            "full_text": question["full_text"]
+        })
+
+    # Trả dữ liệu về giao diện
+    return {
+        "mode": "fill",
+        "level": level,
+        "total": len(questions),
+        "questions": questions
     }
