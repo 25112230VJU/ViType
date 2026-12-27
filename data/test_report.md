@@ -5,7 +5,7 @@
 - Các âm tiết hợp lệ/bất hợp lệ được tổng hợp trong yêu cầu, gồm các phụ âm đầu `c`, `g`, `ng`, âm cuối `c`, `ch`, `p`, `t`, và các vần như `oă`, `oo`, `uyê`.
 - Quy tắc thanh điệu ở âm cuối tắc, nhiều dấu thanh, vị trí đặt dấu và các dạng Unicode NFC.
 - Telex `r` là dấu hỏi, `f` là dấu huyền; cách gõ có chữ hoa, dấu câu, xuống dòng và ký tự/số độc lập.
-- Toàn bộ bộ test Python: 73 test đạt.
+- Toàn bộ bộ test Python: 115 test đạt, 2 test được bỏ qua.
 
 ## Giới hạn
 

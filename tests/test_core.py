@@ -48,6 +48,7 @@ def test_unicode_normalization():
 def test_process_telex():
     assert process_telex("Tieengs Vieetj") == "Tiếng Việt"
     assert process_telex("Toans roir racj") == "Toán rỏi rạc"
+    assert process_telex("Toans rowif racj") == "Toán rời rạc"
     assert process_telex("dduwowngf") == "đường"
     assert process_telex("truwowngf") == "trường"
     assert process_telex("ar af") == "ả à"
