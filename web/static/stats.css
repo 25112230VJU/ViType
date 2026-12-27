@@ -1340,3 +1340,1113 @@
         min-width: 0;
     }
 }
+/* ==========================================
+   HIỆU NĂNG THUẬT TOÁN
+========================================== */
+
+/* Tiêu đề */
+
+#algorithm-stats .algo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+#algorithm-stats .algo-header .stats-heading {
+    margin: 0 0 8px;
+}
+
+#algorithm-stats .algo-description {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+    color: #817A94;
+}
+
+/* ==========================================
+   MÈO ĐỌC SÁCH
+========================================== */
+
+#algorithm-stats .algo-mascot {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 135px;
+    height: 110px;
+
+    flex-shrink: 0;
+}
+
+#algorithm-stats .algo-mascot-image {
+    width: 110px;
+    height: 105px;
+
+    object-fit: contain;
+
+    animation: algoCatFloat 3s ease-in-out infinite;
+
+    filter: drop-shadow(
+        0 6px 5px rgba(112, 83, 181, 0.12)
+    );
+}
+
+/* Ngôi sao trang trí */
+
+#algorithm-stats .algo-mascot::before,
+#algorithm-stats .algo-mascot::after {
+    content: "✦";
+
+    position: absolute;
+
+    pointer-events: none;
+
+    animation: algoStarTwinkle 2s ease-in-out infinite;
+}
+
+#algorithm-stats .algo-mascot::before {
+    top: 14px;
+    left: 4px;
+
+    font-size: 22px;
+    color: #F5C657;
+}
+
+#algorithm-stats .algo-mascot::after {
+    top: 4px;
+    right: 8px;
+
+    font-size: 17px;
+    color: #AE91EA;
+
+    animation-delay: 0.8s;
+}
+
+/* Mèo chuyển động nhẹ */
+
+@keyframes algoCatFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(2deg);
+    }
+}
+
+/* Ngôi sao lấp lánh */
+
+@keyframes algoStarTwinkle {
+
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.8) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(18deg);
+    }
+}
+
+/* ==========================================
+   TRẠNG THÁI TẢI DỮ LIỆU
+========================================== */
+
+#algorithm-stats .algo-status {
+    margin: 0 0 20px;
+    padding: 15px 18px;
+
+    background: #F3EFFC;
+    border: 1px solid #E3D8F7;
+    border-radius: 14px;
+
+    color: #7053B5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#algorithm-stats .algo-status.error {
+    background: #FFF0F5;
+    border-color: #F6CDDF;
+    color: #B83E76;
+}
+
+/* ==========================================
+   BỐN THẺ TỔNG QUAN
+========================================== */
+
+#algorithm-stats .stats-overview {
+    margin-bottom: 24px;
+}
+
+#algorithm-stats .stats-unit {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    opacity: 0.85;
+}
+
+/* ==========================================
+   BỐ CỤC HAI BIỂU ĐỒ
+========================================== */
+
+#algorithm-stats .algo-charts-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+/* Khung biểu đồ */
+
+#algorithm-stats .algo-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 24px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #EAE7F2;
+    border-radius: 24px;
+
+    box-shadow: 0 6px 20px
+        rgba(82, 64, 125, 0.05);
+
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Hiệu ứng khi di chuột vào khung */
+
+#algorithm-stats .algo-panel:hover {
+    border-color: #DED4F3;
+
+    box-shadow: 0 9px 26px
+        rgba(82, 64, 125, 0.08);
+}
+
+/* Tiêu đề biểu đồ */
+
+#algorithm-stats .algo-panel-header h3 {
+    margin: 0 0 7px;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    color: #403653;
+    line-height: 1.5;
+}
+
+#algorithm-stats .algo-panel-header p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: #817A94;
+}
+
+/* ==========================================
+   THANH ĐIỀU KHIỂN BIỂU ĐỒ
+========================================== */
+
+#algorithm-stats .algo-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+/* Khung chứa các nút chuyển đổi */
+
+#algorithm-stats .algo-switch {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+    padding: 5px;
+
+    background: #F0EBFB;
+    border-radius: 14px;
+}
+
+/* Nút chuyển đổi */
+
+#algorithm-stats .algo-switch-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 35px;
+
+    padding: 9px 14px;
+
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+
+    color: #81739F;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+/* Khi di chuột */
+
+#algorithm-stats .algo-switch-button:hover {
+    color: #7053B5;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* Nút đang lựa chọn */
+
+#algorithm-stats .algo-switch-button.active {
+    background: #FFFFFF;
+    color: #7053B5;
+
+    box-shadow: 0 3px 8px
+        rgba(112, 83, 181, 0.12);
+}
+
+/* Hiệu ứng khi bấm */
+
+#algorithm-stats .algo-switch-button:active {
+    transform: scale(0.95);
+}
+
+#algorithm-stats .algo-switch-button:focus-visible {
+    outline: 2px solid #9577D4;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   NHÃN ĐƠN VỊ ĐO
+========================================== */
+
+#algorithm-stats .algo-unit-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 12px;
+
+    background: #F3EFFC;
+    border-radius: 11px;
+
+    color: #7053B5;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+/* ==========================================
+   KHUNG NHẬN XÉT THUẬT TOÁN
+========================================== */
+
+#algorithm-stats .algo-insight {
+    margin-top: auto;
+    padding: 15px 17px;
+
+    border-radius: 15px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+
+    animation: algoInsightAppear 0.4s ease;
+}
+
+#algorithm-stats .algo-insight:empty {
+    display: none;
+}
+
+/* Nhận xét Trie và Radix Tree */
+
+#algorithm-stats .algo-insight-purple {
+    background: linear-gradient(
+        135deg,
+        #F4EEFF,
+        #EEE7FC
+    );
+
+    border: 1px solid #E4D9F9;
+
+    color: #64479E;
+}
+
+/* Nhận xét BK-Tree và vét cạn */
+
+#algorithm-stats .algo-insight-blue {
+    background: linear-gradient(
+        135deg,
+        #ECF6FF,
+        #E2F0FF
+    );
+
+    border: 1px solid #D4E8FC;
+
+    color: #334E9E;
+}
+
+/* Làm nổi bật số liệu */
+
+#algorithm-stats .algo-insight strong {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+@keyframes algoInsightAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   HỖ TRỢ HẠN CHẾ CHUYỂN ĐỘNG
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #algorithm-stats .algo-mascot-image,
+    #algorithm-stats .algo-mascot::before,
+    #algorithm-stats .algo-mascot::after,
+    #algorithm-stats .algo-insight {
+        animation: none;
+    }
+
+    #algorithm-stats .algo-panel,
+    #algorithm-stats .algo-switch-button {
+        transition: none;
+    }
+}
+/* ==========================================
+   BIỂU ĐỒ CỘT SO SÁNH THUẬT TOÁN
+========================================== */
+
+#algorithm-stats .algo-bar-chart {
+    position: relative;
+
+    width: 100%;
+    height: 250px;
+
+    margin: 10px 0 20px;
+}
+
+#algorithm-stats .algo-bar-chart svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+}
+
+/* Đường lưới biểu đồ */
+
+#algorithm-stats .algo-grid-line {
+    stroke: #EDE9F5;
+
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+}
+
+/* Chữ trên trục tọa độ */
+
+#algorithm-stats .algo-axis-text {
+    fill: #89819C;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Tên các thuật toán */
+
+#algorithm-stats .algo-bar-label {
+    fill: #554968;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Giá trị phía trên cột */
+
+#algorithm-stats .algo-bar-value {
+    fill: #44395F;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Hiệu ứng cột */
+
+#algorithm-stats .algo-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+
+    animation: algoBarGrow 0.8s ease-out both;
+
+    transition:
+        opacity 0.25s ease,
+        filter 0.25s ease;
+
+    cursor: pointer;
+}
+
+#algorithm-stats .algo-bar:hover,
+#algorithm-stats .algo-bar:focus-visible {
+    filter:
+        brightness(1.04)
+        drop-shadow(
+            0 5px 6px rgba(112, 83, 181, 0.2)
+        );
+}
+
+@keyframes algoBarGrow {
+
+    from {
+        transform: scaleY(0);
+        opacity: 0.3;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   TOOLTIP BIỂU ĐỒ
+========================================== */
+
+#algorithm-stats .algo-tooltip {
+    position: absolute;
+    z-index: 10;
+
+    max-width: 230px;
+    padding: 12px 16px;
+
+    background: #403653;
+    border-radius: 13px;
+
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    pointer-events: none;
+
+    box-shadow: 0 6px 18px
+        rgba(64, 54, 83, 0.18);
+
+    animation: algoTooltipAppear 0.2s ease;
+}
+
+@keyframes algoTooltipAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   KHUNG ĐỘ CHÍNH XÁC THEO LOẠI LỖI
+========================================== */
+
+#algorithm-stats .algo-accuracy-panel {
+    margin-bottom: 24px;
+}
+
+#algorithm-stats .algo-accuracy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+}
+
+/* ==========================================
+   BỘ SẮP XẾP ĐỘ CHÍNH XÁC
+========================================== */
+
+#algorithm-stats #algo-accuracy-sort {
+    appearance: none;
+    -webkit-appearance: none;
+
+    min-width: 180px;
+    padding: 12px 40px 12px 16px;
+
+    background-color: #F1ECFC;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237053B5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+
+    border: 1.5px solid #DDD1F5;
+    border-radius: 13px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #7053B5;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+#algorithm-stats #algo-accuracy-sort:hover {
+    background-color: #EAE2FB;
+    border-color: #BDA7EF;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px
+        rgba(112, 83, 181, 0.12);
+}
+
+#algorithm-stats #algo-accuracy-sort:focus {
+    outline: none;
+
+    border-color: #9577D4;
+
+    box-shadow: 0 0 0 4px
+        rgba(149, 119, 212, 0.16);
+}
+
+#algorithm-stats #algo-accuracy-sort option {
+    background: #FFFFFF;
+    color: #514368;
+}
+
+/* ==========================================
+   CHÚ THÍCH MÀU SẮC
+========================================== */
+
+#algorithm-stats .algo-accuracy-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 22px;
+    margin-bottom: 18px;
+}
+
+#algorithm-stats .algo-legend {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+}
+
+#algorithm-stats .algo-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #655D79;
+}
+
+#algorithm-stats .algo-legend-dot {
+    display: inline-block;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 5px;
+
+    flex-shrink: 0;
+}
+
+#algorithm-stats .algo-dot-purple {
+    background: #A18AE3;
+}
+
+#algorithm-stats .algo-dot-pink {
+    background: #EE99BF;
+}
+
+/* Ẩn nhãn khi chưa có dữ liệu */
+
+#algorithm-stats .algo-unit-badge:empty {
+    display: none;
+}
+
+/* ==========================================
+   BIỂU ĐỒ THANH NGANG TOP-1 VÀ TOP-3
+========================================== */
+
+#algorithm-stats .algo-accuracy-chart {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+}
+
+#algorithm-stats .algo-accuracy-row {
+    display: grid;
+
+    grid-template-columns:
+        175px
+        minmax(0, 1fr)
+        65px
+        65px;
+
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 12px;
+
+    border-bottom: 1px solid #F0EDF6;
+
+    transition: background-color 0.2s ease;
+}
+
+#algorithm-stats .algo-accuracy-row:last-child {
+    border-bottom: none;
+}
+
+#algorithm-stats .algo-accuracy-row:hover,
+#algorithm-stats .algo-accuracy-row:focus-visible {
+    background: #F8F5FE;
+    border-radius: 12px;
+}
+
+/* Tên loại lỗi */
+
+#algorithm-stats .algo-error-label {
+    color: #514963;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Hai thanh ngang */
+
+#algorithm-stats .algo-track-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+/* Thanh nền */
+
+#algorithm-stats .algo-track {
+    position: relative;
+
+    width: 100%;
+    height: 11px;
+
+    overflow: hidden;
+
+    background: #F3F0F8;
+    border-radius: 20px;
+}
+
+/* Phần giá trị */
+
+#algorithm-stats .algo-track-fill {
+    height: 100%;
+
+    border-radius: 20px;
+
+    transform-origin: left center;
+
+    animation: algoTrackGrow 0.8s ease-out both;
+
+    transition:
+        filter 0.2s ease,
+        width 0.4s ease;
+}
+
+/* Thanh Top-1 */
+
+#algorithm-stats .algo-track-top1 {
+    background: linear-gradient(
+        90deg,
+        #C1A9F1,
+        #9577D4
+    );
+}
+
+/* Thanh Top-3 */
+
+#algorithm-stats .algo-track-top3 {
+    background: linear-gradient(
+        90deg,
+        #F8BBD6,
+        #E78BB6
+    );
+}
+
+/* Hiệu ứng khi di chuột */
+
+#algorithm-stats .algo-accuracy-row:hover
+.algo-track-fill {
+    filter: saturate(1.3);
+}
+
+@keyframes algoTrackGrow {
+
+    from {
+        transform: scaleX(0);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* Giá trị phần trăm */
+
+#algorithm-stats .algo-top1-value {
+    color: #7053B5;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    text-align: right;
+}
+
+#algorithm-stats .algo-top3-value {
+    color: #B83E76;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    text-align: right;
+}
+
+/* Trục phần trăm */
+
+#algorithm-stats .algo-scale {
+    display: flex;
+    justify-content: space-between;
+
+    color: #918AA3;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#algorithm-stats .algo-accuracy-axis {
+    background: #FAF8FE;
+    border-radius: 12px;
+
+    color: #7053B5;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* ==========================================
+   NGUỒN DỮ LIỆU VÀ PHƯƠNG PHÁP ĐO
+========================================== */
+
+#algorithm-stats .algo-methodology {
+    margin-bottom: 24px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #EAE7F2;
+    border-radius: 20px;
+
+    box-shadow: 0 6px 20px
+        rgba(82, 64, 125, 0.05);
+
+    overflow: hidden;
+}
+
+#algorithm-stats .algo-methodology summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    padding: 22px 24px;
+
+    color: #7053B5;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    list-style: none;
+    cursor: pointer;
+
+    transition: background-color 0.25s ease;
+}
+
+#algorithm-stats .algo-methodology
+summary::-webkit-details-marker {
+    display: none;
+}
+
+#algorithm-stats .algo-methodology summary:hover {
+    background: #F7F4FD;
+}
+
+/* Nút mở rộng */
+
+#algorithm-stats .algo-methodology summary::after {
+    content: "+";
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    background: #EEE8FB;
+    border-radius: 10px;
+
+    color: #7053B5;
+
+    font-size: 21px;
+    font-weight: 600;
+
+    transition: transform 0.3s ease;
+}
+
+#algorithm-stats
+.algo-methodology[open] summary::after {
+    transform: rotate(45deg);
+}
+
+#algorithm-stats
+.algo-methodology[open] summary {
+    background: #F8F5FE;
+}
+
+/* Nội dung giải thích */
+
+#algorithm-stats .algo-methodology-content {
+    padding: 4px 24px 24px;
+
+    animation: algoMethodAppear 0.35s ease;
+}
+
+#algorithm-stats .algo-methodology-content h4 {
+    margin: 22px 0 10px;
+
+    color: #554079;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+#algorithm-stats .algo-methodology-content p {
+    margin: 8px 0;
+
+    color: #655D79;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#algorithm-stats .algo-methodology-content ul {
+    margin: 10px 0;
+    padding-left: 25px;
+
+    color: #655D79;
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+@keyframes algoMethodAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 950px) {
+
+    #algorithm-stats .algo-charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #algorithm-stats .algo-accuracy-row {
+        grid-template-columns:
+            145px
+            minmax(0, 1fr)
+            55px
+            55px;
+
+        gap: 10px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    #algorithm-stats .algo-panel {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    #algorithm-stats .algo-header {
+        gap: 10px;
+    }
+
+    #algorithm-stats .algo-mascot {
+        width: 85px;
+        height: 85px;
+    }
+
+    #algorithm-stats .algo-mascot-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    #algorithm-stats .algo-panel-header h3 {
+        font-size: 16px;
+    }
+
+    #algorithm-stats .algo-accuracy-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #algorithm-stats #algo-accuracy-sort {
+        width: 100%;
+    }
+
+    #algorithm-stats .algo-accuracy-row {
+        grid-template-columns:
+            100px
+            minmax(0, 1fr)
+            43px
+            43px;
+
+        gap: 6px;
+
+        padding: 12px 4px;
+    }
+
+    #algorithm-stats .algo-error-label,
+    #algorithm-stats .algo-top1-value,
+    #algorithm-stats .algo-top3-value {
+        font-size: 12px;
+    }
+
+    #algorithm-stats .algo-scale {
+        font-size: 10px;
+    }
+
+    #algorithm-stats .algo-scale span:nth-child(even) {
+        display: none;
+    }
+
+    #algorithm-stats .algo-switch-button {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    #algorithm-stats .algo-bar-chart {
+        height: 220px;
+    }
+
+    #algorithm-stats .algo-methodology summary {
+        padding: 17px;
+        font-size: 14px;
+    }
+
+    #algorithm-stats .algo-methodology-content {
+        padding: 4px 17px 17px;
+    }
+}
+
+/* Hỗ trợ hạn chế chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #algorithm-stats .algo-bar,
+    #algorithm-stats .algo-track-fill,
+    #algorithm-stats .algo-tooltip,
+    #algorithm-stats .algo-methodology-content {
+        animation: none;
+    }
+}

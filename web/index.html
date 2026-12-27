@@ -15,6 +15,7 @@
 <script src="/static/editor-spelling.js" defer></script>
 <script src="/static/game-history.js" defer></script>
 <script src="/static/stats-charts.js" defer></script>
+<script src="/static/algorithm-stats.js" defer></script>
 <script src="/static/stats.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
@@ -546,22 +547,484 @@
 
     <section id="algorithm-stats" hidden>
 
+        <!-- ======================================
+     TIÊU ĐỀ HIỆU NĂNG THUẬT TOÁN
+======================================= -->
+
+<div class="algo-header">
+
+    <div>
         <h2 class="stats-heading">
             Hiệu năng thuật toán
         </h2>
 
-        <div class="stats-empty">
+        <p class="algo-description">
+            So sánh tốc độ tìm kiếm, cấu trúc dữ liệu
+            và độ chính xác của gợi ý tiếng Việt.
+        </p>
+    </div>
 
-            <span class="stats-empty-icon">📊</span>
+    <div class="algo-mascot">
 
-            <h3>So sánh hiệu năng thuật toán</h3>
+        <img
+            src="/static/images/reading-cat.png"
+            alt="Mèo ViType đang đọc sách"
+            class="algo-mascot-image"
+            width="110"
+        >
 
-            <p>
-                Khu vực hiển thị kết quả thực nghiệm
-                của các thuật toán trong ViType.
+    </div>
+
+</div>
+
+<!-- Trạng thái tải dữ liệu -->
+
+<p
+    id="algo-status"
+    class="algo-status"
+    role="status"
+    hidden
+></p>
+
+
+<!-- ======================================
+     BỐN THẺ TỔNG QUAN THỰC NGHIỆM
+======================================= -->
+
+<div class="stats-overview">
+
+    <!-- Quy mô từ điển -->
+
+    <div class="stats-card stats-blue">
+
+        <span class="stats-icon">📚</span>
+
+        <span class="stats-label">
+            Từ điển chính tả
+        </span>
+
+        <strong id="algo-dictionary-size">
+            —
+        </strong>
+
+        <span class="stats-unit">
+            mục từ tìm kiếm
+        </span>
+
+    </div>
+
+    <!-- Tổng số mẫu -->
+
+    <div class="stats-card stats-yellow">
+
+        <span class="stats-icon">🧪</span>
+
+        <span class="stats-label">
+            Mẫu kiểm thử
+        </span>
+
+        <strong id="algo-total-samples">
+            —
+        </strong>
+
+        <span
+            id="algo-error-types"
+            class="stats-unit"
+        >
+            loại lỗi chính tả
+        </span>
+
+    </div>
+
+    <!-- Độ chính xác Top-1 -->
+
+    <div class="stats-card stats-purple">
+
+        <span class="stats-icon">🎯</span>
+
+        <span class="stats-label">
+            Độ chính xác Top-1
+        </span>
+
+        <strong id="algo-top1">
+            —
+        </strong>
+
+        <span class="stats-unit">
+            đúng ngay gợi ý đầu
+        </span>
+
+    </div>
+
+    <!-- Độ chính xác Top-3 -->
+
+    <div class="stats-card stats-pink">
+
+        <span class="stats-icon">🏅</span>
+
+        <span class="stats-label">
+            Độ chính xác Top-3
+        </span>
+
+        <strong id="algo-top3">
+            —
+        </strong>
+
+        <span class="stats-unit">
+            đúng trong 3 gợi ý đầu
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     HAI BIỂU ĐỒ SO SÁNH THUẬT TOÁN
+======================================= -->
+
+<div class="algo-charts-grid">
+
+    <!-- ==================================
+         TRIE VÀ RADIX TREE
+    =================================== -->
+
+    <section class="algo-panel">
+
+        <div class="algo-panel-header">
+
+            <h3>🌳 Gợi ý theo tiền tố</h3>
+
+            <p id="algo-tree-description">
+                Trie và Radix Tree
             </p>
 
         </div>
+
+        <!-- Chuyển đổi chỉ số -->
+
+        <div class="algo-controls">
+
+            <div
+                class="algo-switch"
+                id="algo-tree-switch"
+            >
+
+                <button
+                    type="button"
+                    class="algo-switch-button active"
+                    data-tree-metric="nodes"
+                    aria-pressed="true"
+                >
+                    Số nút
+                </button>
+
+                <button
+                    type="button"
+                    class="algo-switch-button"
+                    data-tree-metric="time"
+                    aria-pressed="false"
+                >
+                    Thời gian
+                </button>
+
+            </div>
+
+            <span
+                id="algo-tree-unit"
+                class="algo-unit-badge"
+            >
+                nút
+            </span>
+
+        </div>
+
+        <!-- Biểu đồ cột -->
+
+        <div
+            id="algo-tree-chart"
+            class="algo-bar-chart"
+        ></div>
+
+        <!-- Nhận xét tự động -->
+
+        <div
+            id="algo-tree-insight"
+            class="algo-insight algo-insight-purple"
+            aria-live="polite"
+        ></div>
+
+    </section>
+
+
+    <!-- ==================================
+         BK-TREE VÀ VÉT CẠN
+    =================================== -->
+
+    <section class="algo-panel">
+
+        <div class="algo-panel-header">
+
+            <h3>🔍 Tìm kiếm từ gần đúng</h3>
+
+            <p id="algo-benchmark-description">
+                BK-Tree và tìm kiếm vét cạn
+            </p>
+
+        </div>
+
+        <!-- Lựa chọn ngưỡng khoảng cách -->
+
+        <div class="algo-controls">
+
+            <div
+                class="algo-switch"
+                id="algo-distance-switch"
+            >
+
+                <button
+                    type="button"
+                    class="algo-switch-button active"
+                    data-distance="1"
+                    aria-pressed="true"
+                >
+                    d = 1
+                </button>
+
+                <button
+                    type="button"
+                    class="algo-switch-button"
+                    data-distance="2"
+                    aria-pressed="false"
+                >
+                    d = 2
+                </button>
+
+                <button
+                    type="button"
+                    class="algo-switch-button"
+                    data-distance="3"
+                    aria-pressed="false"
+                >
+                    d = 3
+                </button>
+
+            </div>
+
+            <span class="algo-unit-badge">
+                ms / truy vấn
+            </span>
+
+        </div>
+
+        <!-- Biểu đồ cột -->
+
+        <div
+            id="algo-benchmark-chart"
+            class="algo-bar-chart"
+        ></div>
+
+        <!-- Nhận xét tự động -->
+
+        <div
+            id="algo-benchmark-insight"
+            class="algo-insight algo-insight-blue"
+            aria-live="polite"
+        ></div>
+
+    </section>
+
+</div>
+
+
+<!-- ======================================
+     ĐỘ CHÍNH XÁC THEO LOẠI LỖI
+======================================= -->
+
+<section class="algo-panel algo-accuracy-panel">
+
+    <div class="algo-accuracy-header">
+
+        <div class="algo-panel-header">
+
+            <h3>
+                🎯 Độ chính xác theo loại lỗi
+            </h3>
+
+            <p id="algo-accuracy-description">
+                Kết quả thực nghiệm Levenshtein
+                trên từng nhóm lỗi chính tả.
+            </p>
+
+        </div>
+
+        <!-- Bộ sắp xếp -->
+
+        <select
+            id="algo-accuracy-sort"
+            aria-label="Sắp xếp độ chính xác"
+        >
+
+            <option value="default">
+                Thứ tự gốc
+            </option>
+
+            <option value="top1">
+                Top-1 cao nhất
+            </option>
+
+            <option value="top3">
+                Top-3 cao nhất
+            </option>
+
+            <option value="improvement">
+                Mức tăng lớn nhất
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Chú thích màu sắc -->
+
+    <div class="algo-accuracy-controls">
+
+        <div class="algo-legend">
+
+            <span class="algo-legend-item">
+
+                <span
+                    class="algo-legend-dot algo-dot-purple"
+                ></span>
+
+                Top-1
+
+            </span>
+
+            <span class="algo-legend-item">
+
+                <span
+                    class="algo-legend-dot algo-dot-pink"
+                ></span>
+
+                Top-3
+
+            </span>
+
+        </div>
+
+        <span
+            id="algo-accuracy-improvement"
+            class="algo-unit-badge"
+        ></span>
+
+    </div>
+
+    <!-- Biểu đồ thanh ngang -->
+
+    <div
+        id="algo-accuracy-chart"
+        class="algo-accuracy-chart"
+    ></div>
+
+</section>
+
+
+<!-- ======================================
+     GIẢI THÍCH PHƯƠNG PHÁP ĐO
+======================================= -->
+
+<details class="algo-methodology">
+
+    <summary>
+        📖 Nguồn dữ liệu và phương pháp đo
+    </summary>
+
+    <div class="algo-methodology-content">
+
+        <h4>🌳 Trie và Radix Tree</h4>
+
+        <p>
+            So sánh số lượng nút và thời gian
+            truy vấn của hai cấu trúc dữ liệu
+            trên cùng tập mục từ.
+        </p>
+
+        <p>
+    Mỗi lượt đo thực hiện truy vấn
+    8 tiền tố với tối đa 5 gợi ý
+    cho mỗi tiền tố.
+</p>
+
+<p>
+    Trước khi thực nghiệm, hệ thống thực hiện
+    một lượt truy vấn khởi động. Sau đó,
+    mỗi thuật toán được đo lặp lại
+    <strong>31 lần</strong> và sử dụng
+    <strong>giá trị trung vị (Median)</strong>
+    của thời gian thực thi.
+</p>
+
+<p>
+    Phương pháp này giúp hạn chế ảnh hưởng
+    của các giá trị thời gian bất thường
+    trong quá trình thực nghiệm.
+</p>
+
+        <p>
+            Số lượng nút phản ánh một đặc điểm
+            của cấu trúc cây, chưa thể hiện
+            trực tiếp dung lượng bộ nhớ sử dụng.
+        </p>
+
+        <h4>🔍 BK-Tree và tìm kiếm vét cạn</h4>
+
+        <p>
+            So sánh thời gian tìm kiếm trung bình
+            của hai phương pháp với các ngưỡng
+            khoảng cách chỉnh sửa d = 1, 2 và 3.
+        </p>
+
+        <p>
+            Ngưỡng d là số phép chỉnh sửa tối đa
+            được chấp nhận khi tìm kiếm từ gần đúng.
+        </p>
+
+        <p>
+            Hệ số tăng tốc được tính bằng thời gian
+            tìm kiếm vét cạn chia cho thời gian
+            tìm kiếm bằng BK-Tree.
+        </p>
+
+        <h4>🎯 Độ chính xác gợi ý</h4>
+
+        <p>
+            <strong>Top-1</strong> là tỉ lệ mẫu
+            có đáp án đúng ở vị trí gợi ý đầu tiên.
+        </p>
+
+        <p>
+            <strong>Top-3</strong> là tỉ lệ mẫu
+            có đáp án đúng nằm trong ba gợi ý đầu tiên.
+        </p>
+
+        <h4>📂 Nguồn dữ liệu</h4>
+
+        <ul>
+            <li>word_freq.json</li>
+            <li>eval_accuracy.csv</li>
+            <li>eval_benchmark.csv</li>
+        </ul>
+
+        <p>
+            Kết quả đo thời gian có thể thay đổi
+            tùy theo cấu hình thiết bị và môi trường
+            thực thi.
+        </p>
+
+    </div>
+
+</details>
 
     </section>
 

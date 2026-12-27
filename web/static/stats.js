@@ -21,6 +21,15 @@ function switchStatsTab(tab) {
     playerStats.hidden = tab !== "player";
 
     algorithmStats.hidden = tab !== "algorithm";
+    // Tự động tải dữ liệu hiệu năng thuật toán
+if (tab === "algorithm") {
+
+    // Chỉ gọi API khi chưa có dữ liệu
+    if (!treeStatistics || !spellingStatistics) {
+        loadAlgorithmStats();
+    }
+
+}
 
     statsTabs.forEach(button => {
 
@@ -591,3 +600,411 @@ statsModeFilter.addEventListener("change", () => {
     renderPlayerStats();
 });
 
+// ==========================================
+// HÀM HỖ TRỢ TẠO PHẦN TỬ SVG
+// ==========================================
+
+function createAlgoSVGElement(tag, attributes = {}) {
+
+    const element = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        tag
+    );
+
+    Object.entries(attributes).forEach(
+        ([key, value]) => {
+
+            element.setAttribute(key, value);
+
+        }
+    );
+
+    return element;
+}
+
+// ==========================================
+// TÍNH GIỚI HẠN TRỤC TUNG
+// ==========================================
+
+function getAlgoAxisMax(maxValue) {
+
+    if (!Number.isFinite(maxValue) || maxValue <= 0) {
+        return 1;
+    }
+
+    const magnitude = Math.pow(
+        10,
+        Math.floor(Math.log10(maxValue))
+    );
+
+    const step = magnitude / 2;
+
+    return Math.ceil(maxValue / step) * step;
+}
+
+// ==========================================
+// VẼ BIỂU ĐỒ CỘT SO SÁNH THUẬT TOÁN
+// ==========================================
+
+function renderAlgoBarChart(
+    containerId,
+    data,
+    unit,
+    digits = 2,
+    fixedAxisMax = null
+) {
+
+    const container = document.getElementById(
+        containerId
+    );
+
+    if (!container || !data.length) return;
+
+    // Xóa biểu đồ cũ
+    container.replaceChildren();
+
+    // Kích thước vùng vẽ
+    const width = 460;
+    const height = 250;
+
+    const margin = {
+        top: 32,
+        right: 15,
+        bottom: 40,
+        left: 72
+    };
+
+    const chartWidth =
+        width - margin.left - margin.right;
+
+    const chartHeight =
+        height - margin.top - margin.bottom;
+
+    // Tìm giá trị lớn nhất
+    const maxValue = Math.max(
+        ...data.map(item => item.value)
+    );
+
+    const axisMax = fixedAxisMax !== null
+    ? Math.max(fixedAxisMax, getAlgoAxisMax(maxValue))
+    : getAlgoAxisMax(maxValue);
+    // Tạo SVG
+    const svg = createAlgoSVGElement("svg", {
+
+        viewBox: `0 0 ${width} ${height}`,
+
+        preserveAspectRatio: "xMidYMid meet",
+
+        role: "group",
+
+        "aria-label": "Biểu đồ so sánh thuật toán"
+    });
+
+    const defs = createAlgoSVGElement("defs");
+
+    svg.appendChild(defs);
+
+    // ======================================
+    // VẼ ĐƯỜNG LƯỚI VÀ TRỤC TUNG
+    // ======================================
+
+    const gridCount = 5;
+
+    for (let i = 0; i <= gridCount; i++) {
+
+        const value = axisMax * i / gridCount;
+
+        const y =
+            margin.top +
+            chartHeight -
+            (value / axisMax) * chartHeight;
+
+        // Đường lưới ngang
+        const line = createAlgoSVGElement("line", {
+
+            x1: margin.left,
+            y1: y,
+
+            x2: width - margin.right,
+            y2: y,
+
+            class: "algo-grid-line"
+        });
+
+        svg.appendChild(line);
+
+        // Giá trị trục tung
+        const label = createAlgoSVGElement("text", {
+
+            x: margin.left - 10,
+            y: y + 4,
+
+            "text-anchor": "end",
+
+            class: "algo-axis-text"
+        });
+
+        label.textContent = formatAlgoNumber(
+            value,
+            Math.max(digits, 2)
+        );
+
+        svg.appendChild(label);
+    }
+
+    // ======================================
+    // KHỞI TẠO TOOLTIP
+    // ======================================
+
+    const tooltip = document.createElement("div");
+
+    tooltip.className = "algo-tooltip";
+
+    tooltip.hidden = true;
+
+    // ======================================
+    // VẼ TỪNG CỘT DỮ LIỆU
+    // ======================================
+
+    const slotWidth = chartWidth / data.length;
+
+    const barWidth = Math.min(
+        88,
+        slotWidth * 0.55
+    );
+
+    data.forEach((item, index) => {
+
+        // Tính tọa độ cột
+
+        const centerX =
+            margin.left +
+            slotWidth * index +
+            slotWidth / 2;
+
+        const x = centerX - barWidth / 2;
+
+        const barHeight =
+            (item.value / axisMax) * chartHeight;
+
+        const y =
+            margin.top +
+            chartHeight -
+            barHeight;
+
+        // ==================================
+        // TẠO GRADIENT
+        // ==================================
+
+        const gradientId =
+            `${containerId}-gradient-${index}`;
+
+        const gradient = createAlgoSVGElement(
+            "linearGradient",
+            {
+                id: gradientId,
+                x1: "0%",
+                y1: "0%",
+                x2: "0%",
+                y2: "100%"
+            }
+        );
+
+        const startColor = createAlgoSVGElement(
+            "stop",
+            {
+                offset: "0%",
+                "stop-color": item.color
+            }
+        );
+
+        const endColor = createAlgoSVGElement(
+            "stop",
+            {
+                offset: "100%",
+                "stop-color": item.lightColor
+            }
+        );
+
+        gradient.append(startColor, endColor);
+
+        defs.appendChild(gradient);
+
+        // ==================================
+        // VẼ CỘT
+        // ==================================
+
+        const bar = createAlgoSVGElement("rect", {
+
+            x: x,
+            y: y,
+
+            width: barWidth,
+            height: barHeight,
+
+            rx: Math.min(9, barHeight / 2),
+            ry: Math.min(9, barHeight / 2),
+
+            fill: `url(#${gradientId})`,
+
+            class: "algo-bar"
+        });
+
+        bar.style.animationDelay =
+            `${index * 0.15}s`;
+
+        svg.appendChild(bar);
+
+        // ==================================
+        // GIÁ TRỊ TRÊN ĐẦU CỘT
+        // ==================================
+
+        const valueText = createAlgoSVGElement(
+            "text",
+            {
+                x: centerX,
+                y: y - 10,
+
+                "text-anchor": "middle",
+
+                class: "algo-bar-value"
+            }
+        );
+
+        valueText.textContent =
+            formatAlgoNumber(item.value, digits);
+
+        svg.appendChild(valueText);
+
+        // ==================================
+        // TÊN THUẬT TOÁN
+        // ==================================
+
+        const nameText = createAlgoSVGElement(
+            "text",
+            {
+                x: centerX,
+
+                y: height - 12,
+
+                "text-anchor": "middle",
+
+                class: "algo-bar-label"
+            }
+        );
+
+        nameText.textContent = item.label;
+
+        svg.appendChild(nameText);
+
+        // ==================================
+        // VÙNG TƯƠNG TÁC
+        // ==================================
+
+        const hitArea = createAlgoSVGElement(
+            "rect",
+            {
+                x: x,
+
+                y: margin.top,
+
+                width: barWidth,
+
+                height: chartHeight,
+
+                fill: "transparent",
+
+                tabindex: "0",
+
+                role: "img",
+
+                "aria-label":
+                    `${item.label}: ${
+                        formatAlgoNumber(
+                            item.value,
+                            digits
+                        )
+                    } ${unit}`
+            }
+        );
+
+        hitArea.style.cursor = "pointer";
+
+        svg.appendChild(hitArea);
+
+        // Hiển thị tooltip
+        function showTooltip() {
+
+            tooltip.textContent =
+                `${item.label}: ${
+                    formatAlgoNumber(item.value, digits)
+                } ${unit}`;
+
+            tooltip.hidden = false;
+
+            const areaRect =
+                hitArea.getBoundingClientRect();
+
+            const containerRect =
+                container.getBoundingClientRect();
+
+            const tooltipX =
+                areaRect.left -
+                containerRect.left +
+                areaRect.width / 2 -
+                tooltip.offsetWidth / 2;
+
+            tooltip.style.left =
+                `${Math.max(
+                    0,
+                    Math.min(
+                        tooltipX,
+                        container.clientWidth -
+                        tooltip.offsetWidth
+                    )
+                )}px`;
+
+            tooltip.style.top = "0px";
+
+            bar.style.filter =
+                "brightness(1.05) " +
+                "drop-shadow(0 4px 5px " +
+                "rgba(112,83,181,0.22))";
+        }
+
+        // Ẩn tooltip
+        function hideTooltip() {
+
+            tooltip.hidden = true;
+
+            bar.style.filter = "";
+        }
+
+        hitArea.addEventListener(
+            "mouseenter",
+            showTooltip
+        );
+
+        hitArea.addEventListener(
+            "mouseleave",
+            hideTooltip
+        );
+
+        hitArea.addEventListener(
+            "focus",
+            showTooltip
+        );
+
+        hitArea.addEventListener(
+            "blur",
+            hideTooltip
+        );
+
+        hitArea.addEventListener(
+            "click",
+            showTooltip
+        );
+    });
+
+    container.append(svg, tooltip);
+}
