@@ -6,12 +6,17 @@
     <title>ViType - Khám phá tiếng Việt</title>
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/difficulty.css">
-    <link rel="stylesheet" href="/static/game.css">
+    <link rel="stylesheet" href="/static/game.css?v=2">
+    <link rel="stylesheet" href="/static/stats.css">
     <link rel="stylesheet" href="/static/editor.css?v=4">
     <link rel="stylesheet" href="/static/editor-spelling.css">
 
 <script src="/static/editor.js" defer></script>
 <script src="/static/editor-spelling.js" defer></script>
+<script src="/static/game-history.js" defer></script>
+<script src="/static/stats-charts.js" defer></script>
+<script src="/static/algorithm-stats.js" defer></script>
+<script src="/static/stats.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
 
@@ -198,6 +203,832 @@
 </section>
 
                 <section id="mode-info" class="info-panel" hidden></section>
+                <!-- =====================================
+     MÀN HÌNH THỐNG KÊ
+     ===================================== -->
+
+<section id="stats-screen" hidden>
+
+    <!-- Thanh chuyển đổi thống kê -->
+
+    <div class="stats-tabs">
+
+        <button class="stats-tab active"
+                type="button"
+                data-stats="player"
+                aria-pressed="true">
+
+            🎮 Kết quả của bạn
+
+        </button>
+
+        <button class="stats-tab"
+                type="button"
+                data-stats="algorithm"
+                aria-pressed="false">
+
+            📊 Hiệu năng thuật toán
+
+        </button>
+
+    </div>
+
+
+    <!-- THỐNG KÊ NGƯỜI CHƠI -->
+
+    <section id="player-stats">
+
+        <!-- Tiêu đề và bộ lọc chế độ chơi -->
+
+<div class="stats-overview-header">
+
+    <h2 class="stats-heading">
+        Tổng quan thành tích
+    </h2>
+
+    <div class="stats-filter">
+
+        <label for="stats-mode-filter">
+            Chế độ:
+        </label>
+
+        <select id="stats-mode-filter">
+
+            <option value="all">
+                🎮 Tất cả chế độ
+            </option>
+
+            <option value="guess">
+                🧩 Đoán ngôn từ
+            </option>
+
+            <option value="fill">
+                ✏️ Điền từ còn thiếu
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+        <div class="stats-overview">
+
+            <!-- Tổng số lượt chơi -->
+
+            <div class="stats-card stats-blue">
+
+                <span class="stats-icon">🏆</span>
+
+                <span class="stats-label">
+                    Tổng lượt chơi
+                </span>
+
+                <strong id="stats-total-games">
+                    0
+                </strong>
+
+                <span class="stats-unit">
+                    lượt chơi
+                </span>
+
+            </div>
+
+            <!-- Điểm cao nhất -->
+
+            <div class="stats-card stats-yellow">
+
+                <span class="stats-icon">⭐</span>
+
+                <span class="stats-label">
+                    Điểm cao nhất
+                </span>
+
+                <strong id="stats-best-score">
+                    0
+                </strong>
+
+                <span class="stats-unit">
+                    điểm
+                </span>
+
+            </div>
+
+            <!-- Độ chính xác -->
+
+            <div class="stats-card stats-purple">
+
+                <span class="stats-icon">🎯</span>
+
+                <span class="stats-label">
+                    Độ chính xác
+                </span>
+
+                <strong id="stats-accuracy">
+                    0%
+                </strong>
+
+                <span class="stats-unit">
+                    câu trả lời đúng
+                </span>
+
+            </div>
+
+            <!-- Thời gian chơi -->
+
+            <div class="stats-card stats-pink">
+
+                <span class="stats-icon">⏱️</span>
+
+                <span class="stats-label">
+                    Thời gian trả lời
+                </span>
+
+                <strong id="stats-total-time">
+                    00:00
+                </strong>
+
+                <span class="stats-unit">
+                    phút : giây
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+     BIỂU ĐỒ THỐNG KÊ NGƯỜI CHƠI
+     ===================================== -->
+
+<div id="stats-charts"
+     class="stats-charts"
+     hidden>
+
+    <!-- Biểu đồ đường -->
+
+    <section class="chart-panel">
+
+        <div class="chart-header">
+
+            <h3>Tiến độ điểm số</h3>
+
+            <span class="chart-badge">
+                ● Điểm thưởng
+            </span>
+
+        </div>
+
+        <p id="chart-progress-description"
+           class="chart-description">
+
+            10 lượt chơi gần nhất
+
+        </p>
+
+        <div id="score-chart"
+             class="score-chart">
+
+        </div>
+
+    </section>
+
+
+    <!-- Biểu đồ tròn -->
+
+    <section class="chart-panel">
+
+        <div class="chart-header">
+
+            <h3>Kết quả trả lời</h3>
+
+        </div>
+
+        <p id="chart-answer-description"
+           class="chart-description">
+
+            Tổng hợp kết quả các lượt chơi
+
+        </p>
+
+        <div id="answer-chart"
+             class="answer-chart">
+
+        </div>
+
+        <div id="answer-legend"
+             class="answer-legend">
+
+        </div>
+
+    </section>
+
+</div>
+<!-- ======================================
+     LỊCH SỬ CHƠI
+======================================= -->
+
+<section
+    id="stats-history"
+    class="stats-history"
+    hidden
+>
+    <div class="history-header">
+
+        <div>
+            <h3>📋 Lịch sử chơi</h3>
+
+            <p id="history-description">
+                Theo dõi kết quả của từng lượt chơi
+            </p>
+        </div>
+
+        <span
+            id="history-total"
+            class="history-total"
+        >
+            0 lượt chơi
+        </span>
+
+    </div>
+
+    <!-- Bảng dữ liệu -->
+
+    <div class="history-table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Chế độ</th>
+                    <th>Độ khó</th>
+                    <th>Đúng</th>
+                    <th>Sai</th>
+                    <th>Hết giờ</th>
+                    <th>Gợi ý</th>
+                    <th>Thời lượng</th>
+                    <th>Điểm</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-table-body">
+                <!-- JavaScript tự tạo các dòng -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Phân trang -->
+
+    <div class="history-pagination">
+
+        <span id="history-page-info">
+            Hiển thị 0 lượt chơi
+        </span>
+
+        <div class="history-page-controls">
+
+            <button
+                type="button"
+                id="history-prev"
+                class="history-page-button"
+                aria-label="Trang trước"
+            >
+                ←
+            </button>
+
+            <div
+                id="history-page-numbers"
+                class="history-page-numbers"
+            ></div>
+
+            <button
+                type="button"
+                id="history-next"
+                class="history-page-button"
+                aria-label="Trang tiếp theo"
+            >
+                →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+        <!-- Khi chưa có lịch sử -->
+
+        <div id="stats-empty" class="stats-empty">
+
+            <span class="stats-empty-icon">📚</span>
+
+            <h3>Hành trình của bạn bắt đầu từ đây!</h3>
+
+            <p>
+                Hoàn thành một lượt chơi để khám phá
+                những thành tích đầu tiên của bạn nhé.
+            </p>
+
+            <button class="stats-play-button"
+                    data-mode="guess"
+                    type="button">
+
+                Bắt đầu chơi ✨
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- THỐNG KÊ THUẬT TOÁN -->
+
+    <section id="algorithm-stats" hidden>
+
+        <!-- ======================================
+     TIÊU ĐỀ HIỆU NĂNG THUẬT TOÁN
+======================================= -->
+
+<div class="algo-header">
+
+    <div>
+        <h2 class="stats-heading">
+            Hiệu năng thuật toán
+        </h2>
+
+        <p class="algo-description">
+            So sánh tốc độ tìm kiếm, cấu trúc dữ liệu
+            và độ chính xác của gợi ý tiếng Việt.
+        </p>
+    </div>
+
+    <div class="algo-mascot">
+
+        <img
+            src="/static/images/reading-cat.png"
+            alt="Mèo ViType đang đọc sách"
+            class="algo-mascot-image"
+            width="110"
+        >
+
+    </div>
+
+</div>
+
+<!-- Trạng thái tải dữ liệu -->
+
+<p
+    id="algo-status"
+    class="algo-status"
+    role="status"
+    hidden
+></p>
+
+
+<!-- ======================================
+     BỐN THẺ TỔNG QUAN THỰC NGHIỆM
+======================================= -->
+
+<div class="stats-overview">
+
+    <!-- Quy mô từ điển -->
+
+    <div class="stats-card stats-blue">
+
+        <span class="stats-icon">📚</span>
+
+        <span class="stats-label">
+            Từ điển chính tả
+        </span>
+
+        <strong id="algo-dictionary-size">
+            —
+        </strong>
+
+        <span class="stats-unit">
+            mục từ tìm kiếm
+        </span>
+
+    </div>
+
+    <!-- Tổng số mẫu -->
+
+    <div class="stats-card stats-yellow">
+
+        <span class="stats-icon">🧪</span>
+
+        <span class="stats-label">
+            Mẫu kiểm thử
+        </span>
+
+        <strong id="algo-total-samples">
+            —
+        </strong>
+
+        <span
+            id="algo-error-types"
+            class="stats-unit"
+        >
+            loại lỗi chính tả
+        </span>
+
+    </div>
+
+    <!-- Độ chính xác Top-1 -->
+
+    <div class="stats-card stats-purple">
+
+        <span class="stats-icon">🎯</span>
+
+        <span class="stats-label">
+            Độ chính xác Top-1
+        </span>
+
+        <strong id="algo-top1">
+            —
+        </strong>
+
+        <span class="stats-unit">
+            đúng ngay gợi ý đầu
+        </span>
+
+    </div>
+
+    <!-- Độ chính xác Top-3 -->
+
+    <div class="stats-card stats-pink">
+
+        <span class="stats-icon">🏅</span>
+
+        <span class="stats-label">
+            Độ chính xác Top-3
+        </span>
+
+        <strong id="algo-top3">
+            —
+        </strong>
+
+        <span class="stats-unit">
+            đúng trong 3 gợi ý đầu
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     HAI BIỂU ĐỒ SO SÁNH THUẬT TOÁN
+======================================= -->
+
+<div class="algo-charts-grid">
+
+    <!-- ==================================
+         TRIE VÀ RADIX TREE
+    =================================== -->
+
+    <section class="algo-panel">
+
+        <div class="algo-panel-header">
+
+            <h3>🌳 Gợi ý theo tiền tố</h3>
+
+            <p id="algo-tree-description">
+                Trie và Radix Tree
+            </p>
+
+        </div>
+
+        <!-- Chuyển đổi chỉ số -->
+
+        <div class="algo-controls">
+
+            <div
+                class="algo-switch"
+                id="algo-tree-switch"
+            >
+
+                <button
+                    type="button"
+                    class="algo-switch-button active"
+                    data-tree-metric="nodes"
+                    aria-pressed="true"
+                >
+                    Số nút
+                </button>
+
+                <button
+                    type="button"
+                    class="algo-switch-button"
+                    data-tree-metric="time"
+                    aria-pressed="false"
+                >
+                    Thời gian
+                </button>
+
+            </div>
+
+            <span
+                id="algo-tree-unit"
+                class="algo-unit-badge"
+            >
+                nút
+            </span>
+
+        </div>
+
+        <!-- Biểu đồ cột -->
+
+        <div
+            id="algo-tree-chart"
+            class="algo-bar-chart"
+        ></div>
+
+        <!-- Nhận xét tự động -->
+
+        <div
+            id="algo-tree-insight"
+            class="algo-insight algo-insight-purple"
+            aria-live="polite"
+        ></div>
+
+    </section>
+
+
+    <!-- ==================================
+         BK-TREE VÀ VÉT CẠN
+    =================================== -->
+
+    <section class="algo-panel">
+
+        <div class="algo-panel-header">
+
+            <h3>🔍 Tìm kiếm từ gần đúng</h3>
+
+            <p id="algo-benchmark-description">
+                BK-Tree và tìm kiếm vét cạn
+            </p>
+
+        </div>
+
+        <!-- Lựa chọn ngưỡng khoảng cách -->
+
+        <div class="algo-controls">
+
+            <div
+                class="algo-switch"
+                id="algo-distance-switch"
+            >
+
+                <button
+                    type="button"
+                    class="algo-switch-button active"
+                    data-distance="1"
+                    aria-pressed="true"
+                >
+                    d = 1
+                </button>
+
+                <button
+                    type="button"
+                    class="algo-switch-button"
+                    data-distance="2"
+                    aria-pressed="false"
+                >
+                    d = 2
+                </button>
+
+                <button
+                    type="button"
+                    class="algo-switch-button"
+                    data-distance="3"
+                    aria-pressed="false"
+                >
+                    d = 3
+                </button>
+
+            </div>
+
+            <span class="algo-unit-badge">
+                ms / truy vấn
+            </span>
+
+        </div>
+
+        <!-- Biểu đồ cột -->
+
+        <div
+            id="algo-benchmark-chart"
+            class="algo-bar-chart"
+        ></div>
+
+        <!-- Nhận xét tự động -->
+
+        <div
+            id="algo-benchmark-insight"
+            class="algo-insight algo-insight-blue"
+            aria-live="polite"
+        ></div>
+
+    </section>
+
+</div>
+
+
+<!-- ======================================
+     ĐỘ CHÍNH XÁC THEO LOẠI LỖI
+======================================= -->
+
+<section class="algo-panel algo-accuracy-panel">
+
+    <div class="algo-accuracy-header">
+
+        <div class="algo-panel-header">
+
+            <h3>
+                🎯 Độ chính xác theo loại lỗi
+            </h3>
+
+            <p id="algo-accuracy-description">
+                Kết quả thực nghiệm Levenshtein
+                trên từng nhóm lỗi chính tả.
+            </p>
+
+        </div>
+
+        <!-- Bộ sắp xếp -->
+
+        <select
+            id="algo-accuracy-sort"
+            aria-label="Sắp xếp độ chính xác"
+        >
+
+            <option value="default">
+                Thứ tự gốc
+            </option>
+
+            <option value="top1">
+                Top-1 cao nhất
+            </option>
+
+            <option value="top3">
+                Top-3 cao nhất
+            </option>
+
+            <option value="improvement">
+                Mức tăng lớn nhất
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Chú thích màu sắc -->
+
+    <div class="algo-accuracy-controls">
+
+        <div class="algo-legend">
+
+            <span class="algo-legend-item">
+
+                <span
+                    class="algo-legend-dot algo-dot-purple"
+                ></span>
+
+                Top-1
+
+            </span>
+
+            <span class="algo-legend-item">
+
+                <span
+                    class="algo-legend-dot algo-dot-pink"
+                ></span>
+
+                Top-3
+
+            </span>
+
+        </div>
+
+        <span
+            id="algo-accuracy-improvement"
+            class="algo-unit-badge"
+        ></span>
+
+    </div>
+
+    <!-- Biểu đồ thanh ngang -->
+
+    <div
+        id="algo-accuracy-chart"
+        class="algo-accuracy-chart"
+    ></div>
+
+</section>
+
+
+<!-- ======================================
+     GIẢI THÍCH PHƯƠNG PHÁP ĐO
+======================================= -->
+
+<details class="algo-methodology">
+
+    <summary>
+        📖 Nguồn dữ liệu và phương pháp đo
+    </summary>
+
+    <div class="algo-methodology-content">
+
+        <h4>🌳 Trie và Radix Tree</h4>
+
+        <p>
+            So sánh số lượng nút và thời gian
+            truy vấn của hai cấu trúc dữ liệu
+            trên cùng tập mục từ.
+        </p>
+
+        <p>
+    Mỗi lượt đo thực hiện truy vấn
+    8 tiền tố với tối đa 5 gợi ý
+    cho mỗi tiền tố.
+</p>
+
+<p>
+    Trước khi thực nghiệm, hệ thống thực hiện
+    một lượt truy vấn khởi động. Sau đó,
+    mỗi thuật toán được đo lặp lại
+    <strong>31 lần</strong> và sử dụng
+    <strong>giá trị trung vị (Median)</strong>
+    của thời gian thực thi.
+</p>
+
+<p>
+    Phương pháp này giúp hạn chế ảnh hưởng
+    của các giá trị thời gian bất thường
+    trong quá trình thực nghiệm.
+</p>
+
+        <p>
+            Số lượng nút phản ánh một đặc điểm
+            của cấu trúc cây, chưa thể hiện
+            trực tiếp dung lượng bộ nhớ sử dụng.
+        </p>
+
+        <h4>🔍 BK-Tree và tìm kiếm vét cạn</h4>
+
+        <p>
+            So sánh thời gian tìm kiếm trung bình
+            của hai phương pháp với các ngưỡng
+            khoảng cách chỉnh sửa d = 1, 2 và 3.
+        </p>
+
+        <p>
+            Ngưỡng d là số phép chỉnh sửa tối đa
+            được chấp nhận khi tìm kiếm từ gần đúng.
+        </p>
+
+        <p>
+            Hệ số tăng tốc được tính bằng thời gian
+            tìm kiếm vét cạn chia cho thời gian
+            tìm kiếm bằng BK-Tree.
+        </p>
+
+        <h4>🎯 Độ chính xác gợi ý</h4>
+
+        <p>
+            <strong>Top-1</strong> là tỉ lệ mẫu
+            có đáp án đúng ở vị trí gợi ý đầu tiên.
+        </p>
+
+        <p>
+            <strong>Top-3</strong> là tỉ lệ mẫu
+            có đáp án đúng nằm trong ba gợi ý đầu tiên.
+        </p>
+
+        <h4>📂 Nguồn dữ liệu</h4>
+
+        <ul>
+            <li>word_freq.json</li>
+            <li>eval_accuracy.csv</li>
+            <li>eval_benchmark.csv</li>
+        </ul>
+
+        <p>
+            Kết quả đo thời gian có thể thay đổi
+            tùy theo cấu hình thiết bị và môi trường
+            thực thi.
+        </p>
+
+    </div>
+
+</details>
+
+    </section>
+
+</section>
                 <!-- Màn hình soạn thảo tự do -->
 <section id="editor-screen" hidden>
 
@@ -452,12 +1283,52 @@
                     aria-valuemin="0"
                     aria-valuenow="0">
             </div>
+            <!-- Điểm thưởng trò chơi -->
+<div id="game-points" class="game-points">
 
+    <span class="points-icon">⭐</span>
+
+    <span id="points-value">0</span>
+
+    <span class="points-unit">điểm</span>
+
+    <span id="points-popup"
+          class="points-popup"
+          aria-hidden="true">
+    </span>
+
+</div>
                 <span id="game-difficulty"></span>
+                <!-- Đồng hồ đếm ngược -->
+<div id="game-timer"
+     class="game-timer"
+     role="timer"
+     aria-label="Thời gian còn lại">
+
+    <div class="timer-inner">
+        <span id="timer-value">30</span>
+        <span class="timer-unit">s</span>
+    </div>
+
+</div>
             </div>
 
             <!-- Khung câu hỏi -->
             <div class="game-challenge">
+                <!-- Trang trí nền trò chơi -->
+<div class="game-decor" aria-hidden="true">
+
+    <span class="decor decor-star-one">✦</span>
+    <span class="decor decor-star-two">✧</span>
+    <span class="decor decor-star-three">✦</span>
+
+    <span class="decor decor-heart">♡</span>
+
+    <span class="decor decor-circle-one"></span>
+    <span class="decor decor-circle-two"></span>
+    <span class="decor decor-circle-three"></span>
+
+</div>
 
                 <div class="game-clue">
 
@@ -544,11 +1415,46 @@
 
                 </div>
 
+                <!-- Khung hiển thị gợi ý -->
+
+<div id="game-hint-panel"
+     role="status"
+     hidden>
+
+    <span class="hint-panel-icon">💡</span>
+
+    <div class="hint-content">
+
+        <strong>Gợi ý dành cho bạn</strong>
+
+        <span id="game-hint-text"></span>
+
+        <small>
+            Điểm thưởng tốc độ của câu này giảm 50%.
+        </small>
+
+    </div>
+
+</div>
+                
                 <div class="game-actions">
 
                     <button id="check-answer" type="button">
                         Kiểm tra đáp án
                     </button>
+
+                    <!-- Nút sử dụng gợi ý -->
+
+<button id="game-hint"
+        type="button">
+
+    <span class="hint-bulb">💡</span>
+
+    <span>Gợi ý</span>
+
+    <span id="hint-count">3/3</span>
+
+</button>
 
                     <button id="next-question"
                             type="button"
@@ -576,6 +1482,112 @@
     <p id="game-result-message"></p>
 
     <p id="game-result-summary"></p>
+    <!-- Tổng điểm thưởng -->
+
+<div class="result-points-box">
+
+    <span class="result-star">⭐</span>
+
+    <div class="result-points-content">
+
+        <span class="result-points-label">
+            Tổng điểm thưởng
+        </span>
+
+        <div class="result-points-number">
+
+            <span id="result-total-points">0</span>
+
+            <span class="result-points-unit">
+                điểm
+            </span>
+
+        </div>
+
+    </div>
+
+    <span class="result-star">⭐</span>
+
+</div>
+
+
+<!-- Thống kê thành tích -->
+
+<div class="result-stats-grid">
+
+    <!-- Số câu đúng -->
+
+    <div class="result-stat stat-blue">
+
+        <span class="stat-icon">✅</span>
+
+        <span class="stat-title">Câu đúng</span>
+
+        <strong id="result-correct">0</strong>
+
+    </div>
+
+    <!-- Độ chính xác -->
+
+    <div class="result-stat stat-purple">
+
+        <span class="stat-icon">🎯</span>
+
+        <span class="stat-title">Độ chính xác</span>
+
+        <strong id="result-accuracy">0%</strong>
+
+    </div>
+
+    <!-- Số câu sai -->
+
+    <div class="result-stat stat-pink">
+
+        <span class="stat-icon">❌</span>
+
+        <span class="stat-title">Câu sai</span>
+
+        <strong id="result-wrong">0</strong>
+
+    </div>
+
+    <!-- Thời gian -->
+
+    <div class="result-stat stat-blue">
+
+        <span class="stat-icon">⏱️</span>
+
+        <span class="stat-title">Thời gian trả lời</span>
+
+        <strong id="result-time">00:00</strong>
+
+    </div>
+
+    <!-- Gợi ý -->
+
+    <div class="result-stat stat-purple">
+
+        <span class="stat-icon">💡</span>
+
+        <span class="stat-title">Gợi ý đã dùng</span>
+
+        <strong id="result-hints">0/3</strong>
+
+    </div>
+
+    <!-- Hết giờ -->
+
+    <div class="result-stat stat-pink">
+
+        <span class="stat-icon">⏰</span>
+
+        <span class="stat-title">Hết giờ</span>
+
+        <strong id="result-timeout">0</strong>
+
+    </div>
+
+</div>
 
     <button id="replay-game" type="button">
         Chơi lại

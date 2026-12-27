@@ -32,6 +32,8 @@ def default_tolerance(syllable: str) -> int:
 
 class SpellChecker:
     def __init__(self, word_freq: dict[str, int]):
+        # Lưu các cụm từ gốc để kiểm tra ngữ cảnh
+        self.phrases = {clean(phrase) for phrase in word_freq}
         self.syllable_freq: Counter = Counter()
         for phrase, freq in word_freq.items():
             for syllable in clean(phrase).split():
@@ -59,6 +61,13 @@ class SpellChecker:
         Xếp theo tần suất giảm dần.
         """
         attempts = [(process_telex, s), (process_telex, to_telex(s)), (process_vni, s)]
+                # Xử lý dấu thanh gõ trước phụ âm cuối
+        # và trường hợp lặp phím cuối khi gõ Telex
+        early = re.fullmatch(r"([a-z]*[aeiouy])([sj])([tcp])\3?", s)
+
+        if early:
+            stem, tone, final = early.groups()
+            attempts.append((process_telex, stem + final + tone))
         found: list[str] = []
         for decode, text in attempts:
             try:
@@ -107,15 +116,38 @@ class SpellChecker:
         """
         errors = []
         index = -1
-        for m in WORD_RE.finditer(text):
+        # Lưu danh sách từ và vị trí trong văn bản gốc
+        tokens = list(WORD_RE.finditer(text))
+
+        for pos, m in enumerate(tokens):
             original = m.group()
             syllable = clean(original)
             if not any(ch.isalpha() for ch in syllable):
                 continue  # chỉ có chữ số, không phải từ
             index += 1
             if syllable in self.syllable_freq:
-                continue
-            if any(ch.isdigit() for ch in syllable):
+
+                # Giữ nguyên từ hợp lệ hoặc từ không chứa "oo"
+                if not self.use_ime or "oo" not in syllable or syllable in self.phrases:
+                    continue
+
+                # Kiểm tra cụm từ với từ đứng trước
+                if pos and clean(text[tokens[pos - 1].start():m.end()]) in self.phrases:
+                    continue
+
+                # Kiểm tra cụm từ với từ đứng sau
+                if pos + 1 < len(tokens) and clean(text[m.start():tokens[pos + 1].end()]) in self.phrases:
+                    continue
+
+                # Thử giải mã Telex nếu không thuộc cụm từ hợp lệ
+                words = self.ime_candidates(syllable)[:k]
+
+                if not words:
+                    continue
+
+                suggestions = [match_case(original, w) for w in words]
+
+            elif any(ch.isdigit() for ch in syllable):
                 # Có chữ số: chỉ coi là gõ VNI nếu giải mã ra âm tiết có trong từ điển.
                 words = self.ime_candidates(syllable)[:k] if self.use_ime else []
                 if not words:

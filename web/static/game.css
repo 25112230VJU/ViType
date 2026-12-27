@@ -898,3 +898,1071 @@
         transform: scale(1);
     }
 }
+/* ==========================================
+   ĐỒNG HỒ ĐẾM NGƯỢC VITYPE
+   ========================================== */
+
+#game-screen .game-timer {
+    --timer-color: #8965D2;
+    --timer-angle: 360deg;
+
+    position: relative;
+
+    width: 62px;
+    height: 62px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 5px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--timer-color) var(--timer-angle),
+        #EEEAF8 0deg
+    );
+
+    box-shadow:
+        0 4px 12px rgba(112, 83, 181, 0.12);
+
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Phần bên trong đồng hồ */
+
+#game-screen .timer-inner {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1px;
+
+    background: #FFFFFF;
+
+    border-radius: 50%;
+
+    color: var(--timer-color);
+
+    transition: color 0.3s ease;
+}
+
+/* Số giây */
+
+#game-screen #timer-value {
+    font-size: 20px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1;
+}
+
+/* Đơn vị giây */
+
+#game-screen .timer-unit {
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-top: 4px;
+}
+
+/* ==========================================
+   CẢNH BÁO KHI CÒN 10 GIÂY
+   ========================================== */
+
+#game-screen .game-timer.warning {
+    --timer-color: #E99A36;
+
+    box-shadow:
+        0 0 0 5px rgba(255, 194, 105, 0.15);
+}
+
+/* ==========================================
+   CẢNH BÁO KHI CÒN 5 GIÂY
+   ========================================== */
+
+#game-screen .game-timer.urgent {
+    --timer-color: #DF527D;
+
+    animation: timerUrgent 0.65s
+        ease-in-out infinite;
+}
+
+@keyframes timerUrgent {
+
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+
+        box-shadow:
+            0 0 0 3px rgba(223, 82, 125, 0.12);
+    }
+
+    25% {
+        transform: scale(1.05) rotate(-4deg);
+    }
+
+    50% {
+        transform: scale(1.08) rotate(0deg);
+
+        box-shadow:
+            0 0 0 7px rgba(223, 82, 125, 0.20);
+    }
+
+    75% {
+        transform: scale(1.05) rotate(4deg);
+    }
+}
+
+/* Khi hết thời gian */
+
+#game-screen .game-timer.expired {
+    --timer-color: #C44F85;
+    --timer-angle: 0deg;
+
+    animation: none;
+
+    background: #FCE1EE;
+
+    box-shadow:
+        0 0 0 4px rgba(196, 79, 133, 0.12);
+}
+
+/* ==========================================
+   GIAO DIỆN MÀN HÌNH NHỎ
+   ========================================== */
+
+@media (max-width: 760px) {
+
+    #game-screen .game-timer {
+        width: 50px;
+        height: 50px;
+
+        padding: 4px;
+    }
+
+    #game-screen #timer-value {
+        font-size: 17px;
+    }
+
+    #game-screen .timer-unit {
+        font-size: 11px;
+    }
+
+    #game-screen .game-steps {
+        order: 4;
+        flex-basis: 100%;
+    }
+}
+
+/* Hỗ trợ chế độ giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #game-screen .game-timer.urgent {
+        animation: none;
+    }
+}
+/* ==========================================
+   TRANG TRÍ KHUNG TRÒ CHƠI
+   ========================================== */
+
+#game-screen .game-decor {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+#game-screen .decor {
+    position: absolute;
+
+    animation: gameDecorFloat 4s
+        ease-in-out infinite;
+}
+
+/* Ngôi sao tím */
+
+#game-screen .decor-star-one {
+    top: 12%;
+    left: 42%;
+
+    font-size: 25px;
+    color: #B9A2EB;
+
+    opacity: 0.65;
+}
+
+/* Ngôi sao trắng */
+
+#game-screen .decor-star-two {
+    top: 23%;
+    left: 65%;
+
+    font-size: 32px;
+    color: #FFFFFF;
+
+    animation-delay: -1.5s;
+}
+
+/* Ngôi sao vàng */
+
+#game-screen .decor-star-three {
+    bottom: 12%;
+    left: 53%;
+
+    font-size: 22px;
+    color: #E9B65C;
+
+    opacity: 0.8;
+
+    animation-delay: -2.5s;
+}
+
+/* Trái tim hồng */
+
+#game-screen .decor-heart {
+    top: 10%;
+    left: 25%;
+
+    font-size: 27px;
+    font-weight: bold;
+
+    color: #ECA4C9;
+
+    opacity: 0.65;
+
+    animation-delay: -1s;
+}
+
+/* Bong bóng pastel */
+
+#game-screen .decor-circle-one,
+#game-screen .decor-circle-two,
+#game-screen .decor-circle-three {
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.28);
+
+    border: 2px solid
+        rgba(255, 255, 255, 0.55);
+}
+
+#game-screen .decor-circle-one {
+    width: 58px;
+    height: 58px;
+
+    left: 59%;
+    bottom: 8%;
+
+    animation-delay: -2s;
+}
+
+#game-screen .decor-circle-two {
+    width: 23px;
+    height: 23px;
+
+    left: 68%;
+    bottom: 28%;
+
+    animation-delay: -3s;
+}
+
+#game-screen .decor-circle-three {
+    width: 34px;
+    height: 34px;
+
+    left: 35%;
+    bottom: 5%;
+
+    animation-delay: -1.3s;
+}
+
+/* Chuyển động nhẹ nhàng */
+
+@keyframes gameDecorFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(8deg);
+    }
+}
+
+/* Câu hỏi luôn nằm trên lớp trang trí */
+
+#game-screen .game-clue,
+#game-screen .game-mascot {
+    z-index: 1;
+}
+
+/* ==========================================
+   TRANG TRÍ THANH TIẾN ĐỘ
+   ========================================== */
+
+#game-screen #game-round-label::before {
+    content: "🎯";
+
+    margin-right: 6px;
+    font-size: 17px;
+}
+
+#game-screen .game-step {
+    height: 9px;
+
+    border-radius: 20px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+#game-screen .game-step.active {
+    background: linear-gradient(
+        90deg,
+        #AE94EB,
+        #8965D2
+    );
+
+    box-shadow:
+        0 2px 7px rgba(137, 101, 210, 0.25);
+
+    transform: scaleY(1.15);
+}
+
+#game-screen .game-step.past {
+    background: linear-gradient(
+        90deg,
+        #A7C9F5,
+        #A995E5
+    );
+}
+
+/* Trang trí nhãn độ khó */
+
+#game-screen #game-difficulty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 9px 14px;
+    border-radius: 14px;
+}
+
+/* Giảm chi tiết trên màn hình nhỏ */
+
+@media (max-width: 760px) {
+
+    #game-screen .game-decor {
+        opacity: 0.55;
+    }
+
+    #game-screen .decor-circle-one {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #game-screen .decor {
+        animation: none;
+    }
+}
+/* ==========================================
+   HỆ THỐNG ĐIỂM THƯỞNG VITYPE
+   ========================================== */
+
+#game-screen .game-points {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 10px 16px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF6D9,
+        #FFEAB8
+    );
+
+    border: 1px solid #F7D88D;
+    border-radius: 15px;
+
+    color: #956014;
+
+    box-shadow:
+        0 3px 8px rgba(222, 166, 54, 0.12);
+
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Ngôi sao */
+
+#game-screen .points-icon {
+    display: inline-block;
+
+    font-size: 20px;
+
+    animation: pointsStarFloat 3s
+        ease-in-out infinite;
+}
+
+@keyframes pointsStarFloat {
+
+    0%, 100% {
+        transform: rotate(-8deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(8deg) scale(1.12);
+    }
+}
+
+/* Số điểm */
+
+#game-screen #points-value {
+    font-size: 18px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#game-screen .points-unit {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* Hiệu ứng khi được cộng điểm */
+
+#game-screen .game-points.earned {
+    animation: pointsBounce 0.45s ease;
+}
+
+@keyframes pointsBounce {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+
+        box-shadow:
+            0 0 18px rgba(255, 190, 65, 0.4);
+    }
+}
+
+/* Số điểm bay lên */
+
+#game-screen .points-popup {
+    position: absolute;
+
+    bottom: 85%;
+    left: 50%;
+
+    color: #D88B16;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    opacity: 0;
+
+    pointer-events: none;
+    white-space: nowrap;
+
+    z-index: 10;
+
+    text-shadow:
+        0 1px 3px #FFFFFF;
+}
+
+#game-screen .points-popup.show {
+    animation: pointsFlyUp 1.4s
+        ease-out forwards;
+}
+
+@keyframes pointsFlyUp {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, 10px)
+            scale(0.6);
+    }
+
+    25% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -5px)
+            scale(1.15);
+    }
+
+    65% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -38px)
+            scale(0.9);
+    }
+}
+
+/* Màn hình nhỏ */
+
+@media (max-width: 760px) {
+
+    #game-screen .game-points {
+        padding: 7px 10px;
+        gap: 4px;
+    }
+
+    #game-screen .points-icon {
+        font-size: 17px;
+    }
+
+    #game-screen #points-value {
+        font-size: 16px;
+    }
+
+    #game-screen .points-unit {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #game-screen .points-icon,
+    #game-screen .game-points.earned,
+    #game-screen .points-popup.show {
+        animation: none;
+    }
+}
+/* ==========================================
+   NÚT GỢI Ý VITYPE
+   ========================================== */
+
+#game-screen #game-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 46px;
+    padding: 11px 18px;
+
+    border: 1px solid #F3C4DC;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF1F7,
+        #FCE1EE
+    );
+
+    color: #B34278;
+
+    font: inherit;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+/* Khi di chuột vào */
+
+#game-screen #game-hint:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 15px rgba(196, 79, 133, 0.18);
+}
+
+/* Khi nhấn nút */
+
+#game-screen #game-hint:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* Số lượt gợi ý còn lại */
+
+#game-screen #hint-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 8px;
+
+    background: #FFFFFF;
+    color: #B34278;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* Bóng đèn chuyển động */
+
+#game-screen .hint-bulb {
+    display: inline-block;
+
+    font-size: 20px;
+
+    animation: hintBulbFloat 2.5s
+        ease-in-out infinite;
+}
+
+@keyframes hintBulbFloat {
+
+    0%, 100% {
+        transform: rotate(-8deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(8deg) translateY(-3px);
+
+        filter: drop-shadow(
+            0 0 5px rgba(255, 191, 65, 0.65)
+        );
+    }
+}
+
+/* Khi không thể sử dụng gợi ý */
+
+#game-screen #game-hint:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+#game-screen #game-hint:disabled .hint-bulb {
+    animation: none;
+}
+
+/* ==========================================
+   KHUNG HIỂN THỊ GỢI Ý
+   ========================================== */
+
+#game-screen #game-hint-panel {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 16px 20px;
+
+    margin: 12px 0 16px;
+
+    background: linear-gradient(
+        120deg,
+        #FFF8DF,
+        #FFF0F6
+    );
+
+    border: 1px solid #F7DDA5;
+    border-radius: 16px;
+
+    animation: hintAppear 0.4s ease;
+}
+
+#game-screen #game-hint-panel[hidden] {
+    display: none;
+}
+
+#game-screen .hint-panel-icon {
+    font-size: 30px;
+}
+
+#game-screen .hint-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+#game-screen .hint-content strong {
+    color: #94601C;
+    font-size: 15px;
+}
+
+#game-screen #game-hint-text {
+    color: #7053B5;
+
+    font-size: 22px;
+    font-weight: 750;
+
+    letter-spacing: 1px;
+    word-spacing: 2px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    line-height: 1.8;
+}
+
+#game-screen .hint-content small {
+    color: #896A58;
+    font-size: 13px;
+}
+
+/* Hiệu ứng xuất hiện */
+
+@keyframes hintAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #game-screen .hint-bulb,
+    #game-screen #game-hint-panel {
+        animation: none;
+    }
+}
+/* ==========================================
+   MÀN HÌNH TỔNG KẾT THÀNH TÍCH
+   ========================================== */
+
+#game-finish {
+    padding: 28px 20px;
+
+    text-align: center;
+}
+
+/* ==========================================
+   KHUNG TỔNG ĐIỂM THƯỞNG
+   ========================================== */
+
+#game-finish .result-points-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    width: min(100%, 620px);
+
+    padding: 16px 20px;
+    margin-top: 5px;
+
+    background: linear-gradient(
+        120deg,
+        #FFF8DF,
+        #FFE9AC,
+        #FFF4D2
+    );
+
+    border: 1px solid #F5D88D;
+    border-radius: 22px;
+
+    box-shadow:
+        0 5px 16px rgba(225, 170, 54, 0.12);
+
+    animation: resultStatAppear 0.5s ease both;
+}
+
+#game-finish .result-points-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+}
+
+#game-finish .result-points-label {
+    color: #936218;
+
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#game-finish .result-points-number {
+    display: flex;
+    align-items: baseline;
+
+    gap: 7px;
+}
+
+#result-total-points {
+    color: #A4670E;
+
+    font-size: 32px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#game-finish .result-points-unit {
+    color: #A4670E;
+
+    font-size: 16px;
+    font-weight: 650;
+}
+
+/* Ngôi sao chuyển động */
+
+#game-finish .result-star {
+    display: inline-block;
+
+    font-size: 30px;
+
+    animation: resultStarFloat 2.5s
+        ease-in-out infinite;
+}
+
+#game-finish .result-star:last-child {
+    animation-delay: -1.25s;
+}
+
+@keyframes resultStarFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(12deg)
+                   scale(1.12);
+    }
+}
+
+
+/* ==========================================
+   LƯỚI THỐNG KÊ THÀNH TÍCH
+   ========================================== */
+
+#game-finish .result-stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: min(100%, 620px);
+
+    gap: 14px;
+
+    margin: 5px 0 10px;
+}
+
+/* Các ô thống kê */
+
+#game-finish .result-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 17px 10px;
+
+    border-radius: 20px;
+
+    animation: resultStatAppear 0.45s ease backwards;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#game-finish .result-stat:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 7px 18px rgba(112, 83, 181, 0.13);
+}
+
+/* Xanh dương pastel */
+
+#game-finish .stat-blue {
+    background: linear-gradient(
+        135deg,
+        #EDF6FF,
+        #DCEEFF
+    );
+
+    border: 1px solid #C5DFFA;
+
+    color: #334E9E;
+}
+
+/* Tím lavender */
+
+#game-finish .stat-purple {
+    background: linear-gradient(
+        135deg,
+        #F3EEFF,
+        #E9DFFF
+    );
+
+    border: 1px solid #DCCDFB;
+
+    color: #7053B5;
+}
+
+/* Hồng pastel */
+
+#game-finish .stat-pink {
+    background: linear-gradient(
+        135deg,
+        #FFF0F7,
+        #FCE1EE
+    );
+
+    border: 1px solid #F6CCE1;
+
+    color: #AD396F;
+}
+
+/* Icon thống kê */
+
+#game-finish .stat-icon {
+    display: inline-block;
+
+    font-size: 24px;
+
+    transition: transform 0.25s ease;
+}
+
+#game-finish .result-stat:hover .stat-icon {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+/* Tiêu đề */
+
+#game-finish .stat-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Giá trị thống kê */
+
+#game-finish .result-stat strong {
+    font-size: 23px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   HIỆU ỨNG XUẤT HIỆN LẦN LƯỢT
+   ========================================== */
+
+@keyframes resultStatAppear {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(16px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+}
+
+#game-finish .result-stat:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+#game-finish .result-stat:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+#game-finish .result-stat:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+#game-finish .result-stat:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+#game-finish .result-stat:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+#game-finish .result-stat:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+
+/* ==========================================
+   GIAO DIỆN MÀN HÌNH NHỎ
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    #game-finish .result-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    #game-finish .result-stat {
+        padding: 14px 6px;
+    }
+
+    #game-finish .result-points-box {
+        gap: 12px;
+    }
+
+    #game-finish .result-star {
+        font-size: 24px;
+    }
+
+    #result-total-points {
+        font-size: 27px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #game-finish .result-stat,
+    #game-finish .result-star,
+    #game-finish .result-points-box {
+        animation: none;
+        transition: none;
+    }
+}
