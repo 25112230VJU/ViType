@@ -827,3 +827,516 @@
         transition: none;
     }
 }
+/* ==========================================
+   BẢNG LỊCH SỬ CHƠI
+========================================== */
+
+#stats-screen .stats-history {
+    margin-top: 24px;
+    padding: 24px;
+
+    background: #FFFFFF;
+    border: 1px solid #EAE7F2;
+    border-radius: 24px;
+
+    box-shadow: 0 6px 20px
+        rgba(82, 64, 125, 0.05);
+}
+
+/* Tiêu đề */
+
+#stats-screen .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 22px;
+}
+
+#stats-screen .history-header h3 {
+    margin: 0 0 6px;
+
+    font-size: 19px;
+    font-weight: 800;
+    color: #403653;
+}
+
+#stats-screen .history-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #817A94;
+}
+
+#stats-screen .history-total {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 15px;
+    border-radius: 12px;
+
+    background: #F1EBFC;
+    color: #7053B5;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   BẢNG DỮ LIỆU
+========================================== */
+
+#stats-screen .history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #EFECF6;
+    border-radius: 16px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #D8C9F2 #F7F5FC;
+}
+
+#stats-screen .history-table {
+    width: 100%;
+    min-width: 840px;
+
+    border-spacing: 0;
+    border-collapse: separate;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Hàng tiêu đề */
+
+#stats-screen .history-table th {
+    padding: 16px 12px;
+
+    background: #F1EDFC;
+    color: #7053B5;
+
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Các dòng dữ liệu */
+
+#stats-screen .history-table td {
+    padding: 17px 12px;
+
+    color: #514963;
+    font-weight: 600;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    border-bottom: 1px solid #F0EDF6;
+
+    transition: background-color 0.2s ease;
+}
+
+#stats-screen .history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#stats-screen .history-table tbody tr:nth-child(even) {
+    background: #FCFBFF;
+}
+
+#stats-screen .history-table tbody tr:hover td {
+    background: #F4F0FD;
+}
+
+/* ==========================================
+   NGÀY VÀ GIỜ CHƠI
+========================================== */
+
+#stats-screen .history-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+#stats-screen .history-date strong {
+    font-size: 13px;
+    color: #44395F;
+}
+
+#stats-screen .history-date span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #918AA3;
+}
+
+/* ==========================================
+   CHẾ ĐỘ CHƠI
+========================================== */
+
+#stats-screen .history-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #514368;
+}
+
+/* ==========================================
+   NHÃN ĐỘ KHÓ
+========================================== */
+
+#stats-screen .history-level {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    padding: 7px 12px;
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Dễ */
+
+#stats-screen .history-level.easy {
+    background: #DCEEFF;
+    color: #334E9E;
+}
+
+/* Trung bình */
+
+#stats-screen .history-level.medium {
+    background: #E9DFFF;
+    color: #7053B5;
+}
+
+/* Khó */
+
+#stats-screen .history-level.hard {
+    background: #FCE1EE;
+    color: #B83E76;
+}
+
+/* ==========================================
+   MÀU SẮC KẾT QUẢ
+========================================== */
+
+#stats-screen .history-table .history-correct {
+    color: #334E9E;
+    font-weight: 800;
+}
+
+#stats-screen .history-table .history-wrong {
+    color: #C44F85;
+    font-weight: 800;
+}
+
+#stats-screen .history-table .history-timeout {
+    color: #7053B5;
+    font-weight: 800;
+}
+
+#stats-screen .history-table .history-hints {
+    color: #966715;
+    font-weight: 700;
+}
+
+#stats-screen .history-duration {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Điểm thưởng */
+
+#stats-screen .history-points {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    min-width: 56px;
+    padding: 7px 10px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF6D9,
+        #FFEDB8
+    );
+
+    border: 1px solid #F6D98B;
+    border-radius: 11px;
+
+    color: #95610F;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* ==========================================
+   PHÂN TRANG
+========================================== */
+
+#stats-screen .history-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 22px;
+}
+
+#stats-screen #history-page-info {
+    font-size: 13px;
+    font-weight: 500;
+    color: #817A94;
+}
+
+#stats-screen .history-page-controls,
+#stats-screen .history-page-numbers {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#stats-screen .history-page-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+
+    background: #F7F4FD;
+    border: 1px solid #E6DDF5;
+    border-radius: 11px;
+
+    color: #7053B5;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Khi di chuột */
+
+#stats-screen .history-page-button:hover:not(:disabled) {
+    background: #E9DFFF;
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 10px
+        rgba(112, 83, 181, 0.12);
+}
+
+/* Trang đang chọn */
+
+#stats-screen .history-page-button.active {
+    background: #7053B5;
+    border-color: #7053B5;
+    color: #FFFFFF;
+
+    box-shadow: 0 4px 10px
+        rgba(112, 83, 181, 0.2);
+}
+
+#stats-screen .history-page-button.active:hover {
+    background: #6245A6;
+}
+
+/* Nút bị vô hiệu hóa */
+
+#stats-screen .history-page-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   HIỆU ỨNG XUẤT HIỆN DỮ LIỆU
+========================================== */
+
+#stats-screen .history-table tbody tr {
+    animation: historyRowAppear 0.35s ease both;
+}
+
+@keyframes historyRowAppear {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+    #stats-screen .stats-history {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    #stats-screen .history-header h3 {
+        font-size: 17px;
+    }
+
+    #stats-screen .history-pagination {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    #stats-screen .history-page-controls {
+        justify-content: center;
+    }
+
+    #stats-screen .history-table td {
+        padding: 14px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #stats-screen .history-table tbody tr {
+        animation: none;
+    }
+}
+/* ==========================================
+   BỘ LỌC CHẾ ĐỘ CHƠI
+========================================== */
+
+#stats-screen .stats-overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+#stats-screen .stats-overview-header .stats-heading {
+    margin: 0;
+}
+
+/* Khung bộ lọc */
+
+#stats-screen .stats-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#stats-screen .stats-filter label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #65577F;
+    white-space: nowrap;
+}
+
+/* Danh sách lựa chọn */
+
+#stats-screen #stats-mode-filter {
+    appearance: none;
+    -webkit-appearance: none;
+
+    min-width: 205px;
+    padding: 13px 42px 13px 16px;
+
+    background-color: #F1ECFC;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237053B5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+
+    border: 1.5px solid #DDD1F5;
+    border-radius: 14px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #7053B5;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Khi di chuột */
+
+#stats-screen #stats-mode-filter:hover {
+    background-color: #EAE2FB;
+    border-color: #BDA7EF;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px
+        rgba(112, 83, 181, 0.12);
+}
+
+/* Khi lựa chọn */
+
+#stats-screen #stats-mode-filter:focus {
+    outline: none;
+
+    border-color: #9577D4;
+
+    box-shadow: 0 0 0 4px
+        rgba(149, 119, 212, 0.16);
+}
+
+/* Các lựa chọn bên trong */
+
+#stats-screen #stats-mode-filter option {
+    background: #FFFFFF;
+    color: #514368;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   RESPONSIVE BỘ LỌC
+========================================== */
+
+@media (max-width: 650px) {
+
+    #stats-screen .stats-overview-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    #stats-screen .stats-filter {
+        width: 100%;
+    }
+
+    #stats-screen #stats-mode-filter {
+        flex: 1;
+        min-width: 0;
+    }
+}

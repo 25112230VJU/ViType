@@ -237,9 +237,39 @@
 
     <section id="player-stats">
 
-        <h2 class="stats-heading">
-            Tổng quan thành tích
-        </h2>
+        <!-- Tiêu đề và bộ lọc chế độ chơi -->
+
+<div class="stats-overview-header">
+
+    <h2 class="stats-heading">
+        Tổng quan thành tích
+    </h2>
+
+    <div class="stats-filter">
+
+        <label for="stats-mode-filter">
+            Chế độ:
+        </label>
+
+        <select id="stats-mode-filter">
+
+            <option value="all">
+                🎮 Tất cả chế độ
+            </option>
+
+            <option value="guess">
+                🧩 Đoán ngôn từ
+            </option>
+
+            <option value="fill">
+                ✏️ Điền từ còn thiếu
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
 
         <div class="stats-overview">
 
@@ -392,7 +422,100 @@
     </section>
 
 </div>
+<!-- ======================================
+     LỊCH SỬ CHƠI
+======================================= -->
 
+<section
+    id="stats-history"
+    class="stats-history"
+    hidden
+>
+    <div class="history-header">
+
+        <div>
+            <h3>📋 Lịch sử chơi</h3>
+
+            <p id="history-description">
+                Theo dõi kết quả của từng lượt chơi
+            </p>
+        </div>
+
+        <span
+            id="history-total"
+            class="history-total"
+        >
+            0 lượt chơi
+        </span>
+
+    </div>
+
+    <!-- Bảng dữ liệu -->
+
+    <div class="history-table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Chế độ</th>
+                    <th>Độ khó</th>
+                    <th>Đúng</th>
+                    <th>Sai</th>
+                    <th>Hết giờ</th>
+                    <th>Gợi ý</th>
+                    <th>Thời lượng</th>
+                    <th>Điểm</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-table-body">
+                <!-- JavaScript tự tạo các dòng -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Phân trang -->
+
+    <div class="history-pagination">
+
+        <span id="history-page-info">
+            Hiển thị 0 lượt chơi
+        </span>
+
+        <div class="history-page-controls">
+
+            <button
+                type="button"
+                id="history-prev"
+                class="history-page-button"
+                aria-label="Trang trước"
+            >
+                ←
+            </button>
+
+            <div
+                id="history-page-numbers"
+                class="history-page-numbers"
+            ></div>
+
+            <button
+                type="button"
+                id="history-next"
+                class="history-page-button"
+                aria-label="Trang tiếp theo"
+            >
+                →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
         <!-- Khi chưa có lịch sử -->
 
         <div id="stats-empty" class="stats-empty">
