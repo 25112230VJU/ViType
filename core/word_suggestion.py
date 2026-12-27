@@ -226,10 +226,17 @@ class ViTypeSuggestionEngine:
                 self.radix.insert(phrase, freq)
                 self.bigram.train_sentence(phrase)
 
+        if not IDIOMS_PATH.exists():
+            try:
+                from build_idioms import build_idioms
+                build_idioms()
+            except Exception as e:
+                print(f"[CẢNH BÁO] Không thể tự tạo {IDIOMS_PATH.name}: {e}")
+
         if IDIOMS_PATH.exists():
             with IDIOMS_PATH.open("r", encoding="utf-8") as f:
                 self.idioms = json.load(f)
-
+                
     def suggest_words(self, prefix: str, top_k: int = 5) -> list[str]:
         """Gợi ý từ theo tiền tố (hỗ trợ cả có dấu và không dấu, đổi đ -> d)."""
         clean = normalize_text(prefix)
@@ -290,15 +297,21 @@ class ViTypeSuggestionEngine:
 
         masked_words = ["___" if i in blank_set else w for i, w in enumerate(words)]
         answers = [words[i] for i in blank_indices]
+        
+        meaning = item.get("meaning", "").strip()
+        hint = meaning if meaning else (
+            "Gợi ý chữ cái đầu: " + ", ".join(w[0].upper() + "..." for w in answers)
+        )
 
         return {
             "level": level,
             "question": " ".join(masked_words),
             "answers": answers,
             "full_text": item["text"],
-            "meaning": item.get("meaning", ""),
+            "meaning": hint,   # Dùng làm gợi ý ngay cả khi meaning gốc bị trống
             "blank_count": num_blanks,
         }
+        
 
     def benchmark_trees(self, test_prefixes: list[str] | None = None) -> dict:
         """Số liệu so sánh Trie vs Radix Tree cho Dashboard."""
