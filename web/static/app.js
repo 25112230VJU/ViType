@@ -307,7 +307,8 @@ for (const eventName of [
 }
 
 // Xác nhận độ khó và bắt đầu chơi
-confirmButton.addEventListener("click", () => {
+
+confirmButton.addEventListener("click", async () => {
 
     if (!modes[currentMode]?.game) {
         return;
@@ -318,6 +319,50 @@ confirmButton.addEventListener("click", () => {
     ];
 
     selectedLevel = level.key;
+
+    // Chỉ tải API cho chế độ Điền từ
+    if (currentMode === "fill") {
+
+        confirmButton.disabled = true;
+        range.disabled = true;
+
+        confirmButton.textContent = "Đang tải...";
+        levelStatus.textContent = "";
+
+        try {
+
+            const questions =
+                await loadFillQuestions(level.key);
+
+            // Không mở trò chơi nếu đã chuyển màn hình
+            if (
+                currentMode !== "fill" ||
+                selectedLevel !== level.key
+            ) {
+                return;
+            }
+
+            gameQuestions.fill = questions;
+
+        } catch (error) {
+
+            if (currentMode === "fill") {
+                levelStatus.textContent =
+                    "Chưa tải được câu hỏi. Bạn thử lại nhé!";
+            }
+
+            console.error(error);
+
+            return;
+
+        } finally {
+
+            confirmButton.disabled = false;
+            range.disabled = false;
+
+            confirmButton.textContent = "Xác nhận";
+        }
+    }
 
     startGame(level);
 });
@@ -485,7 +530,60 @@ function createProgressBar() {
 }
 
 // Bắt đầu lượt chơi
+// ========================================
+// LẤY DỮ LIỆU TRÒ CHƠI ĐIỀN TỪ TỪ API
+// ========================================
 
+async function loadFillQuestions(level) {
+
+    const response = await fetch(
+        `/api/game/fill/round?level=${encodeURIComponent(level)}`
+    );
+
+    // Kiểm tra phản hồi từ máy chủ
+    if (!response.ok) {
+        throw new Error(
+            "Không thể tải câu hỏi. Vui lòng thử lại."
+        );
+    }
+
+    const data = await response.json();
+
+    // Kiểm tra tính hợp lệ của dữ liệu
+    if (
+        data.mode !== "fill" ||
+        data.level !== level ||
+        !Array.isArray(data.questions) ||
+        data.questions.length !== 10
+    ) {
+        throw new Error(
+            "Dữ liệu câu hỏi không hợp lệ."
+        );
+    }
+
+    // Chuyển đổi dữ liệu phù hợp với giao diện
+    return data.questions.map(item => {
+
+        if (
+            typeof item.question !== "string" ||
+            !Array.isArray(item.answers) ||
+            item.answers.length === 0 ||
+            typeof item.full_text !== "string"
+        ) {
+            throw new Error(
+                "Câu hỏi thiếu dữ liệu."
+            );
+        }
+
+        return {
+            id: item.id,
+            prompt: item.question,
+            answer: item.answers.join(" "),
+            answers: item.answers,
+            fullText: item.full_text
+        };
+    });
+}
 function startGame(level) {
 
     currentQuestionIndex = 0;
@@ -584,17 +682,43 @@ function renderGameQuestion() {
         document.getElementById("game-clue-kind")
             .textContent = "Điền từ còn thiếu";
 
-        gameQuestion.textContent = question.prompt;
+        // Xóa nội dung câu hỏi trước
+gameQuestion.replaceChildren();
+
+// Tách câu thành các phần tại vị trí bị ẩn
+const parts = question.prompt.split("___");
+
+// Hiển thị từng phần của câu hỏi
+parts.forEach((part, index) => {
+
+    gameQuestion.appendChild(
+        document.createTextNode(part)
+    );
+
+    // Tạo ô trống tại đúng vị trí
+    if (index < parts.length - 1) {
 
         const blank = document.createElement("span");
 
         blank.className = "game-blank";
         blank.textContent = "···";
 
-        gameQuestion.appendChild(blank);
+        blank.setAttribute(
+            "aria-label",
+            `Chỗ trống thứ ${index + 1}`
+        );
 
-        gameAnswer.placeholder =
-            "Nhập từ còn thiếu...";
+        gameQuestion.appendChild(blank);
+    }
+});
+
+// Hướng dẫn nhập đáp án theo số từ
+const blankCount = question.answers.length;
+
+gameAnswer.placeholder =
+    blankCount === 1
+        ? "Nhập từ còn thiếu..."
+        : `Nhập ${blankCount} từ theo thứ tự, cách nhau bằng dấu cách...`;
     }
 
     // Đặt lại ô nhập đáp án
@@ -651,15 +775,42 @@ function showGameFeedback(title, message, correct) {
 
 
 // Kiểm tra đáp án
+// ========================================
+// CHUẨN HÓA ĐÁP ÁN ĐIỀN TỪ
+// ========================================
 
+function normalizeFillAnswer(text) {
+
+    return text
+
+        // Chuẩn hóa Unicode tiếng Việt
+        .normalize("NFC")
+
+        // Không phân biệt chữ hoa, chữ thường
+        .toLocaleLowerCase("vi-VN")
+
+        // Loại bỏ ảnh hưởng của dấu câu
+        .replace(/[.,!?;:…“”"‘’'()]/gu, " ")
+
+        // Loại bỏ khoảng trắng đầu và cuối
+        .trim()
+
+        // Gộp nhiều khoảng trắng thành một
+        .replace(/\s+/gu, " ");
+}
 function checkGameAnswer() {
 
     if (answerGiven || gameScreen.hidden) {
         return;
     }
 
-    const userAnswer =
-        normalizeAnswer(gameAnswer.value);
+    // Chọn cách chuẩn hóa theo từng trò chơi
+const normalize = currentMode === "fill"
+    ? normalizeFillAnswer
+    : normalizeAnswer;
+
+const userAnswer =
+    normalize(gameAnswer.value);
 
     // Kiểm tra ô nhập trống
 
@@ -680,7 +831,7 @@ function checkGameAnswer() {
         gameQuestions[currentMode][currentQuestionIndex];
 
     const correctAnswer =
-        normalizeAnswer(question.answer);
+        normalize(question.answer);
 
     // So sánh hai chuỗi đã chuẩn hóa
 
@@ -773,15 +924,61 @@ nextButton.addEventListener("click", () => {
 });
 
 
-// Chơi lại
+// Chơi lại với bộ câu hỏi mới
 
 document.getElementById("replay-game")
-    .addEventListener("click", () => {
+    .addEventListener("click", async function () {
 
-        currentQuestionIndex = 0;
-        correctCount = 0;
+        const level = levels.find(
+            item => item.key === selectedLevel
+        );
 
-        renderGameQuestion();
+        if (!level) {
+            return;
+        }
+
+        if (currentMode === "fill") {
+
+            const originalText = this.textContent;
+
+            this.disabled = true;
+            this.textContent = "Đang tải...";
+
+            try {
+
+                const questions =
+                    await loadFillQuestions(level.key);
+
+                if (
+                    currentMode !== "fill" ||
+                    selectedLevel !== level.key ||
+                    gameFinish.hidden
+                ) {
+                    return;
+                }
+
+                gameQuestions.fill = questions;
+
+            } catch (error) {
+
+                console.error(error);
+
+                if (currentMode === "fill") {
+                    alert(
+                        "Chưa tải được câu hỏi mới. Bạn thử lại nhé!"
+                    );
+                }
+
+                return;
+
+            } finally {
+
+                this.disabled = false;
+                this.textContent = originalText;
+            }
+        }
+
+        startGame(level);
     });
 
 // Hiển thị kết quả lượt chơi
