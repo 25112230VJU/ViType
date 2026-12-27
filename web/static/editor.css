@@ -1,0 +1,2422 @@
+/* =====================================
+   GIAO DIỆN SOẠN THẢO TỰ DO - VITYPE
+   ===================================== */
+
+/* Màu sắc chung */
+
+#editor-screen {
+    --editor-purple: #7053B5;
+    --editor-blue: #334E9E;
+    --editor-pink: #C44F85;
+
+    --editor-lavender: #E9DFFF;
+    --editor-sky: #DCEEFF;
+    --editor-rose: #FCE1EE;
+
+    --editor-text: #292D42;
+    --editor-border: #E5DFF5;
+    --editor-muted: #77718E;
+
+    width: 100%;
+    color: var(--editor-text);
+}
+
+/* Ẩn màn hình khi chuyển chế độ */
+
+#editor-screen[hidden] {
+    display: none !important;
+}
+
+/* Bố cục hai cột */
+
+#editor-screen .editor-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(0, 1fr);
+
+    gap: 24px;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+/* Khung chung của hai bên */
+
+#editor-screen .editor-panel,
+#editor-screen .editor-review {
+    background: #FFFFFF;
+
+    border: 1px solid var(--editor-border);
+    border-radius: 24px;
+
+    box-shadow: 0 6px 20px
+        rgba(92, 72, 160, 0.08);
+
+    min-width: 0;
+    min-height: 520px;
+
+    overflow: hidden;
+}
+
+/* Khung soạn thảo bên trái */
+
+#editor-screen .editor-panel {
+    padding: 26px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+/* Khung gợi ý bên phải */
+
+#editor-screen .editor-review {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tiêu đề chung */
+
+#editor-screen h2 {
+    margin: 0;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #30264F;
+}
+
+/* Phần đầu khung gợi ý */
+
+#editor-screen .review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        120deg,
+        #E9DFFF,
+        #DCEEFF
+    );
+
+    padding: 24px;
+    min-height: 150px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Khu vực hiển thị kết quả */
+
+#editor-screen #spelling-results {
+    padding: 24px;
+
+    flex: 1;
+
+    overflow-y: auto;
+}
+
+/* Thông báo quyền riêng tư */
+
+#editor-screen .editor-privacy {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 20px auto 0;
+    max-width: 1250px;
+
+    font-size: 14px;
+    color: var(--editor-muted);
+}
+
+/* Tự điều chỉnh trên màn hình nhỏ */
+
+@media (max-width: 1000px) {
+
+    #editor-screen .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #editor-screen .editor-review {
+        min-height: 300px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #editor-screen .editor-panel {
+        padding: 18px;
+    }
+
+    #editor-screen .review-header {
+        padding: 18px;
+    }
+
+    #editor-screen h2 {
+        font-size: 19px;
+    }
+
+}
+/* =====================================
+   KHUNG SOẠN THẢO BÊN TRÁI
+   ===================================== */
+
+/* Tiêu đề và nút thử câu mẫu */
+
+#editor-screen .editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Định dạng chung cho các nút */
+
+#editor-screen .editor-panel button,
+#editor-screen .editor-panel select {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 11px 16px;
+
+    border: 1px solid var(--editor-border);
+    border-radius: 12px;
+
+    background: white;
+    color: var(--editor-purple);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+/* Hiệu ứng khi di chuột */
+
+#editor-screen .editor-panel button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 10px
+        rgba(112, 83, 181, 0.15);
+}
+
+/* Hiệu ứng khi nhấn nút */
+
+#editor-screen .editor-panel button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* Nút thử câu mẫu */
+
+#editor-screen #editor-example {
+    background: var(--editor-lavender);
+    color: #65429E;
+
+    border: none;
+
+    padding: 11px 18px;
+}
+
+#editor-screen #editor-example:hover {
+    background: #DCCBFF;
+}
+
+/* =====================================
+   Ô NHẬP VĂN BẢN
+   ===================================== */
+
+#editor-screen .editor-input-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    background: #FAF9FF;
+
+    border: 2px solid #DCCFFF;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.25s,
+        box-shadow 0.25s;
+}
+
+/* Hiệu ứng khi người dùng bấm vào ô nhập */
+
+#editor-screen .editor-input-wrapper:focus-within {
+    border-color: #9877E5;
+
+    box-shadow: 0 0 0 4px
+        rgba(152, 119, 229, 0.13);
+}
+
+/* Định dạng văn bản */
+
+#editor-screen #editor-input,
+#editor-screen #editor-highlight {
+    width: 100%;
+    height: 270px;
+
+    padding: 20px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+
+    border: none;
+    margin: 0;
+}
+
+/* Ô nhập chính */
+
+#editor-screen #editor-input {
+    position: relative;
+
+    display: block;
+
+    background: transparent;
+
+    color: var(--editor-text);
+    caret-color: var(--editor-purple);
+
+    resize: none;
+    outline: none;
+
+    z-index: 1;
+}
+
+/* Chữ gợi ý khi chưa nhập */
+
+#editor-screen #editor-input::placeholder {
+    color: #9D96B5;
+}
+
+/* Lớp đánh dấu lỗi chính tả */
+
+#editor-screen #editor-highlight {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    color: transparent;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+/* Kiểu gạch chân từ sai */
+
+#editor-screen .spelling-error {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #E56B9F;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+
+    background: rgba(252, 225, 238, 0.5);
+}
+
+/* =====================================
+   THANH CÔNG CỤ
+   ===================================== */
+
+#editor-screen .editor-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: var(--editor-muted);
+    font-size: 14px;
+}
+
+#editor-screen .editor-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+#editor-screen .editor-tools button {
+    background: transparent;
+
+    border: none;
+
+    padding: 6px 10px;
+
+    color: #63518E;
+}
+
+#editor-screen .editor-tools button:hover:not(:disabled) {
+    background: #F1EBFF;
+    box-shadow: none;
+}
+
+/* Nút chưa sử dụng được */
+
+#editor-screen .editor-panel button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* =====================================
+   THANH GỢI Ý TỪ
+   ===================================== */
+
+#editor-screen .editor-suggestions {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 16px 0;
+
+    border-top: 1px solid #EAE5F5;
+    border-bottom: 1px solid #EAE5F5;
+}
+
+#editor-screen .editor-suggestions strong {
+    color: #30264F;
+
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+#editor-screen #word-suggestions {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+/* Khi chưa có từ gợi ý */
+
+#editor-screen .suggestion-placeholder {
+    color: var(--editor-muted);
+    font-size: 14px;
+}
+
+/* Các từ được đề xuất */
+
+#editor-screen #word-suggestions button {
+    background: var(--editor-sky);
+    color: var(--editor-blue);
+
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+#editor-screen #word-suggestions button:hover {
+    background: #C6E2FF;
+}
+
+/* =====================================
+   CÁC NÚT CHỨC NĂNG
+   ===================================== */
+
+#editor-screen .editor-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+#editor-screen .editor-input-method {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Lựa chọn Telex hoặc VNI */
+
+#editor-screen #input-method {
+    background: #FFFFFF;
+
+    color: #41365E;
+
+    border: 1px solid #DCD3F1;
+
+    padding: 12px 14px;
+
+    outline-color: var(--editor-purple);
+}
+
+/* Nút chuyển kiểu gõ */
+
+#editor-screen #convert-text {
+    background: #FAF8FF;
+
+    border: 1px solid #BCA8EA;
+    color: var(--editor-purple);
+}
+
+#editor-screen #convert-text:hover {
+    background: var(--editor-lavender);
+}
+
+/* Nút kiểm tra chính tả */
+
+#editor-screen #check-spelling {
+    background: var(--editor-purple);
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 14px 20px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow: 0 4px 0 #543A93;
+}
+
+#editor-screen #check-spelling:hover {
+    background: #8061CB;
+
+    box-shadow: 0 5px 0 #543A93;
+}
+
+#editor-screen #check-spelling:active {
+    transform: translateY(3px);
+
+    box-shadow: 0 1px 0 #543A93;
+}
+
+/* Thông báo trạng thái */
+
+#editor-screen #editor-status {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--editor-purple);
+}
+
+#editor-screen #editor-status:empty {
+    display: none;
+}
+
+/* =====================================
+   HIỂN THỊ TRÊN ĐIỆN THOẠI
+   ===================================== */
+
+@media (max-width: 600px) {
+
+    #editor-screen .editor-header h2 {
+        font-size: 18px;
+    }
+
+    #editor-screen #editor-input,
+    #editor-screen #editor-highlight {
+        height: 220px;
+
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    #editor-screen .editor-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #editor-screen .editor-input-method {
+        justify-content: space-between;
+    }
+
+    #editor-screen #check-spelling {
+        width: 100%;
+    }
+
+    #editor-screen .editor-suggestions {
+        flex-wrap: wrap;
+    }
+
+}
+/* =====================================
+   BẢNG GỢI Ý CHỈNH SỬA
+   ===================================== */
+
+/* Phần tiêu đề */
+
+#editor-screen .review-heading {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+}
+
+#editor-screen .review-heading h2 {
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #30264F;
+}
+
+#editor-screen #review-summary {
+    margin: 10px 0 0;
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: #57457C;
+}
+
+/* Trang trí nền phía sau bé mèo */
+
+#editor-screen .review-header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 160px;
+
+    right: -45px;
+    bottom: -90px;
+
+    border-radius: 50%;
+
+    background: rgba(215, 191, 255, 0.55);
+
+    pointer-events: none;
+}
+
+#editor-screen .review-header::after {
+    content: "";
+
+    position: absolute;
+
+    width: 230px;
+    height: 140px;
+
+    left: -65px;
+    bottom: -105px;
+
+    border-radius: 50%;
+
+    background: rgba(252, 225, 238, 0.65);
+
+    pointer-events: none;
+}
+
+/* =====================================
+   TRẠNG THÁI CHƯA KIỂM TRA
+   ===================================== */
+
+#editor-screen .review-empty {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px 12px;
+    gap: 12px;
+
+    min-height: 250px;
+}
+
+#editor-screen .review-empty p {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: #59467E;
+}
+
+#editor-screen .review-empty span {
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: var(--editor-muted);
+
+    max-width: 240px;
+}
+
+/* =====================================
+   DANH SÁCH LỖI CHÍNH TẢ
+   ===================================== */
+
+#editor-screen #spelling-results {
+    max-height: 440px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #D5C6FA transparent;
+}
+
+/* Thanh cuộn */
+
+#editor-screen #spelling-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+#editor-screen #spelling-results::-webkit-scrollbar-thumb {
+    background: #D5C6FA;
+    border-radius: 20px;
+}
+
+/* Từng mục lỗi */
+
+#editor-screen .error-item {
+    padding: 20px 0;
+
+    border-bottom: 1px solid #EAE5F5;
+
+    animation: errorAppear 0.3s ease;
+}
+
+#editor-screen .error-item:first-child {
+    padding-top: 0;
+}
+
+#editor-screen .error-item:last-child {
+    border-bottom: none;
+}
+
+/* Hàng hiển thị từ sai và từ đúng */
+
+#editor-screen .error-words {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Từ bị sai */
+
+#editor-screen .wrong-word {
+    background: #FCE1EE;
+    color: #BC427A;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    padding: 8px 15px;
+
+    border-radius: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Mũi tên */
+
+#editor-screen .error-arrow {
+    font-size: 22px;
+    font-weight: 600;
+
+    color: #51446E;
+}
+
+/* Từ được đề xuất */
+
+#editor-screen .correct-word {
+    background: #E9DFFF;
+    color: #6742AE;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    padding: 8px 15px;
+
+    border-radius: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Giải thích lỗi */
+
+#editor-screen .error-description {
+    margin: 14px 0;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: #665B80;
+}
+
+/* =====================================
+   NÚT THAY THẾ VÀ BỎ QUA
+   ===================================== */
+
+#editor-screen .error-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-top: 16px;
+}
+
+#editor-screen .error-actions button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+/* Nút thay thế */
+
+#editor-screen .replace-button {
+    background: #7053B5;
+    color: white;
+
+    border: none;
+
+    box-shadow: 0 3px 0 #543A93;
+}
+
+#editor-screen .replace-button:hover {
+    background: #8264C9;
+
+    transform: translateY(-2px);
+}
+
+#editor-screen .replace-button:active {
+    transform: translateY(2px);
+
+    box-shadow: 0 1px 0 #543A93;
+}
+
+/* Nút bỏ qua */
+
+#editor-screen .ignore-button {
+    background: white;
+    color: #7053B5;
+
+    border: 1px solid #BDA9E8;
+}
+
+#editor-screen .ignore-button:hover {
+    background: #F1EBFF;
+
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   HIỆU ỨNG XUẤT HIỆN LỖI
+   ===================================== */
+
+@keyframes errorAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Hỗ trợ người dùng giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #editor-screen .error-item {
+        animation: none;
+    }
+
+}
+/* =====================================
+   BÉ MÈO TÍM ĐỌC SÁCH
+   ===================================== */
+
+/* Khu vực chứa bé mèo */
+
+#editor-mascot {
+    --fur: #CBB6FA;
+    --fur-dark: #AB8DE6;
+    --outline: #312546;
+    --cheek: #F49BC6;
+
+    position: relative;
+
+    width: 130px;
+    height: 125px;
+
+    flex-shrink: 0;
+
+    margin-right: -10px;
+    margin-bottom: -24px;
+
+    z-index: 3;
+}
+
+/* Khung cơ thể mèo */
+
+#editor-mascot .reading-cat {
+    position: absolute;
+
+    width: 115px;
+    height: 120px;
+
+    bottom: 0;
+    left: 5px;
+
+    transform-origin: center bottom;
+}
+
+/* =====================================
+   THÂN MÈO
+   ===================================== */
+
+#editor-mascot .reading-body {
+    position: absolute;
+
+    width: 72px;
+    height: 57px;
+
+    background: var(--fur);
+
+    border: 3px solid var(--outline);
+    border-radius: 48% 48% 35% 35%;
+
+    left: 21px;
+    bottom: -5px;
+
+    z-index: 2;
+}
+
+/* Đuôi mèo */
+
+#editor-mascot .reading-tail {
+    position: absolute;
+
+    width: 29px;
+    height: 57px;
+
+    right: 3px;
+    bottom: 5px;
+
+    background: var(--fur);
+
+    border: 3px solid var(--outline);
+    border-radius: 50px;
+
+    transform: rotate(28deg);
+    transform-origin: center bottom;
+
+    z-index: 1;
+}
+
+/* Vằn trên đuôi */
+
+#editor-mascot .reading-tail::before {
+    content: "";
+
+    position: absolute;
+
+    width: 18px;
+    height: 6px;
+
+    top: 12px;
+    left: 2px;
+
+    background: var(--fur-dark);
+
+    border-radius: 50px;
+
+    box-shadow: 0 11px 0 var(--fur-dark);
+}
+
+/* =====================================
+   TAI MÈO
+   ===================================== */
+
+#editor-mascot .reading-ear {
+    position: absolute;
+
+    width: 34px;
+    height: 45px;
+
+    top: 4px;
+
+    background: var(--fur);
+
+    border: 3px solid var(--outline);
+
+    border-radius: 65% 65% 25% 25%;
+
+    z-index: 3;
+}
+
+#editor-mascot .reading-ear.left {
+    left: 14px;
+    transform: rotate(-25deg);
+}
+
+#editor-mascot .reading-ear.right {
+    right: 14px;
+    transform: rotate(25deg);
+}
+
+/* Phần hồng bên trong tai */
+
+#editor-mascot .reading-ear::after {
+    content: "";
+
+    position: absolute;
+
+    width: 15px;
+    height: 27px;
+
+    background: #F6B6D7;
+
+    top: 6px;
+    left: 7px;
+
+    border-radius: 70% 70% 30% 30%;
+}
+
+/* =====================================
+   KHUÔN MẶT
+   ===================================== */
+
+#editor-mascot .reading-face {
+    position: absolute;
+
+    width: 96px;
+    height: 72px;
+
+    left: 10px;
+    top: 24px;
+
+    background: var(--fur);
+
+    border: 3px solid var(--outline);
+    border-radius: 48% 48% 46% 46%;
+
+    z-index: 4;
+}
+
+/* Vằn trên trán */
+
+#editor-mascot .reading-face::before {
+    content: "";
+
+    position: absolute;
+
+    width: 7px;
+    height: 13px;
+
+    top: 1px;
+    left: 41px;
+
+    background: var(--fur-dark);
+
+    border-radius: 0 0 10px 10px;
+
+    box-shadow:
+        -12px 2px 0 var(--fur-dark),
+        12px 2px 0 var(--fur-dark);
+}
+
+/* Râu mèo */
+
+#editor-mascot .reading-face::after {
+    content: "";
+
+    position: absolute;
+
+    width: 15px;
+    height: 2px;
+
+    background: var(--outline);
+
+    top: 39px;
+    left: -9px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 7px 0 var(--outline),
+        93px 0 0 var(--outline),
+        93px 7px 0 var(--outline);
+}
+
+/* =====================================
+   ĐÔI MẮT LONG LANH
+   ===================================== */
+
+#editor-mascot .reading-eye {
+    position: absolute;
+
+    width: 22px;
+    height: 26px;
+
+    top: 20px;
+
+    background: #281C40;
+
+    border: 2px solid var(--outline);
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 -5px 0 #594181;
+
+    transform-origin: center;
+}
+
+#editor-mascot .reading-eye.left {
+    left: 13px;
+}
+
+#editor-mascot .reading-eye.right {
+    right: 13px;
+}
+
+/* Ánh sáng lớn trong mắt */
+
+#editor-mascot .reading-eye::before {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    top: 2px;
+    left: 3px;
+
+    border-radius: 50%;
+
+    background: white;
+}
+
+/* Ánh sáng nhỏ trong mắt */
+
+#editor-mascot .reading-eye::after {
+    content: "";
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    right: 3px;
+    bottom: 4px;
+
+    border-radius: 50%;
+
+    background: white;
+}
+
+/* =====================================
+   MÁ HỒNG
+   ===================================== */
+
+#editor-mascot .reading-blush {
+    position: absolute;
+
+    width: 17px;
+    height: 8px;
+
+    top: 46px;
+
+    background: var(--cheek);
+
+    border-radius: 50%;
+}
+
+#editor-mascot .reading-blush.left {
+    left: 7px;
+}
+
+#editor-mascot .reading-blush.right {
+    right: 7px;
+}
+
+/* =====================================
+   MIỆNG CƯỜI
+   ===================================== */
+
+#editor-mascot .reading-mouth {
+    position: absolute;
+
+    width: 17px;
+    height: 13px;
+
+    left: 50%;
+    top: 43px;
+
+    transform: translateX(-50%);
+
+    background: #ED82B6;
+
+    border: 2px solid var(--outline);
+
+    border-radius: 4px 4px 12px 12px;
+
+    overflow: hidden;
+}
+
+/* Lưỡi nhỏ */
+
+#editor-mascot .reading-mouth::after {
+    content: "";
+
+    position: absolute;
+
+    width: 12px;
+    height: 7px;
+
+    bottom: -3px;
+    left: 1px;
+
+    background: #FFC1DC;
+
+    border-radius: 50%;
+}
+
+/* =====================================
+   QUYỂN SÁCH XANH
+   ===================================== */
+
+#editor-mascot .reading-book {
+    position: absolute;
+
+    width: 76px;
+    height: 36px;
+
+    left: 20px;
+    bottom: 0;
+
+    z-index: 5;
+}
+
+/* Hai trang sách */
+
+#editor-mascot .book-page {
+    position: absolute;
+
+    width: 39px;
+    height: 34px;
+
+    background: #94C9FF;
+
+    border: 3px solid var(--outline);
+
+    box-shadow:
+        inset 0 4px 0 #E4F3FF;
+}
+
+#editor-mascot .book-page.left {
+    left: 0;
+
+    transform: skewY(12deg);
+
+    border-radius: 7px 3px 3px 7px;
+}
+
+#editor-mascot .book-page.right {
+    right: 0;
+
+    transform: skewY(-12deg);
+
+    border-radius: 3px 7px 7px 3px;
+}
+
+/* Những dòng chữ trên sách */
+
+#editor-mascot .book-page::after {
+    content: "";
+
+    position: absolute;
+
+    width: 19px;
+    height: 2px;
+
+    top: 12px;
+    left: 7px;
+
+    background: #598ED1;
+
+    border-radius: 8px;
+
+    box-shadow: 0 6px 0 #598ED1;
+}
+
+/* =====================================
+   HAI TAY ÔM SÁCH
+   ===================================== */
+
+#editor-mascot .reading-paw {
+    position: absolute;
+
+    width: 20px;
+    height: 17px;
+
+    bottom: 10px;
+
+    background: var(--fur);
+
+    border: 3px solid var(--outline);
+    border-radius: 50%;
+
+    z-index: 6;
+}
+
+#editor-mascot .reading-paw.left {
+    left: 13px;
+    transform: rotate(20deg);
+}
+
+#editor-mascot .reading-paw.right {
+    right: 13px;
+    transform: rotate(-20deg);
+}
+
+/* =====================================
+   NGÔI SAO TRANG TRÍ
+   ===================================== */
+
+#editor-mascot .editor-star {
+    position: absolute;
+
+    font-size: 18px;
+
+    z-index: 7;
+
+    pointer-events: none;
+}
+
+#editor-mascot .star-one {
+    top: 13px;
+    left: 0;
+
+    color: #EDAD38;
+}
+
+#editor-mascot .star-two {
+    top: 2px;
+    right: 0;
+
+    color: #A753D3;
+}
+
+#editor-mascot .star-three {
+    top: 50px;
+    right: -2px;
+
+    color: #E46DAB;
+}
+
+/* Điều chỉnh trên màn hình nhỏ */
+
+@media (max-width: 500px) {
+
+    #editor-mascot {
+        zoom: 0.8;
+    }
+
+    #editor-screen .review-heading h2 {
+        font-size: 18px;
+    }
+
+    #editor-screen #review-summary {
+        font-size: 13px;
+    }
+
+}
+/* =====================================
+   HIỆU ỨNG BÉ MÈO ĐỌC SÁCH
+   ===================================== */
+
+/* 1. Nghiêng người qua lại */
+
+#editor-mascot .reading-cat {
+    animation: readingSway 3.2s ease-in-out infinite;
+}
+
+@keyframes readingSway {
+
+    0%, 100% {
+        transform: rotate(-4deg) translateY(0);
+    }
+
+    25% {
+        transform: rotate(0deg) translateY(-3px);
+    }
+
+    50% {
+        transform: rotate(4deg) translateY(0);
+    }
+
+    75% {
+        transform: rotate(0deg) translateY(-3px);
+    }
+
+}
+
+/* 2. Chớp mắt tự nhiên */
+
+#editor-mascot .reading-eye {
+    animation: readingBlink 4.8s ease-in-out infinite;
+}
+
+@keyframes readingBlink {
+
+    0%, 40%, 46%, 80%, 86%, 100% {
+        transform: scaleY(1);
+    }
+
+    43%, 83% {
+        transform: scaleY(0.08);
+    }
+
+}
+
+/* 3. Đung đưa chiếc đuôi */
+
+#editor-mascot .reading-tail {
+    transform-origin: center bottom;
+
+    animation: readingTail 2s ease-in-out infinite;
+}
+
+@keyframes readingTail {
+
+    0%, 100% {
+        transform: rotate(23deg);
+    }
+
+    50% {
+        transform: rotate(35deg);
+    }
+
+}
+
+/* 4. Vẫy tai trái */
+
+#editor-mascot .reading-ear.left {
+    transform-origin: center bottom;
+
+    animation: readingEarLeft 5s ease-in-out infinite;
+}
+
+@keyframes readingEarLeft {
+
+    0%, 65%, 85%, 100% {
+        transform: rotate(-25deg);
+    }
+
+    70% {
+        transform: rotate(-36deg);
+    }
+
+    75% {
+        transform: rotate(-18deg);
+    }
+
+    80% {
+        transform: rotate(-30deg);
+    }
+
+}
+
+/* 5. Vẫy tai phải */
+
+#editor-mascot .reading-ear.right {
+    transform-origin: center bottom;
+
+    animation: readingEarRight 5s ease-in-out infinite;
+}
+
+@keyframes readingEarRight {
+
+    0%, 65%, 85%, 100% {
+        transform: rotate(25deg);
+    }
+
+    70% {
+        transform: rotate(36deg);
+    }
+
+    75% {
+        transform: rotate(18deg);
+    }
+
+    80% {
+        transform: rotate(30deg);
+    }
+
+}
+
+/* 6. Quyển sách và hai tay nhấp nhô */
+
+#editor-mascot .reading-book,
+#editor-mascot .reading-paw {
+    animation: readingBook 2.8s ease-in-out infinite;
+}
+
+@keyframes readingBook {
+
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -3px;
+    }
+
+}
+
+/* =====================================
+   HIỆU ỨNG NGÔI SAO LẤP LÁNH
+   ===================================== */
+
+#editor-mascot .editor-star {
+    display: inline-block;
+
+    transform-origin: center;
+
+    animation: readingSparkle 2.4s
+        ease-in-out infinite;
+}
+
+/* Các ngôi sao xuất hiện lệch nhau */
+
+#editor-mascot .star-one {
+    animation-delay: 0s;
+}
+
+#editor-mascot .star-two {
+    animation-delay: -0.8s;
+}
+
+#editor-mascot .star-three {
+    animation-delay: -1.6s;
+}
+
+@keyframes readingSparkle {
+
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.65) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(35deg);
+    }
+
+}
+
+/* =====================================
+   HỖ TRỢ CHẾ ĐỘ GIẢM CHUYỂN ĐỘNG
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #editor-mascot:not([data-motion="on"]) * {
+        animation: none !important;
+    }
+
+}
+/* =====================================
+   BÉ MÈO CÔNG CHÚA ĐỌC SÁCH
+   ===================================== */
+
+#editor-mascot {
+    position: relative;
+
+    width: 140px;
+    height: 135px;
+
+    flex-shrink: 0;
+
+    margin-right: -12px;
+    margin-bottom: -24px;
+
+    z-index: 3;
+}
+
+/* Khung chứa bé mèo */
+
+#editor-mascot .princess-cat {
+    position: absolute;
+
+    width: 132px;
+
+    bottom: -12px;
+    left: 4px;
+
+    transform-origin: center bottom;
+
+    animation: princessSway 3.6s
+        ease-in-out infinite;
+}
+
+/* Hình ảnh bé mèo */
+
+#editor-mascot .princess-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(100, 73, 150, 0.12)
+    );
+}
+
+/* Hiệu ứng nghiêng người và nhấp nhô */
+
+@keyframes princessSway {
+
+    0%, 100% {
+        transform: rotate(-4deg) translateY(0);
+    }
+
+    25% {
+        transform: rotate(0deg) translateY(-4px);
+    }
+
+    50% {
+        transform: rotate(4deg) translateY(0);
+    }
+
+    75% {
+        transform: rotate(0deg) translateY(-4px);
+    }
+
+}
+
+/* Điều chỉnh vị trí ngôi sao */
+
+#editor-mascot .star-one {
+    top: 22px;
+    left: 0;
+    color: #E9A640;
+}
+
+#editor-mascot .star-two {
+    top: 5px;
+    right: 4px;
+    color: #D478AA;
+}
+
+#editor-mascot .star-three {
+    top: 65px;
+    right: -2px;
+    color: #A67BE5;
+}
+/* =====================================
+   CHỚP MẮT TỰ NHIÊN BẰNG HAI ẢNH
+   ===================================== */
+
+/* Ẩn hai mí mắt CSS cũ */
+
+#editor-mascot .princess-eye {
+    display: none;
+}
+
+/* Lớp ảnh mèo nhắm mắt */
+
+#editor-mascot .princess-cat::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        url("/static/images/reading-cat-closed.png");
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    /* Chỉ hiển thị vùng hai mắt */
+
+    -webkit-mask-image:
+        radial-gradient(
+            ellipse 11% 9% at 38.5% 43.5%,
+            black 65%,
+            transparent 100%
+        ),
+        radial-gradient(
+            ellipse 11% 9% at 63% 38.5%,
+            black 65%,
+            transparent 100%
+        );
+
+    mask-image:
+        radial-gradient(
+            ellipse 11% 9% at 38.5% 43.5%,
+            black 65%,
+            transparent 100%
+        ),
+        radial-gradient(
+            ellipse 11% 9% at 63% 38.5%,
+            black 65%,
+            transparent 100%
+        );
+
+    opacity: 0;
+
+    animation: naturalCatBlink 5.5s
+        ease-in-out infinite;
+}
+
+/* Nhịp chớp mắt */
+
+@keyframes naturalCatBlink {
+
+    /* Mở mắt */
+    0%, 32% {
+        opacity: 0;
+    }
+
+    /* Nhắm mắt lần thứ nhất */
+    33.5%, 35% {
+        opacity: 1;
+    }
+
+    /* Mở mắt trở lại */
+    36.5%, 75% {
+        opacity: 0;
+    }
+
+    /* Nhắm mắt lần thứ hai */
+    76.5%, 78% {
+        opacity: 1;
+    }
+
+    /* Mở mắt */
+    79.5%, 82% {
+        opacity: 0;
+    }
+
+    /* Chớp mắt nhanh thêm một lần */
+    83.5%, 84.5% {
+        opacity: 1;
+    }
+
+    86%, 100% {
+        opacity: 0;
+    }
+
+}
+
+/* Hỗ trợ chế độ giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #editor-mascot:not([data-motion="on"])
+    .princess-cat::after {
+        animation: none;
+        opacity: 0;
+    }
+
+}
+/* =====================================
+   VƯƠNG MIỆN BÉ MÈO CÔNG CHÚA
+   ===================================== */
+
+#editor-mascot .princess-crown {
+    position: absolute;
+
+    width: 38px;
+    height: 28px;
+
+    top: -5px;
+    left: 43px;
+
+    z-index: 8;
+
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 42'%3E%3Cpath d='M5 10 L19 22 L30 4 L41 22 L55 10 L48 36 Q30 32 12 36 Z' fill='%23FFDCEB' fill-opacity='.45' stroke='%23ED88B0' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='5' cy='10' r='4' fill='%23F598B9'/%3E%3Ccircle cx='30' cy='4' r='4' fill='%23F598B9'/%3E%3Ccircle cx='55' cy='10' r='4' fill='%23F598B9'/%3E%3C/svg%3E");
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    animation: princessCrownFloat 3s
+        ease-in-out infinite;
+}
+
+/* Vương miện lơ lửng */
+
+@keyframes princessCrownFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-12deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(-4deg);
+    }
+
+}
+
+/* =====================================
+   TRÁI TIM NHỎ BÊN CẠNH MÈO
+   ===================================== */
+
+#editor-mascot::before {
+    content: "♡";
+
+    position: absolute;
+
+    top: 43px;
+    left: -7px;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    color: #ED8EB5;
+
+    z-index: 8;
+
+    pointer-events: none;
+
+    animation: princessHeart 2.5s
+        ease-in-out infinite;
+}
+
+/* Hiệu ứng trái tim đập nhẹ */
+
+@keyframes princessHeart {
+
+    0%, 100% {
+        transform: rotate(-20deg) scale(0.9);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: rotate(-10deg) scale(1.15);
+        opacity: 1;
+    }
+
+}
+
+/* Giảm chuyển động khi cần */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #editor-mascot:not([data-motion="on"])::before {
+        animation: none;
+    }
+
+}
+/* =====================================
+   HIỆU ỨNG SAO CHÉP THÀNH CÔNG
+   ===================================== */
+
+#editor-screen #editor-copy.copied {
+    background: #DCF5E8;
+
+    color: #27845A;
+
+    border-radius: 10px;
+
+    animation: copySuccess 0.35s ease;
+}
+
+@keyframes copySuccess {
+
+    0% {
+        transform: scale(0.9);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+/* ==============================
+   NÚT HỌC TỪ MỚI
+   ============================== */
+
+#editor-screen #editor-learn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+    border: 1px solid #f3c5dc;
+    border-radius: 10px;
+
+    background: #fce1ee;
+    color: #b8457b;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+}
+
+/* Khi di chuột vào */
+#editor-screen #editor-learn:hover:not(:disabled) {
+    background: #facde3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 79, 133, 0.16);
+}
+
+/* Khi nhấn nút */
+#editor-screen #editor-learn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* Khi chưa bôi đen văn bản */
+#editor-screen #editor-learn:disabled {
+    background: #fdf1f7;
+    border-color: #f5ddea;
+    color: #bd8da5;
+
+    opacity: 0.7;
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* Khi sử dụng bàn phím */
+#editor-screen #editor-learn:focus-visible {
+    outline: 2px solid #e995bd;
+    outline-offset: 3px;
+}
+/* ==========================================
+   BÉ MÈO VUI VẺ KHI HỌC ĐƯỢC TỪ MỚI
+   ========================================== */
+
+#editor-mascot .learn-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#editor-mascot .learn-heart {
+    position: absolute;
+    opacity: 0;
+    line-height: 1;
+    filter: drop-shadow(0 2px 3px #efa3c566);
+}
+
+#editor-mascot .heart-one {
+    left: 17%;
+    top: 45%;
+    color: #f28db7;
+    font-size: 18px;
+    --heart-x: -12px;
+    --heart-delay: 0s;
+}
+
+#editor-mascot .heart-two {
+    left: 33%;
+    top: 32%;
+    color: #ffa6cb;
+    font-size: 13px;
+    --heart-x: -7px;
+    --heart-delay: 0.15s;
+}
+
+#editor-mascot .heart-three {
+    right: 15%;
+    top: 40%;
+    color: #ed79a9;
+    font-size: 20px;
+    --heart-x: 12px;
+    --heart-delay: 0.1s;
+}
+
+#editor-mascot .heart-four {
+    right: 30%;
+    top: 28%;
+    color: #ffbbd8;
+    font-size: 15px;
+    --heart-x: 6px;
+    --heart-delay: 0.28s;
+}
+
+/* Trái tim bay lên */
+
+#editor-mascot[data-motion="on"].learn-happy .learn-heart {
+    animation: learnHeartFloat 1.15s ease-out
+               var(--heart-delay) both;
+}
+
+@keyframes learnHeartFloat {
+    0% {
+        opacity: 0;
+        transform: translate(0, 8px) scale(0.3);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1.15);
+    }
+
+    65% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--heart-x), -35px)
+                   scale(0.65);
+    }
+}
+
+/* ==========================================
+   CHUYỂN ĐỔI TƯ THẾ BÉ MÈO
+   ========================================== */
+
+#editor-mascot .cat-pose {
+    position: absolute;
+
+    width: 100%;
+    height: auto;
+
+    bottom: 0;
+    left: 0;
+
+    object-fit: contain;
+    transform-origin: center bottom;
+
+    pointer-events: none;
+    user-select: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(100, 73, 150, 0.12)
+    );
+
+    z-index: 3;
+}
+
+#editor-mascot .cat-pose[hidden] {
+    display: none;
+}
+
+/* Tạm ẩn ảnh đọc sách khi đổi tư thế */
+
+#editor-mascot.changing-pose .princess-image {
+    visibility: hidden;
+}
+
+/* Tạm tắt lớp chớp mắt */
+
+#editor-mascot.changing-pose .princess-cat::after {
+    animation: none;
+    opacity: 0;
+}
+
+/* Tạm dừng đung đưa khi ăn mừng */
+
+#editor-mascot.changing-pose .princess-cat {
+    animation-play-state: paused;
+}
+
+/* ==========================================
+   MÈO ĐẶT SÁCH XUỐNG
+   ========================================== */
+
+#editor-mascot .pose-book-down:not([hidden]) {
+    animation: kittenPutBookDown 0.35s ease-out;
+}
+
+@keyframes kittenPutBookDown {
+    0% {
+        transform: translateY(-3px);
+    }
+
+    65% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   MÈO NHẢY VUI MỪNG
+   ========================================== */
+
+#editor-mascot .pose-jump:not([hidden]) {
+    animation: kittenJump 0.6s ease-in-out;
+}
+
+@keyframes kittenJump {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    20% {
+        transform: translateY(2px) scale(1.02, 0.97);
+    }
+
+    50% {
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    80% {
+        transform: translateY(1px) scale(1.01, 0.99);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================
+   MÈO CƯỜI HÍP MẮT
+   ========================================== */
+
+#editor-mascot .pose-smile:not([hidden]) {
+    animation: kittenSmile 0.7s ease-in-out;
+}
+
+@keyframes kittenSmile {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    35% {
+        transform: translateY(-6px) rotate(-3deg);
+    }
+
+    65% {
+        transform: translateY(-2px) rotate(3deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* ==========================================
+   VƯƠNG MIỆN NẢY THEO BÉ MÈO
+   ========================================== */
+
+#editor-mascot.learn-happy .princess-crown {
+    animation: happyCrownBounce 0.65s
+               ease-in-out 2;
+}
+
+@keyframes happyCrownBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-12deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(5deg);
+    }
+}
+
+/* Hỗ trợ chế độ giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot[data-motion="on"].learn-happy .learn-heart,
+    #editor-mascot.learn-happy .princess-crown,
+    #editor-mascot .cat-pose:not([hidden]) {
+        animation: none;
+    }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot.learn-happy .learn-heart,
+    #editor-mascot[data-motion="on"].learn-happy .princess-cat {
+        animation: none;
+    }
+}
+/* ==========================================
+   MÈO CĂNG THẲNG KHI CÓ TỪ 3 LỖI CHÍNH TẢ
+   ========================================== */
+
+/* Đổi hình ảnh mèo */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-image {
+    content: url("/static/images/cat-stressed.png");
+}
+
+/* Điều chỉnh kích thước và vị trí */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-cat {
+    width: 155px;
+    left: -8px;
+    bottom: -5px;
+
+    animation: stressedCatShake 2.8s ease-in-out infinite;
+}
+
+/* Tắt hiệu ứng chớp mắt của ảnh đọc sách */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-cat::after {
+    display: none;
+}
+
+/* Ẩn vương miện, trái tim và các ngôi sao cũ */
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.princess-crown,
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+.editor-star,
+
+#editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)::before {
+    display: none;
+}
+
+/* Mèo run nhẹ vì quá nhiều lỗi */
+
+@keyframes stressedCatShake {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    15% {
+        transform: translateY(-3px) rotate(-2deg);
+    }
+
+    20% {
+        transform: translateX(2px) rotate(2deg);
+    }
+
+    25% {
+        transform: translateX(-2px) rotate(-2deg);
+    }
+
+    30% {
+        transform: translateX(2px) rotate(1deg);
+    }
+
+    35% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    65% {
+        transform: translateY(-3px);
+    }
+
+    80% {
+        transform: translateY(0);
+    }
+}
+
+/* Tắt chuyển động khi người dùng yêu cầu */
+
+#editor-mascot[data-mood="worried"][data-motion="off"]:not(.learn-happy):not(.changing-pose)
+.princess-cat {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot[data-mood="worried"]:not(.learn-happy):not(.changing-pose)
+    .princess-cat {
+        animation: none;
+    }
+}
+/* ==========================================
+   MÈO VUI VẺ KHI KHÔNG CÒN LỖI CHÍNH TẢ
+   ========================================== */
+
+/* Chuyển sang ảnh mèo cười */
+
+#editor-mascot[data-mood="happy"]:not(.learn-happy):not(.changing-pose)
+.princess-image {
+    content: url("/static/images/cat-smile.png");
+}
+
+/* Tắt chớp mắt của ảnh mèo đọc sách */
+
+#editor-mascot[data-mood="happy"]:not(.learn-happy):not(.changing-pose)
+.princess-cat::after {
+    display: none;
+}
+
+/* Mèo nhún nhảy vui vẻ */
+
+#editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+.princess-cat {
+    animation:
+        happyCatBounce 1s ease-in-out 1,
+        princessSway 3.6s ease-in-out 1s infinite;
+}
+
+@keyframes happyCatBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    12% {
+        transform: translateY(3px) scale(1.03, 0.95);
+    }
+
+    30% {
+        transform: translateY(-12px) rotate(-5deg);
+    }
+
+    48% {
+        transform: translateY(0) scale(1.03, 0.96);
+    }
+
+    68% {
+        transform: translateY(-7px) rotate(4deg);
+    }
+
+    85% {
+        transform: translateY(0);
+    }
+}
+
+/* Ngôi sao lấp lánh */
+
+#editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+.editor-star {
+    animation: happyStarSparkle 1.8s ease-in-out infinite;
+}
+
+#editor-mascot[data-mood="happy"] .star-two {
+    animation-delay: 0.3s;
+}
+
+#editor-mascot[data-mood="happy"] .star-three {
+    animation-delay: 0.6s;
+}
+
+@keyframes happyStarSparkle {
+    0%, 100% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.35) rotate(25deg);
+        opacity: 1;
+    }
+}
+
+/* Hỗ trợ giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+    #editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+    .princess-cat,
+
+    #editor-mascot[data-mood="happy"][data-motion="on"]:not(.learn-happy):not(.changing-pose)
+    .editor-star {
+        animation: none;
+    }
+}
+/* =====================================
+   THÔNG BÁO CHUYỂN KIỂU GÕ
+   ===================================== */
+
+#editor-screen #convert-status {
+    margin-top: 14px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+#editor-screen #convert-status:empty {
+    display: none;
+}
+
+#editor-screen #convert-status:not(:empty) {
+    animation: convertMessageShow 0.3s ease-out;
+}
+
+@keyframes convertMessageShow {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

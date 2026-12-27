@@ -1,0 +1,63 @@
+#editor-screen .editor-input-wrapper { position: relative; isolation: isolate; }
+#editor-screen #editor-highlight {
+    position: absolute;
+    inset: auto;
+    display: block;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 5;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
+    background: transparent;
+    color: transparent;
+    box-shadow: none;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    user-select: none;
+}
+#editor-screen #editor-highlight .spelling-error {
+    color: transparent;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    text-decoration: underline wavy #db3963 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-skip-ink: none;
+}
+#editor-screen #spelling-results .vt-card {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 14px;
+    border: 1px solid #e8e1f8;
+    border-radius: 14px;
+    background: #fff;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+#editor-screen .vt-card :is(.error-words,.error-actions,.vt-choices) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+#editor-screen .vt-card .wrong-word { color: #b62954; font-weight: 650; }
+#editor-screen .vt-card .correct-word { color: #177453; font-weight: 650; }
+#editor-screen .vt-card .vt-choices { color: #685982; font-size: 14px; }
+#editor-screen .vt-card button {
+    font: inherit;
+    border: 0;
+    border-radius: 10px;
+    padding: 7px 12px;
+    cursor: pointer;
+    box-shadow: none;
+    background: #f1ebff;
+    color: #563c92;
+}
+#editor-screen .vt-card .replace-button { background: #7053b5; color: white; }
+#editor-screen .vt-card .vt-alt { background: #dceeff; color: #334e9e; padding: 5px 9px; }
+#editor-screen .vt-card button:hover { filter: brightness(.94); }
+#editor-screen .vt-card button:focus-visible { outline: 2px solid #7955c9; outline-offset: 2px; }

@@ -1,62 +1,1694 @@
 [
   {
-    "text": "có chí thì nên",
+    "text": "bới bèo ra bọ",
     "level": "basic",
-    "freq": 1380,
-    "meaning": "Có ý chí kiên trì thì sẽ làm được việc."
+    "freq": 500,
+    "meaning": "Cố tình soi mói, vạch lá tìm sâu để bắt bẻ, chê trách người khác."
   },
   {
-    "text": "ở hiền gặp lành",
+    "text": "có nước có cá",
     "level": "basic",
-    "freq": 1420,
-    "meaning": "Sống lương thiện sẽ gặp điều tốt đẹp."
+    "freq": 500,
+    "meaning": "Sự vật có mối liên hệ gắn bó, nương tựa vào nhau để cùng tồn tại."
   },
   {
-    "text": "uống nước nhớ nguồn",
+    "text": "cá mè một lứa.",
     "level": "basic",
-    "freq": 1950,
-    "meaning": "Biết ơn những người đi trước đã tạo ra thành quả."
+    "freq": 500,
+    "meaning": "Chỉ những người hoặc sự việc có bản chất, tính cách giống hệt nhau (thường mang nghĩa chê bai)."
   },
   {
-    "text": "lá lành đùm lá rách",
+    "text": "lá rụng về cội",
     "level": "basic",
-    "freq": 1850,
-    "meaning": "Người có điều kiện giúp đỡ người gặp khó khăn."
+    "freq": 500,
+    "meaning": "Dù đi xa đến đâu cuối cùng vẫn hướng về quê hương, nguồn cội."
   },
   {
-    "text": "có công mài sắt có ngày nên kim",
+    "text": "quá mù ra mưa.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chuyện gì bị đẩy đi quá giới hạn hoặc tích tụ lâu ngày ắt sẽ bùng phát."
+  },
+  {
+    "text": "tre non dễ uốn",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Trẻ nhỏ cần được dạy dỗ, rèn luyện từ sớm thì mới dễ tiếp thu và uốn nắn."
+  },
+  {
+    "text": "bút sa, gà chết",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Đã ký kết, đồng ý trên giấy trắng mực đen thì không thể thay đổi, phải chịu trách nhiệm."
+  },
+  {
+    "text": "có cháo hỏi chè",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Tham lam, đã có cái này lại còn đòi hỏi thêm cái khác ngon hơn, tốt hơn."
+  },
+  {
+    "text": "có chí thì nên.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Có ý chí, nghị lực và sự kiên trì thì nhất định sẽ thành công."
+  },
+  {
+    "text": "cũ người mới ta",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Đồ vật có thể cũ hoặc hết giá trị với người khác nhưng lại mới mẻ, hữu ích với mình."
+  },
+  {
+    "text": "già néo đứt dây",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Làm việc gì quá căng thẳng, ép buộc quá mức sẽ dễ gây đổ vỡ, hỏng việc."
+  },
+  {
+    "text": "giậu đổ bìm leo",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lợi dụng lúc người khác gặp khó khăn, sa cơ lỡ vận để chèn ép, hãm hại hoặc trục lợi."
+  },
+  {
+    "text": "gần lửa rát mặt",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Ở gần những người quyền thế, hung dữ hoặc nơi nguy hiểm thì dễ bị vạ lây, thiệt thân."
+  },
+  {
+    "text": "nhờ gió bẻ măng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lợi dụng hoàn cảnh, thời cơ hoặc thế lực người khác để mưu cầu lợi ích riêng."
+  },
+  {
+    "text": "rau nào sâu nấy",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Môi trường nào thì sinh ra con người đó; cha mẹ thế nào thì con cái thường giống vậy."
+  },
+  {
+    "text": "sông lở cát bồi",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Quy luật cuộc đời có lúc thịnh lúc suy, mất chỗ này lại được bù đắp chỗ khác."
+  },
+  {
+    "text": "theo đóm ăn tàn",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Sống ăn bám, luồn cúi, dựa dẫm vào người khác để kiếm chút lợi lộc nhỏ nhoi."
+  },
+  {
+    "text": "to đầu khó chui",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Có địa vị cao, tuổi tác lớn hoặc nặng nề thì khó xoay xở, làm những việc nhỏ nhặt."
+  },
+  {
+    "text": "ăn vặt quen mồm",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Cái gì làm nhiều sẽ thành thói quen xấu khó bỏ, nhất là thói tham ăn vặt hoặc lợi nhỏ."
+  },
+  {
+    "text": "đục nước béo cò",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lợi dụng tình hình rối ren, hỗn loạn để trục lợi cho bản thân."
+  },
+  {
+    "text": "bụng làm da chịu",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Tự mình gây ra lỗi lầm thì phải tự mình gánh chịu hậu quả."
+  },
+  {
+    "text": "chín quá hóa nẫu",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Cái gì quá mức, quá đà hoặc chần chừ quá lâu cũng trở nên hư hỏng, phản tác dụng."
+  },
+  {
+    "text": "còn nước còn tát",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Còn một chút hy vọng hay cơ hội nào thì vẫn cố gắng đến cùng."
+  },
+  {
+    "text": "có mình thì giữ.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Bản thân mỗi người phải tự biết giữ gìn tài sản, danh dự và sự an toàn của chính mình."
+  },
+  {
+    "text": "môi hở răng lạnh",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Những người gắn bó mật thiết với nhau, một bên gặp nạn thì bên kia cũng bị ảnh hưởng."
+  },
+  {
+    "text": "một mất mười ngờ",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Khi bị mất mát tài sản, người ta thường sinh tâm lý nghi ngờ rất nhiều người xung quanh."
+  },
+  {
+    "text": "thân lừa ưa nặng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chê trách kẻ không biết hưởng điều nhẹ nhàng, phải bị ép buộc, quát mắng nặng lời mới chịu làm."
+  },
+  {
+    "text": "trèo cao ngã đau",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Tham vọng quá sức hoặc ở vị trí càng cao thì khi thất bại hậu quả càng nặng nề."
+  },
+  {
+    "text": "tế sớm khỏi ruồi",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Làm việc gì sớm sủa, dứt điểm trước khi có kẻ khác kéo đến quấy rối hoặc tranh phần."
+  },
+  {
+    "text": "ôm rơm nặng bụng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Ôm đồm quá nhiều việc không thuộc trách nhiệm của mình rồi tự chuốc lấy rắc rối, mệt mỏi."
+  },
+  {
+    "text": "ăn cháo đái bát.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Phê phán kẻ vô ơn, bội bạc, nhận ơn giúp đỡ của người khác xong lại quay ra nói xấu, làm hại họ."
+  },
+  {
+    "text": "ở hiền gặp lành.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Sống lương thiện, đối xử tốt với mọi người thì sẽ gặp được nhiều điều tốt đẹp, may mắn."
+  },
+  {
+    "text": "cháy thành vạ lây",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Bị liên lụy, chịu tai họa oan uổng do rắc rối của người khác gây ra."
+  },
+  {
+    "text": "chọn mặt gửi vàng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lựa chọn người đáng tin cậy để giao phó tài sản hoặc công việc quan trọng."
+  },
+  {
+    "text": "cả giận mất khôn.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Khi quá nóng giận, con người dễ mất bình tĩnh và hành động thiếu suy nghĩ, sai lầm."
+  },
+  {
+    "text": "hiền quá hóa ngu.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Hiền lành, nhẫn nhịn quá mức đến độ không biết tự bảo vệ mình thì dễ bị kẻ khác bắt nạt."
+  },
+  {
+    "text": "há miệng mắc quai",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Rơi vào thế khó xử, không dám lên tiếng phản bác hay thanh minh vì lỡ mắc điểm yếu."
+  },
+  {
+    "text": "lưỡi sắc hơn gươm",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lời nói ác ý, cay nghiệt có sức sát thương và làm tổn thương lòng người còn hơn cả vũ khí."
+  },
+  {
+    "text": "mềm nắn rắn buông",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Thái độ khôn khéo (hoặc hèn nhát): gặp kẻ yếu thì bắt nạt, gặp kẻ mạnh thì nhượng bộ, né tránh."
+  },
+  {
+    "text": "năng nhặt chặt bị",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chăm chỉ tích cóp từng chút một thì lâu ngày cũng trở nên đầy đủ, giàu có."
+  },
+  {
+    "text": "rút dây động rừng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chỉ làm một việc nhỏ nhưng lại gây ảnh hưởng, kinh động đến cả một hệ thống hoặc tập thể lớn."
+  },
+  {
+    "text": "trước lạ sau quen",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Mới gặp ban đầu còn xa lạ, tiếp xúc nhiều dần rồi sẽ trở nên thân thiết."
+  },
+  {
+    "text": "trọc đầu càng mát",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lạc quan chấp nhận hoàn cảnh thiếu thốn hoặc mất mát để lòng thanh thản hơn."
+  },
+  {
+    "text": "đo bò làm chuồng.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Làm việc có tính toán, biết lượng sức mình và chuẩn bị phù hợp với thực tế."
+  },
+  {
+    "text": "đầu xuôi đuôi lọt",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Sự khởi đầu thuận lợi, suôn sẻ thì cả quá trình về sau cũng sẽ dễ dàng thành công."
+  },
+  {
+    "text": "có trăng, phụ đèn.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Khi có cái mới tốt hơn thì vội quên lãng, ruồng bỏ cái cũ đã từng giúp đỡ mình."
+  },
+  {
+    "text": "lọt sàng xuống nia",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lợi lộc, của cải dù chuyển từ tay người này sang người khác nhưng vẫn quanh quẩn trong cùng một nhà, một nhóm."
+  },
+  {
+    "text": "ngựa quen đường cũ",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chỉ người vẫn giữ nguyên thói quen, tật xấu cũ dù đã được nhắc nhở hoặc sửa đổi."
+  },
+  {
+    "text": "thắm lắm phai nhiều",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chuyện gì hoặc tình cảm gì quá nồng nhiệt, thái quá lúc đầu thì về sau dễ nhanh phai nhạt."
+  },
+  {
+    "text": "tích tiểu thành đại",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Góp nhặt nhiều điều nhỏ bé lại sẽ tạo thành thành quả to lớn."
+  },
+  {
+    "text": "vua thua thằng liều",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Ngay cả người có quyền thế, mạnh mẽ nhất cũng phải dè chừng kẻ liều lĩnh, không sợ chết."
+  },
+  {
+    "text": "văn mình, vợ người.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Thói thường của con người hay tự đắc, khen tác phẩm, ý kiến của mình nhưng lại hay thích, khen vợ người khác."
+  },
+  {
+    "text": "uống nước nhớ nguồn.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Khi hưởng thành quả phải biết ơn những người đã tạo ra nó."
+  },
+  {
+    "text": "yếu chân chạy trước.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Biết mình yếu thế, sức kém thì nên chủ động đi trước hoặc chuẩn bị sớm để không bị thua thiệt."
+  },
+  {
+    "text": "sướng lắm, khổ nhiều.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Hưởng thụ quá đà, sống buông thả thì về sau dễ gặp cảnh khổ cực, hối hận."
+  },
+  {
+    "text": "vụng chèo khéo chống.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Làm việc vụng về, mắc lỗi nhưng lại khéo léo bao biện, che đậy khuyết điểm."
+  },
+  {
+    "text": "kẻ cắp gặp bà già",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Kẻ ranh mãnh, gian xảo gặp đúng đối thủ cao tay hơn, không dễ lừa được."
+  },
+  {
+    "text": "ăn mày đòi xôi gấc",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Phê phán kẻ địa vị thấp kém, đang đi nhờ vả nhưng lại đòi hỏi những thứ cao sang, quá đáng."
+  },
+  {
+    "text": "ếch no khó nhử mồi",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Người đang đầy đủ, thỏa mãn thì khó dùng lợi ích nhỏ để dụ dỗ, lôi kéo được."
+  },
+  {
+    "text": "lụt thì lụt cả làng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Tai họa hay khó khăn chung ập đến thì ai cũng phải chịu ảnh hưởng như nhau, không ai tránh khỏi."
+  },
+  {
+    "text": "mất cả chì lẫn chài",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Thua lỗ nặng nề, không đạt được mục đích mà còn mất luôn cả vốn liếng ban đầu."
+  },
+  {
+    "text": "thóc đâu bồ câu đấy",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Ở đâu có lợi lộc, quyền lợi thì người ta sẽ kéo đến đó."
+  },
+  {
+    "text": "trăm dâu đổ đầu tằm",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Mọi trách nhiệm, lỗi lầm hay khó khăn đều bị dồn hết lên đầu một người gánh chịu."
+  },
+  {
+    "text": "vạn sự khởi đầu nan",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Mọi việc mới bắt đầu đều gặp nhiều khó khăn, bỡ ngỡ."
+  },
+  {
+    "text": "xấu đều hơn tốt lõi",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Sự đồng đều, hài hòa dù ở mức bình thường vẫn tốt hơn việc chỉ nổi bật một phần còn lại kém cỏi."
+  },
+  {
+    "text": "đánh chó ngó chủ nhà",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Làm việc gì đụng chạm đến người dưới quyền cũng phải biết nể mặt, e dè người đứng sau họ."
+  },
+  {
+    "text": "đã khó, chó cắn thêm",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Đang lúc nghèo khổ, khốn đốn lại gặp thêm tai họa, xui xẻo chồng chất."
+  },
+  {
+    "text": "bạc đầu chưa hết dại.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chê trách người đã lớn tuổi, từng trải nhưng vẫn hành xử dại dột, thiếu suy nghĩ."
+  },
+  {
+    "text": "cháy nhà ra mặt chuột",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chỉ khi xảy ra biến cố, chuyện rắc rối thì bản chất xấu xa, gian dối mới lộ ra rõ ràng."
+  },
+  {
+    "text": "cơm vào miệng còn rơi",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Dù thành công, lợi ích đã nắm gần như chắc chắn trong tay nhưng vẫn có thể tuột mất."
+  },
+  {
+    "text": "mèo nhỏ bắt chuột con",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Sức lực đến đâu thì làm việc vừa với khả năng đến đó, không nên quá sức."
+  },
+  {
+    "text": "phụ vợ, không gặp vợ.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Người sống bạc tình, phụ rẫy người thân thì cuối cùng sẽ không giữ được hạnh phúc."
+  },
+  {
+    "text": "tốt danh hơn lành áo.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Giữ gìn tiếng thơm, danh dự quan trọng hơn nhiều so với vẻ bề ngoài hay vật chất."
+  },
+  {
+    "text": "đâm lao phải theo lao",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Đã lỡ bắt đầu làm một việc gì thì đành phải tiếp tục làm cho đến cùng, không thể dừng lại."
+  },
+  {
+    "text": "được thể dễ nói khoác",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Khi gặp thuận lợi hoặc được khen ngợi thì dễ sinh tâm lý tự cao, khoe khoang quá lời."
+  },
+  {
+    "text": "già còn chơi trống bỏi",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chê cười người lớn tuổi nhưng vẫn ham vui, tính tình còn trẻ con, lăng nhăng."
+  },
+  {
+    "text": "hoài thóc nuôi cò rừng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Bỏ công sức, tiền bạc ra chăm lo cho kẻ vô ơn, không mang lại lợi ích hay gắn bó gì."
+  },
+  {
+    "text": "mồm miệng đỡ chân tay.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Người ăn nói khéo léo, giỏi giao tiếp sẽ được lợi, đỡ phải làm việc nặng nhọc."
+  },
+  {
+    "text": "ngu si hưởng thái bình",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Người ít suy nghĩ, không màng thế sự lại sống yên ổn, ít phải lo âu bon chen."
+  },
+  {
+    "text": "nói ngọt lọt đến xương",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Lời nói nhẹ nhàng, khéo léo rất dễ đi vào lòng người và thuyết phục được người khác."
+  },
+  {
+    "text": "thánh cũng có khi nhầm",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Ngay cả người tài giỏi, thông thái nhất cũng có lúc mắc sai sót, không ai hoàn hảo cả."
+  },
+  {
+    "text": "trời không đóng cửa ai",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Cuộc đời luôn mở ra cơ hội và lối thoát cho những ai biết cố gắng, không tuyệt vọng."
+  },
+  {
+    "text": "vụng múa chê đất lệch.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chê trách người làm việc kém cỏi nhưng không chịu nhận lỗi mà cứ đổ thừa cho hoàn cảnh."
+  },
+  {
+    "text": "đẹp nết hơn đẹp người.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Phẩm chất, tính cách tốt đẹp bên trong đáng quý hơn nhiều so với nhan sắc bên ngoài."
+  },
+  {
+    "text": "cha chung không ai khóc.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Của chung, việc chung thường bị mọi người đùn đẩy, thiếu trách nhiệm, không ai hết lòng chăm lo."
+  },
+  {
+    "text": "tránh voi chẳng xấu mặt.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Nhượng bộ, tránh đối đầu với kẻ mạnh hơn hoặc hung hãn không phải là hèn nhát mà là khôn ngoan."
+  },
+  {
+    "text": "chạy trời không khỏi nắng",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Không thể trốn tránh được số phận, quy luật tất yếu hoặc hậu quả việc mình đã làm."
+  },
+  {
+    "text": "người lười đất không lười.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Đất đai luôn sinh sôi nếu biết chăm sóc; chỉ có con người lười biếng mới chịu cảnh đói nghèo."
+  },
+  {
+    "text": "có bột mới gột nên hồ",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Phải có điều kiện, nguồn lực, cơ sở vật chất thì mới có thể làm nên việc lớn được."
+  },
+  {
+    "text": "sai một li đi một dặm",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Chỉ một sai sót rất nhỏ ban đầu cũng có thể dẫn đến hậu quả sai lệch nghiêm trọng về sau."
+  },
+  {
+    "text": "yêu con chị vị con em",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Vì tình cảm, mối quan hệ thân thiết với người này mà đối xử tốt, nể nang cả người thân của họ."
+  },
+  {
+    "text": "một đêm nằm một năm ở.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Dù chỉ gắn bó, ở cạnh nhau một thời gian ngắn cũng đã nảy sinh tình nghĩa sâu nặng."
+  },
+  {
+    "text": "xay lúa thì thôi ẵm em",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Làm việc gì cần tập trung dứt điểm việc đó, không nên ôm đồm hai việc khó cùng lúc."
+  },
+  {
+    "text": "ăn cây nào rào cây ấy.",
+    "level": "basic",
+    "freq": 500,
+    "meaning": "Sống ở đâu, làm việc cho ai thì phải có trách nhiệm bảo vệ, giữ gìn quyền lợi cho nơi đó."
+  },
+  {
+    "text": "ai biết ngứa đâu mà gãi",
     "level": "intermediate",
-    "freq": 2000,
-    "meaning": "Kiên trì rèn luyện sẽ đạt được thành công."
+    "freq": 500,
+    "meaning": "Người ngoài không thể tự hiểu hết nỗi lòng, mong muốn của bạn nếu bạn không nói rõ ra."
   },
   {
-    "text": "đi một ngày đàng học một sàng khôn",
+    "text": "ai dám đánh đu với tinh",
     "level": "intermediate",
-    "freq": 1520,
-    "meaning": "Đi nhiều, tiếp xúc nhiều sẽ học hỏi được nhiều điều."
+    "freq": 500,
+    "meaning": "Không ai dại dột đi đối đầu, đùa giỡn với kẻ gian ác, quỷ quyệt hay nguy hiểm."
   },
   {
-    "text": "gần mực thì đen gần đèn thì rạng",
+    "text": "ai ưa dưa khú, bầu già.",
     "level": "intermediate",
-    "freq": 1440,
-    "meaning": "Môi trường sống ảnh hưởng lớn đến tính cách con người."
+    "freq": 500,
+    "meaning": "Không ai thích những thứ đã cũ kỹ, quá hạn hoặc kém chất lượng."
   },
   {
-    "text": "đường đi khó không khó vì ngăn sông cách núi",
+    "text": "chó ghẻ có mỡ đằng đuôi",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Châm biếm những người dù bề ngoài kém cỏi, nghèo khổ nhưng vẫn có một chút ưu điểm hoặc tài sản ngầm."
+  },
+  {
+    "text": "ghét nhau đào đất đổ đi",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khi đã căm ghét nhau sâu sắc thì làm mọi cách để dứt bỏ, không muốn dính dáng gì đến nhau nữa."
+  },
+  {
+    "text": "đã tu thời tu cho trót.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Đã quyết tâm làm việc tốt hay theo đuổi mục tiêu nào thì phải kiên trì làm đến nơi đến chốn."
+  },
+  {
+    "text": "cơm không ăn, gạo còn đó",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Của cải hay cơ hội nếu chưa dùng đến thì vẫn còn đó, không mất đi đâu mà vội."
+  },
+  {
+    "text": "kiến tha lâu cũng đầy tổ",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Kiên trì tích lũy từng chút một theo thời gian thì ắt sẽ đạt được thành quả lớn."
+  },
+  {
+    "text": "lành làm gáo, vỡ làm môi",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Biết tận dụng mọi thứ tùy theo hoàn cảnh, dù ở trạng thái nào cũng vẫn có ích."
+  },
+  {
+    "text": "máu trâu cũng như máu bò",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Bản chất giống nhau thì dù khác hình thức hay tên gọi vẫn có thể thay thế cho nhau."
+  },
+  {
+    "text": "mâm cao đánh ngã bát đầy",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Cái nhỏ bé, đơn giản dễ bị lấn át, lép vế trước cái lớn lao, sang trọng hơn."
+  },
+  {
+    "text": "nói thì dễ, làm thì khó.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Bàn luận hay hứa hẹn thì rất dễ dàng nhưng khi bắt tay vào thực hiện lại gặp nhiều trở ngại."
+  },
+  {
+    "text": "sóng cả chớ ngã tay chèo",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khuyên con người khi gặp khó khăn, thử thách lớn phải giữ vững ý chí, không được nản lòng."
+  },
+  {
+    "text": "tránh vỏ dưa, gặp vỏ dừa",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Cố né tránh một rắc rối hay điều xấu này lại rơi vào một rắc rối khác còn tệ hơn."
+  },
+  {
+    "text": "ăn quả nhớ kẻ trồng cây.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khi hưởng thành quả phải luôn ghi nhớ công ơn của người đã tạo ra nó."
+  },
+  {
+    "text": "ba thưng cũng vào một đấu",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Dù đi đường vòng hay làm bằng nhiều cách khác nhau thì kết quả cuối cùng vẫn quy về một mối."
+  },
+  {
+    "text": "bói rẻ còn hơn ngồi không",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Làm việc có thu nhập ít vẫn tốt hơn là ở không, không có việc gì để làm."
+  },
+  {
+    "text": "chó gầy hổ mặt người nuôi",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Người dưới quyền hay con cái yếu kém, thiếu thốn sẽ làm mất thể diện của người quản lý, cha mẹ."
+  },
+  {
+    "text": "cách sông nên phải lụy đò",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Trong hoàn cảnh khó khăn, có việc cần nhờ đến người khác thì đành phải hạ mình, nể nang họ."
+  },
+  {
+    "text": "gần chùa gọi bụt bằng anh",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Ở gần người quyền thế hoặc tiếp xúc quá quen thuộc nên sinh ra thái độ suồng sã, thiếu tôn trọng."
+  },
+  {
+    "text": "khôn ba năm, dại một giờ.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Sống khôn ngoan, giữ gìn danh dự rất lâu nhưng chỉ một phút bồng bột sai lầm có thể hủy hoại tất cả."
+  },
+  {
+    "text": "mất bò mới lo làm chuồng.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chê trách sự chủ quan, để đến khi sự việc hư hỏng, mất mát xảy ra rồi mới vội vàng khắc phục."
+  },
+  {
+    "text": "rộng làm kép, hẹp làm đơn",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Biết linh hoạt ứng biến, điều chỉnh cách làm sao cho phù hợp với điều kiện thực tế."
+  },
+  {
+    "text": "suy bụng ta ra bụng người",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Lấy suy nghĩ, cảm nhận và hoàn cảnh của bản thân để hiểu và thông cảm (hoặc phán xét) người khác."
+  },
+  {
+    "text": "ăn trứng thì đừng ăn con.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khuyên con người biết tiết chế, chừa đường sống và không nên tận diệt nguồn lợi của mình."
+  },
+  {
+    "text": "đứng núi này trông núi nọ",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thói tham lam, không bao giờ bằng lòng với hiện tại mà luôn ao ước, so sánh với những thứ khác."
+  },
+  {
+    "text": "bé chẳng vin, cả gãy cành.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Cần dạy dỗ, uốn nắn con cái từ lúc còn nhỏ; để lớn mới dạy thì khó sửa và dễ hư hỏng."
+  },
+  {
+    "text": "con gà tức nhau tiếng gáy.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chỉ thói ganh đua, đố kỵ, không chịu thua kém nhau ở những chuyện nhỏ nhặt."
+  },
+  {
+    "text": "cái nết đánh chết cái đẹp.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Đức hạnh, tính cách tốt đẹp quan trọng và có giá trị hơn nhiều so với vẻ đẹp ngoại hình."
+  },
+  {
+    "text": "gió chiều nào che chiều ấy",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chỉ người sống cơ hội, không có lập trường, luôn ngả theo bên nào có lợi cho mình."
+  },
+  {
+    "text": "hay thì khen, hèn thì chê.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thái độ công tâm, đánh giá đúng bản chất sự việc: tốt thì ca ngợi, xấu thì phê bình."
+  },
+  {
+    "text": "không thầy đố mày làm nên.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Đề cao vai trò quan trọng của người thầy; không có sự chỉ dạy thì khó đạt được thành công."
+  },
+  {
+    "text": "lòng vả cũng như lòng sung",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Tâm tư, bản chất hay hoàn cảnh của hai bên đều giống hệt nhau, không khác gì mấy."
+  },
+  {
+    "text": "mưu cao chẳng bằng chí dày",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Trí thông minh, mưu mẹo dù giỏi đến đâu cũng không bằng sự kiên trì, bền chí theo đuổi mục tiêu."
+  },
+  {
+    "text": "thẳng mực tàu đau lòng gỗ.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Sự thẳng thắn, công minh đôi khi làm mất lòng hoặc gây khó chịu cho người có khuyết điểm."
+  },
+  {
+    "text": "trót đa mang phải đeo bòng",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Đã lỡ vướng vào chuyện gì hay tình cảm nào rồi thì đành phải chấp nhận gánh vác hậu quả, trách nhiệm."
+  },
+  {
+    "text": "văn hay chẳng lo dài dòng.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Nội dung thực sự sâu sắc, giá trị thì dù trình bày dài vẫn cuốn hút và đáng đọc."
+  },
+  {
+    "text": "yêu cho vọt, ghét cho chơi",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thương yêu thật lòng thì nghiêm khắc dạy dỗ, răn đe; ghét bỏ thì mặc kệ, buông thả cho hư hỏng."
+  },
+  {
+    "text": "yêu nên tốt, ghét nên xấu.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Tình cảm chi phối đánh giá: đã thích ai thì nhìn đâu cũng thấy ưu điểm, đã ghét thì thấy toàn khuyết điểm."
+  },
+  {
+    "text": "đánh rắn phải đánh dập đầu",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Giải quyết vấn đề hoặc kẻ thù phải triệt để từ gốc rễ để không để lại hậu họa về sau."
+  },
+  {
+    "text": "được mùa thầy chùa no bụng",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khi người dân làm ăn phát đạt, dư dả thì những người hưởng lộc từ sự cúng dường, đóng góp cũng được lợi."
+  },
+  {
+    "text": "chưa khỏi rên đã quên thầy.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Phê phán kẻ vô ơn, vừa mới thoát khỏi khó khăn đã vội quên công lao của người giúp đỡ mình."
+  },
+  {
+    "text": "cây ngay chẳng sợ chết đứng",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Người sống ngay thẳng, trong sạch thì không sợ bị vu oan, gièm pha hay hãm hại."
+  },
+  {
+    "text": "có tích mới dịch nên tuồng.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chuyện gì cũng phải có nguyên nhân, căn cứ rõ ràng từ trước thì mới xảy ra kết quả hay lời đồn."
+  },
+  {
+    "text": "giang sơn đâu, anh hùng đấy",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thời thế hay vùng đất nào thì sẽ sản sinh ra những nhân tài kiệt xuất phù hợp với nơi đó."
+  },
+  {
+    "text": "gạo đổ, hót chẳng đầy thưng",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thứ gì đã đổ vỡ, mất mát hoặc làm hỏng rồi thì dù có cố gắng thu vén lại cũng không còn vẹn nguyên như cũ."
+  },
+  {
+    "text": "hơi đâu mà giận người dưng.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Không việc gì phải bận tâm, tốn công tức giận trước lời nói hay hành động của người không liên quan đến mình."
+  },
+  {
+    "text": "học thày không tày học bạn.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Học hỏi từ bạn bè xung quanh đôi khi dễ tiếp thu, thực tế và mang lại hiệu quả không kém học từ thầy."
+  },
+  {
+    "text": "một đời kiện, chín đời thù.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chuyện kiện tụng, tranh chấp gây ra oán hận sâu sắc và kéo dài ảnh hưởng qua nhiều thế hệ."
+  },
+  {
+    "text": "sẩy chân còn hơn sẩy miệng.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Lỡ lời nói sai còn gây ra hậu quả nghiêm trọng và khó khắc phục hơn cả việc bị vấp ngã."
+  },
+  {
+    "text": "yêu nhau lắm, cắn nhau đau.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Càng yêu thương, gắn bó sâu đậm thì khi mâu thuẫn, giận hờn lại càng dễ làm tổn thương nhau nặng nề."
+  },
+  {
+    "text": "chết trong còn hơn sống đục.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thà hy sinh mà giữ được thanh danh, phẩm giá trong sạch còn hơn sống nhục nhã, ô uế."
+  },
+  {
+    "text": "nằm giữa không mất phần chân",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Người ở vị thế trung lập, cân bằng hoặc khéo léo giữ chỗ đứng thì ít bị thua thiệt."
+  },
+  {
+    "text": "nọc người bằng mười nọc rắn.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Sự độc ác, hiểm độc trong lòng người còn đáng sợ và nguy hiểm hơn cả nọc độc của loài rắn."
+  },
+  {
+    "text": "đói cho sạch, rách cho thơm.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Dù sống trong cảnh nghèo khó, thiếu thốn vẫn phải luôn giữ gìn phẩm giá, lòng tự trọng và sự liêm khiết."
+  },
+  {
+    "text": "bỏ thì thương, vương thì tội.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Tình thế tiến thoái lưỡng nan, khó xử: từ bỏ thì không nỡ mà tiếp tục gắn bó thì lại khổ sở, vướng bận."
+  },
+  {
+    "text": "mạnh dùng sức, yếu dùng chước",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Người có sức mạnh thì dùng thế lực để giải quyết, người yếu thế hơn thì cần dùng mưu trí, sự khôn khéo."
+  },
+  {
+    "text": "tham thì thâm, nhầm thì thiệt",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Tham lam quá mức sẽ chuốc lấy tai hại; hành động nhầm lẫn, thiếu suy nghĩ sẽ tự chịu thiệt thòi."
+  },
+  {
+    "text": "thằng dại làm hại thằng khôn.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Kẻ thiếu hiểu biết, hành xử liều lĩnh đôi khi lại gây ra rắc rối và làm liên lụy đến cả người thông minh."
+  },
+  {
+    "text": "điếc hay ngóng, ngọng hay nói",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Châm biếm những người có khiếm khuyết hay hạn chế ở mặt nào lại hay thích thể hiện, can dự vào đúng mặt đó."
+  },
+  {
+    "text": "khi nên, trời cũng chiều người",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khi đã gặp thời vận tốt, mọi việc đều trở nên thuận lợi như có sự sắp đặt, giúp đỡ."
+  },
+  {
+    "text": "mất lòng trước, được lòng sau.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thà thẳng thắn, rõ ràng ngay từ đầu dù có chút khó nghe còn hơn để xảy ra mâu thuẫn, sứt mẻ về sau."
+  },
+  {
+    "text": "đường mòn, ân nghĩa không mòn.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Cảnh vật, thời gian có thể đổi thay nhưng tình cảm, ân nghĩa sâu nặng giữa người với người vẫn luôn bền vững."
+  },
+  {
+    "text": "thắng không kiêu, bại không nản",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khi thành công không được tự phụ, kiêu ngạo; khi thất bại không được nản chí, bỏ cuộc."
+  },
+  {
+    "text": "người vụng đan thúng giữa đường.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chê trách người làm việc kém cỏi nhưng lại hay phô trương, làm trước đám đông để rồi chuốc lấy sự chê cười."
+  },
+  {
+    "text": "thương người như thể thương thân",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khuyên con người biết yêu thương, cảm thông và giúp đỡ người khác như chính bản thân mình."
+  },
+  {
+    "text": "ở xứ mù anh chột làm vua",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Trong một tập thể toàn người kém cỏi, người chỉ có chút tài năng hơn bình thường cũng dễ trở thành người nổi bật nhất."
+  },
+  {
+    "text": "con có khóc mẹ mới cho bú",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Có mong muốn, nhu cầu hay khó khăn thì phải chủ động lên tiếng đề nghị thì người khác mới biết để giúp đỡ."
+  },
+  {
+    "text": "đi đêm lắm có ngày gặp ma",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Làm việc mờ ám, xấu xa nhiều lần thì sớm muộn cũng sẽ bị phát hiện hoặc gặp tai họa."
+  },
+  {
+    "text": "bói ra ma, quét nhà ra rác",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chuyện gì càng cố soi mói, bới móc hoặc kiểm tra kỹ thì càng dễ phát hiện ra nhiều sai sót, rắc rối."
+  },
+  {
+    "text": "chửa học bò đã lo học chạy",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chê trách người nóng vội, chưa nắm vững kiến thức hay bước cơ bản đã muốn làm việc lớn, vượt khả năng."
+  },
+  {
+    "text": "ai uốn câu cho vừa miệng cá",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Không thể làm hài lòng tất cả mọi người với đủ mọi yêu cầu, sở thích khác nhau."
+  },
+  {
+    "text": "chợ chưa họp, kẻ cắp đã đến",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Phê phán những kẻ gian manh, cơ hội, luôn nhanh chân có mặt để trục lợi ngay cả khi mọi việc chưa bắt đầu."
+  },
+  {
+    "text": "cờ đến tay ai người ấy phất",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Cơ hội, thời cơ đến với ai thì người đó phải biết nhanh chóng nắm bắt và tận dụng."
+  },
+  {
+    "text": "chê của nào trời trao của ấy",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Cái gì càng tỏ ra chê bai, không thích thì đôi khi lại càng dễ gặp phải trong cuộc đời."
+  },
+  {
+    "text": "dốt đặc còn hơn hay chữ lỏng",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Không biết gì còn dễ dạy bảo hơn là người chỉ biết lơ mơ, nửa vời nhưng lại tự cho mình là giỏi."
+  },
+  {
+    "text": "trâu đồng nào ăn cỏ đồng ấy.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Mỗi người thuộc về môi trường, hoàn cảnh hoặc địa vị nào thì nên sống và an phận phù hợp với nơi đó."
+  },
+  {
+    "text": "vỏ quýt dày có móng tay nhọn",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Kẻ gian ngoan, xảo quyệt hay thế lực mạnh mẽ đến đâu cũng sẽ có người tài giỏi, cao tay hơn trị được."
+  },
+  {
+    "text": "kiếm củi ba năm thiêu một giờ",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thành quả, công sức tích góp bấy lâu nay có thể bị hủy hoại hoàn toàn chỉ vì một phút nóng giận hay sai lầm."
+  },
+  {
+    "text": "làm khi lành, để dành khi đau",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Lúc khỏe mạnh, thuận lợi nên chăm chỉ làm việc và tiết kiệm để phòng khi ốm đau, hoạn nạn."
+  },
+  {
+    "text": "châu chấu thấy đỏ lửa thì vào.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chê trách sự thiếu hiểu biết, mù quáng lao vào chỗ nguy hiểm vì bị vẻ bề ngoài hào nhoáng thu hút."
+  },
+  {
+    "text": "lắm sãi không ai đóng cửa chùa",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Một việc mà quá nhiều người cùng quản lý nhưng không rõ trách nhiệm thì sẽ đùn đẩy nhau, chẳng ai chịu làm."
+  },
+  {
+    "text": "một câu nhịn là chín câu lành.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Biết nhẫn nhịn, kiềm chế lời nói trong lúc nóng giận sẽ tránh được nhiều mâu thuẫn và giữ được hòa khí."
+  },
+  {
+    "text": "chẳng có dại nào giống dại nào.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Mỗi sai lầm hay sự dại dột đều xảy ra theo một hoàn cảnh và kiểu khác nhau, rất khó lường trước."
+  },
+  {
+    "text": "có xương sông, tình phụ lá lốt.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Phê phán thói đời bạc bẽo, khi có người mới hoặc thứ mới hơn thì vội quên lãng, phụ bạc người cũ."
+  },
+  {
+    "text": "dốt đến đâu, học lâu cũng biết.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chỉ cần kiên trì, chịu khó học hỏi mỗi ngày thì dù xuất phát điểm kém đến đâu cũng sẽ tiến bộ và thành thạo."
+  },
+  {
+    "text": "xanh không thủng cá đi đằng nào",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Chuyện đã nằm gọn trong tầm kiểm soát, khó có thể thoát ra được hay mất đi đâu được."
+  },
+  {
+    "text": "được lòng ta, xót xa lòng người",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Có những việc làm theo ý mình hoặc mang lại lợi ích cho mình nhưng lại gây tổn thương, thiệt thòi cho người khác."
+  },
+  {
+    "text": "bắn súng không nên, phải đền đạn",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Đã nhận làm việc gì mà không hoàn thành hoặc làm hỏng thì phải tự chịu trách nhiệm bồi thường, khắc phục."
+  },
+  {
+    "text": "lắm người yêu hơn nhiều kẻ ghét.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Sống chan hòa, được nhiều người yêu mến luôn tốt hơn là gây thù chuốc oán với nhiều người."
+  },
+  {
+    "text": "người làm sao, chiêm bao làm vậy",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Suy nghĩ, tâm trạng hay bản chất ngoài đời của một người thường phản ánh trực tiếp vào giấc mơ của họ."
+  },
+  {
+    "text": "trâu bò húc nhau, ruồi muỗi chết",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Khi những kẻ lớn mạnh tranh chấp, xung đột nhau thì những người nhỏ bé, vô can đứng gần lại là người chịu vạ lây."
+  },
+  {
+    "text": "hoài tiền mua pháo, mượn người đốt.",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Mình bỏ công sức, tiền bạc ra chuẩn bị nhưng lại để người khác hưởng hết niềm vui, lợi ích hay công trạng."
+  },
+  {
+    "text": "thuốc chữa bệnh, chẳng chữa được mệnh",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Thuốc men chỉ có thể chữa trị bệnh tật chứ không thể thay đổi được số mệnh hay quy luật sinh tử của con người."
+  },
+  {
+    "text": "lưỡi không xương, nhiều đường lắt léo.",
     "level": "advanced",
-    "freq": 1040,
-    "meaning": "Khó khăn lớn nhất nằm ở lòng người ngại khó."
+    "freq": 500,
+    "meaning": "Lời nói của con người rất khéo léo, biến hóa khôn lường, dễ dàng xoay chuyển để lừa dối hoặc bao biện."
   },
   {
-    "text": "thuận vợ thuận chồng tát biển đông cũng cạn",
+    "text": "ai giàu ba họ, ai khó ba đời",
     "level": "advanced",
-    "freq": 640,
-    "meaning": "Đồng lòng thì việc khó đến đâu cũng làm được."
+    "freq": 500,
+    "meaning": "Cuộc đời luôn biến đổi không ngừng, không ai giàu sang mãi mãi và cũng không ai nghèo khổ mãi mãi."
   },
   {
-    "text": "bầu ơi thương lấy bí cùng",
-    "level": "intermediate",
-    "freq": 1800,
-    "meaning": "Dù khác nhau nhưng vẫn cần yêu thương, đùm bọc lẫn nhau."
+    "text": "ở bầu thì tròn, ở ống thì dài",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Con người dễ bị ảnh hưởng và thay đổi tính cách để thích nghi theo môi trường sống xung quanh."
+  },
+  {
+    "text": "có gan ăn cắp, có gan chịu đòn",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đã dám làm điều sai trái hoặc liều lĩnh thì phải có dũng khí đối mặt và gánh chịu hậu quả."
+  },
+  {
+    "text": "cơm đâu no chó, thóc đâu no gà",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Than thở về cảnh thiếu thốn, không đủ nguồn lực để đáp ứng hay nuôi dưỡng hết mọi nhu cầu."
+  },
+  {
+    "text": "học ăn học nói, học gói học mở",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Con người phải rèn luyện kỹ lưỡng từ cách ăn uống, giao tiếp cho đến từng cử chỉ, kỹ năng ứng xử hằng ngày."
+  },
+  {
+    "text": "thả con săn sắt, bắt con cá rô",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chấp nhận bỏ ra một cái lợi nhỏ trước mắt để đổi lấy một cái lợi lớn hơn về sau."
+  },
+  {
+    "text": "hòn đất ném đi, hòn chì ném lại",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đối xử với nhau có qua có lại, đáp trả tương xứng với thái độ và hành động của đối phương."
+  },
+  {
+    "text": "khéo ăn thì no, khéo co thì ấm.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Biết tính toán, chi tiêu và thu vén hợp lý thì dù điều kiện có hạn vẫn sống đủ đầy, ổn định."
+  },
+  {
+    "text": "tốt đẹp phô ra, xấu xa đậy lại.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Thói thường hay khoe khoang ưu điểm, điều tốt đẹp và che giấu những khuyết điểm, mặt xấu của mình."
+  },
+  {
+    "text": "bốn chín chưa qua, năm ba đã tới",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chỉ tình cảnh xui xẻo, vận hạn nối tiếp nhau ập đến chưa kịp thoát cái cũ đã gặp cái mới."
+  },
+  {
+    "text": "chưa võ bọng cứt đã đòi bay bổng",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Châm biếm người còn non nớt, chưa đủ năng lực hay kinh nghiệm nhưng đã kiêu ngạo, đòi làm việc lớn."
+  },
+  {
+    "text": "có công mài sắt, có ngày nên kim",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Làm việc chăm chỉ, kiên trì thì sẽ đạt được thành công như mài sắt thành kim."
+  },
+  {
+    "text": "ăn cỗ đi trước, lội nước đi sau.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chê trách những người tham lam, ích kỷ, chỉ biết hưởng thụ mà không chịu giúp đỡ hay chia sẻ với người khác."
+  },
+  {
+    "text": "đời cha vo tròn, đời con bóp bẹp",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": " Chỉ sự bất công, trái ngược giữa các thế hệ: đời trước sống sung túc, đầy đủ nhưng đời sau lại phải chịu cảnh thiếu thốn, khó khăn."
+  },
+  {
+    "text": "cóc có gan cóc, kiến có gan kiến.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Mỗi người, dù nhỏ bé hay yếu thế đến đâu, cũng đều có lòng tự trọng, bản lĩnh và sự gan dạ riêng của mình."
+  },
+  {
+    "text": "giã gạo thì ốm, giã cốm thì khỏe.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Châm biếm người lười biếng, gặp việc nặng nhọc không có lợi cho mình thì thoái thác, còn việc ngon ăn, có lợi thì hăng hái làm."
+  },
+  {
+    "text": "khôn làm văn tế, dại làm văn bia.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khuyên răn đừng nên mạo hiểm, dại dột làm những việc quá sức hoặc sai trái dễ rước họa vào thân."
+  },
+  {
+    "text": "một đời làm hại, bại hoại ba đời.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Làm điều ác, gây hại cho người khác không chỉ hại bản thân mà còn để lại hậu quả xấu xa cho nhiều đời con cháu về sau."
+  },
+  {
+    "text": "trăm bó đuốc cũng vớ được con ếch",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Kiên trì tìm kiếm, thử nhiều lần thì cuối cùng cũng sẽ gặp may mắn hoặc đạt được kết quả mong muốn."
+  },
+  {
+    "text": "vét nồi ba mươi cũng đầy niêu nốt",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Cố gắng thu vén, tận dụng những gì còn sót lại cuối cùng vẫn có thể tích góp được một phần đáng kể."
+  },
+  {
+    "text": "xấu hay làm tốt, dốt hay nói chữ.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chê trách những người kém cỏi, thiếu hiểu biết nhưng lại hay khoe khoang, tỏ vẻ tài giỏi, uyên bác."
+  },
+  {
+    "text": "chó cậy gần nhà, gà cậy gần chuồng",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chỉ kẻ hống hách, cậy có thế lực hoặc ở nơi quen thuộc, có người chống lưng nên bắt nạt người khác."
+  },
+  {
+    "text": "có vay có trả, mới thỏa lòng nhau.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Trong cuộc sống phải sòng phẳng, có nhận sự giúp đỡ hay vay mượn thì phải biết đền đáp, trả lại để giữ chữ tín."
+  },
+  {
+    "text": "giết một con cò, cứu trăm con tép.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Loại bỏ một kẻ ác, kẻ bóc lột sẽ giúp cứu sống và mang lại bình yên cho rất nhiều người lương thiện."
+  },
+  {
+    "text": "một lời nói dối, sám hối bảy ngày.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Nói dối gây ra lỗi lầm lớn, khiến bản thân phải ân hận, day dứt và mất uy tín trong thời gian dài."
+  },
+  {
+    "text": "năm ngón tay có ngón dài ngón ngắn",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Ngay cả trong một gia đình hay một tập thể, mỗi người đều có tính cách, năng lực và hoàn cảnh khác nhau."
+  },
+  {
+    "text": "được chim bẻ ná, được cá quên nơm.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Phê phán kẻ bạc bẽo, vô ơn; khi đã đạt được mục đích rồi thì vội ruồng bỏ, quên ơn người hoặc công cụ đã giúp mình."
+  },
+  {
+    "text": "góp gió thành bão, góp cây nên rừng",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đoàn kết, tích góp nhiều sức lực hoặc đóng góp nhỏ bé lại sẽ tạo nên sức mạnh và thành quả to lớn."
+  },
+  {
+    "text": "miếng ngon nhớ lâu, lời đau nhớ đời",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Những ân tình sâu sắc cũng như những lời nói cay nghiệt, xúc phạm đều khiến người ta ghi nhớ rất lâu."
+  },
+  {
+    "text": "thân trâu trâu lo, thân bò bò liệu.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Mỗi người phải tự có ý thức lo liệu, chịu trách nhiệm cho cuộc sống và công việc của chính mình."
+  },
+  {
+    "text": "tiếng lành đồn xa, tiếng dữ đồn xa.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Cả việc tốt lẫn việc xấu đều rất dễ lan truyền rộng rãi trong dư luận, khó có thể che giấu."
+  },
+  {
+    "text": "ăn ngay nói thật, mọi tật mọi lành.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Sống trung thực, ngay thẳng thì tâm hồn luôn thanh thản, tránh được tai ương và gặp nhiều điều may mắn."
+  },
+  {
+    "text": "đánh bạc quen tay ngủ ngày quen mắt",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Những thói hư tật xấu như cờ bạc, lười biếng nếu lặp đi lặp lại sẽ dễ gây nghiện và rất khó từ bỏ."
+  },
+  {
+    "text": "một người thì kín, hai người thì hở.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Bí mật chỉ an toàn khi một mình biết; đã để người thứ hai biết thì rất dễ bị lộ ra ngoài."
+  },
+  {
+    "text": "thuốc đắng dã tật, sự thật mất lòng.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Lời nói thật tuy khó nghe, dễ gây phật ý nhưng lại có ích, giúp ta nhận ra khuyết điểm để sửa đổi tốt hơn."
+  },
+  {
+    "text": "tắt đèn nhà ngói cũng như nhà tranh.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Trong bóng tối hay khi bỏ qua vẻ bề ngoài giàu sang, mọi người hay mọi thứ đều bình đẳng, giống như nhau."
+  },
+  {
+    "text": "cháy nhà hàng xóm, bình chân như vại.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Phê phán thái độ thờ ơ, vô cảm trước hoạn nạn, khó khăn của người khác."
+  },
+  {
+    "text": "trâu chết để da, người chết để tiếng.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Con người khi qua đời không mang theo được vật chất mà chỉ để lại danh tiếng, tiếng thơm (hoặc tiếng xấu) cho đời."
+  },
+  {
+    "text": "đánh nhau chia gạo, chào nhau ăn cơm.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Nói về cách ứng xử lịch sự, nhường nhịn nhau trong giao tiếp và phân chia quyền lợi."
+  },
+  {
+    "text": "ba người đánh một, không chột cũng què",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Lấy số đông áp đảo, vây đánh một người đơn độc thì người đó chắc chắn khó tránh khỏi thua thiệt, tổn thương."
+  },
+  {
+    "text": "chanh chua chớ phụ, ngọt bòng chớ ham.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đừng vội chê bai những gì khó khăn, cay đắng và cũng đừng quá mê muội trước những lời ngọt ngào, dễ dãi."
+  },
+  {
+    "text": "ếch ngồi đáy giếng, coi trời bằng vung",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chê trách những người hiểu biết hạn hẹp, ít trải nghiệm nhưng lại kiêu ngạo, chủ quan và tự cao tự đại."
+  },
+  {
+    "text": "có tật giật mình, có tình kinh trong bụng.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Người làm việc sai trái hoặc có bí mật xấu thường luôn lo sợ, chột dạ khi nghe ai nhắc đến chuyện liên quan."
+  },
+  {
+    "text": "việc nhà thì nhác, việc chú bác thì siêng.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chê trách người lười biếng, bỏ bê công việc của gia đình nhưng lại tỏ ra nhiệt tình, hăng hái với việc bên ngoài."
+  },
+  {
+    "text": "làm quan ăn lộc vua, ở chùa ăn lộc phật.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Làm nghề gì, ở vị trí nào thì hưởng quyền lợi và chịu trách nhiệm tương ứng với vị trí đó."
+  },
+  {
+    "text": "buôn tàu bán b, không bằng ăn dè hà tiện.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Kiếm được nhiều tiền đến đâu cũng không bằng biết chi tiêu hợp lý, tiết kiệm đúng cách."
+  },
+  {
+    "text": "mẹ dạy thì con khéo, bố dạy thì con khôn.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Sự dạy dỗ toàn diện của cả cha lẫn mẹ giúp con cái vừa khéo léo, đảm đang lại vừa thông minh, hiểu biết."
+  },
+  {
+    "text": "yêu trẻ, trẻ đến nhà; yêu già, già để phúc.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Sống nhân hậu, biết yêu thương trẻ nhỏ và kính trọng người già thì gia đình sẽ luôn hòa thuận, gặp nhiều phước lành."
+  },
+  {
+    "text": "biết tội đâu mà tránh, biết phúc đâu mà tìm.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Thể hiện sự băn khoăn, khó lường trước họa phúc, may rủi trong cuộc đời."
+  },
+  {
+    "text": "được một bữa cơm người, mất mười bữa cơm nhà.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đừng ham lợi lộc nhỏ của người khác mà tốn kém, thiệt thòi gấp nhiều lần tài sản, công sức của chính mình."
+  },
+  {
+    "text": "chết sông chết suối, không ai chết đuối đọi đèn",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chỉ những tai họa lớn mới gây nguy hiểm nghiêm trọng, còn những việc nhỏ nhặt không đáng để quá lo sợ."
+  },
+  {
+    "text": "mười quan tiền công, không bằng một đồng tiền thưởng.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Sự ghi nhận, động viên và khích lệ tinh thần đôi khi có giá trị lớn hơn cả thù lao vật chất thông thường."
+  },
+  {
+    "text": "lá lành đùm lá rách ăn nhạt mới biết thương mèo.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khuyên con người biết tương thân tương ái, giúp đỡ lẫn nhau; từng trải qua khó khăn mới thấu hiểu nỗi khổ của người khác."
+  },
+  {
+    "text": "muốn tròn thì phải có khuôn, muốn vuông phải có thước",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Mọi việc muốn đạt kết quả tốt đẹp, ngay ngắn đều cần có quy tắc, chuẩn mực và khuôn phép rõ ràng."
+  },
+  {
+    "text": "đãi cứt sáo lấy hạt đa, đãi cứt gà lấy hạt tấm.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chỉ sự chi li, keo kiệt đến mức thái quá, cái gì cũng cố bòn rút, tận dụng triệt để."
+  },
+  {
+    "text": "ở tinh gặp ma, ở quỷ gặp quái, gian tà gặp nhau.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Người sống thế nào sẽ thu hút những người có bản chất giống vậy; kẻ xấu xa thường gặp và kết giao với kẻ xấu."
+  },
+  {
+    "text": "chẳng được con trắm con chép, cũng được mớ tép mớ tôm",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Không đạt được thành quả lớn lao thì vẫn cố gắng đạt được một chút lợi ích, kết quả nhỏ."
+  },
+  {
+    "text": "người có lúc vinh lúc nhục, nước có lúc đục lúc trong.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Cuộc đời luôn có thăng trầm, lúc thành công vinh quang, lúc khó khăn thất bại."
+  },
+  {
+    "text": "mật ngọt chết ruồi, những nơi cay đắng là nơi thật thà.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Những lời nịnh hót, ngon ngọt dễ chứa đựng cạm bẫy; còn những lời thẳng thắn, khó nghe thường xuất phát từ sự chân thành."
+  },
+  {
+    "text": "hùm giết người hùm ngủ, người giết người thức đủ năm canh.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Con người làm điều ác hại người sẽ luôn bị lương tâm cắn rứt, lo âu và không bao giờ có được giấc ngủ yên lành."
+  },
+  {
+    "text": "đi với phật mặc áo cà sa đi với ma mặc áo giấy",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khuyên con người biết linh hoạt ứng xử, thích nghi cho phù hợp với từng hoàn cảnh và đối tượng giao tiếp."
+  },
+  {
+    "text": "ốc chẳng mang nổi mình ốc ốc lại còn mang cọc cho rêu",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Châm biếm người bản thân mình còn chưa lo xong nhưng lại thích ôm đồm, lo chuyện bao đồng cho người khác."
+  },
+  {
+    "text": "con mẹ đẻ con con còn gà trống gà mái thì còn gà giò",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Quy luật tiếp nối, sinh sôi nảy nở qua các thế hệ; có gốc rễ thì sẽ còn mầm non phát triển."
+  },
+  {
+    "text": "yêu nhau xé lụa may quần ghét nhau kể nợ kể nần nhau ra",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khi yêu thương nhau thì hào phóng, hết lòng chăm lo; khi đã cạn tình ghét bỏ nhau thì tính toán từng chút một."
+  },
+  {
+    "text": "ai ơi chớ vội cười nhau cây nào mà chẳng có sâu chạm cành",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đừng vội chê cười khuyết điểm của người khác vì ai trên đời cũng có những thiếu sót, lầm lỗi riêng."
+  },
+  {
+    "text": "gần nhà giàu đau răng ăn cốm gần kẻ trộm ốm lưng chịu đòn",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Môi trường sống và người xung quanh ảnh hưởng trực tiếp đến ta: chơi với người tốt được nhờ, gần kẻ xấu dễ bị vạ lây."
+  },
+  {
+    "text": "khi giàu chẳng có đỡ ai đến khi hoạn nạn chẳng ai đỡ mình",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Lúc giàu sang mà sống ích kỷ, không giúp đỡ mọi người thì khi sa cơ lỡ vận cũng sẽ không ai ra tay cứu giúp."
+  },
+  {
+    "text": "chê tôm lại phải ăn tôm, chê rau muống héo, lại ôm dưa già.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Chê bai thứ mình đang có để rồi cuối cùng lại phải chấp nhận những thứ còn tệ hơn hoặc quay về với đúng thứ đã chê."
+  },
+  {
+    "text": "yêu ai yêu cả đường đi, ghét nhau ghét cả tông chi họ hàng.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Tình cảm yêu ghét quá mức khiến người ta thiên vị hoặc thành kiến luôn cả với những người, những thứ liên quan."
+  },
+  {
+    "text": "chim khôn chưa bắt đã bay, người khôn ít nói, ít hay trả lời",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Người thông minh, khôn ngoan thường kín đáo, điềm tĩnh và suy nghĩ kỹ trước khi phát ngôn, không nói năng tùy tiện."
+  },
+  {
+    "text": "chớ nghe lời phỉnh tiếng phờ thò tay vào lờ, mắc kẹt cái hom",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Cảnh báo đừng cả tin vào những lời dụ dỗ ngon ngọt kẻo bị lừa gạt, rơi vào cạm bẫy khó thoát ra."
+  },
+  {
+    "text": "ở sao cho vừa lòng người ở rộng người cười, ở hẹp người chê.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Rất khó để sống làm hài lòng tất cả mọi người xung quanh vì mỗi người có một cách nhìn và đòi hỏi khác nhau."
+  },
+  {
+    "text": "ngày dưng thì chẳng chắp gai, đến khi có cá mượn chài ai cho.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Phê phán sự lười biếng, lúc rảnh rỗi không chuẩn bị công cụ, kỹ năng; đến khi có cơ hội lại lúng túng đi nhờ vả."
+  },
+  {
+    "text": "người khôn ăn nói nửa chừng để cho người dại vừa mừng vừa lo.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Người khôn khéo thường nói năng ẩn ý, không nói thẳng hết mọi chuyện để người nghe phải tự suy ngẫm, dè chừng."
+  },
+  {
+    "text": "măng chua nấu cá ngạch nguồn sự đời đắp đổi, khi buồn khi vui.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Cuộc đời luôn có sự đan xen, thay đổi giữa những lúc vui vẻ, thuận lợi và những lúc buồn bã, khó khăn."
+  },
+  {
+    "text": "yêu nhau chín bỏ làm mười có mặt thì mắng, vắng mặt thì thương.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đã yêu thương nhau thì biết bao dung, bỏ qua lỗi lầm nhỏ cho nhau; dù bên ngoài hay trách mắng nhưng trong lòng vẫn luôn quan tâm."
+  },
+  {
+    "text": "buồn ngủ lại gặp chiếu manh hay ăn làm biếng gặp anh đứng đường.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đúng lúc đang cần thì gặp được thứ hợp ý; hoặc những người có cùng tính xấu, hoàn cảnh dễ tìm thấy và tụ tập với nhau."
+  },
+  {
+    "text": "khôn cho người ta sợ, dại cho người ta thương, dở dở ương ương tổ cho người ta ghét.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Sống rõ ràng thì dễ được nể hoặc được thương; còn người lưng chừng, thiếu nhất quán, không rõ bản lĩnh lại dễ gây khó chịu cho mọi người."
+  },
+  {
+    "text": "chơi dao sắc có ngày đứt tay # ca dao ## ca dao thời kỳ phong kiến ### lao động và các ngề nghiệp",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Đùa giỡn với nguy hiểm hoặc làm điều mạo hiểm, gian xảo nhiều lần thì sớm muộn cũng sẽ tự chuốc lấy tai họa."
+  },
+  {
+    "text": "rủ nhau đi cấy đi cày bây giờ khó nhọc có ngày phong lưu trên đồng cạn, dưới đồng sâu chồng cày vợ cấy, con trâu đi bừa",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khuyên con người chăm chỉ lao động sản xuất, đồng lòng vất vả lúc đầu để tương lai được ấm no, sung túc."
+  },
+  {
+    "text": "cày đồng đang buổi ban trưa mồ hôi thánh thớt như mưa ruộng cày ai ơi bưng bát cơm đầy dẻo thơm một hạt đắng cay muôn phần",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Nhắc nhở chúng ta phải biết trân trọng hạt gạo và công sức lao động cực nhọc của người nông dân."
+  },
+  {
+    "text": "mặt trời tang tảng rạng đông chàng ơi, trở dậy ra đồng kẻo trưa phận hèn bao quản nắng mưa cày sâu bừa kĩ được mùa có phen",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Ca ngợi sự cần cù, chịu thương chịu khó và tinh thần lạc quan lao động của người nông dân."
+  },
+  {
+    "text": "nhờ trời mưa gió thuận hòa nào cày nào cấy, trẻ già đua nhau chim, gà, cá, nhệnh, cảnh, cau mùa nào thức nấy giữ màu cảnh quê",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Miêu tả cảnh lao động rộn ràng, thanh bình và sự trù phú của làng quê khi thời tiết thuận lợi."
+  },
+  {
+    "text": "anh đi anh nhớ quê nhà nhớ canh rau muống nhớ cà dầm tương nhớ ai dãi nắng dầm sương nhớ ai tát nước bên đường hôm mai. ​",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Nỗi nhớ da diết về quê hương, những món ăn dân dã và hình ảnh người thương tần tảo lao động."
+  },
+  {
+    "text": "lạy trời mưa xuống lấy nước tôi uống lấy ruộng tôi cày lấy đầy bát cơm lấy rơm đun bếp lạy ông nắng lên cho trẻ nó chơi cho già bắt rận cho tôi đi cày.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Lời cầu mong thời tiết mưa nắng hài hòa để mùa màng tươi tốt, cuộc sống nông thôn no ấm, yên vui."
+  },
+  {
+    "text": "gỗ kiền anh để đóng cày gỗ lim gỗ sến anh nay đóng bừa răng bừa tám cái còn thừa lưỡi cày tám tấc đã vừa luống to muốn cho lúa tốt bông to cày sâu bừa kĩ, phân gio cho nhiều",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Kinh nghiệm chọn gỗ làm nông cụ và kỹ thuật chăm bón, cày bừa kỹ lưỡng để đạt năng suất lúa cao."
+  },
+  {
+    "text": "ơn trời mưa nắng phải thì nơi thì bừa cạn, nơi thì cày sâu công lênh chẳng quản bao lâu ngày nay nước bạc, ngày sau cơm vàng ai ơi đừng bỏ ruộng hoang bao nhiêu tấc đất tấc vàng bấy nhiêu",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khẳng định giá trị quý báu của đất đai và khuyên con người kiên trì lao động để gặt hái thành quả xứng đáng."
+  },
+  {
+    "text": "văn chương phủ lục chẳng hay trở về làng cũ học cày cho xong sớm ngày vác cuốc thăm đồng hết nước thì lấy gầu sòng tát lên hết mạ ta quẩy mạ thêm hết lúa ta lại mang tiền đi đong nữa mai lúa chín đầy đồng gặt về, đập, sẩy, bõ công cấy cày",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Nếu không theo đuổi con đường chữ nghĩa thì trở về làm nông chăm chỉ, chịu khó cũng mang lại cuộc sống đủ đầy."
+  },
+  {
+    "text": "rạng ngày vác cày ra đồng tay cầm mồi lửa, tay dòng thừng trâu ruộng đầm nước cả bùn sâu suốt ngày cùng với con trâu cày bừa việc làm chẳng quản nắng mưa cơm ăn đắp đổi muối dưa qua ngày ai ơi bưng bát cơm đầy biết công kẻ cấy, người cày mấy nao !",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khắc họa sự vất vả, giản dị của người nông dân để nhắc nhở mọi người biết ơn khi thưởng thức thành quả."
+  },
+  {
+    "text": "khéo thay công việc nhà quê quanh năm khó nhọc dám hề khoan thai tháng chạp thời mắc trồng khoai tháng riêng trồng đậu, tháng hai trồng cà tháng ba cày vỡ ruộng ra tháng tư bắc mạ thuận hòa mọi nơi tháng năm gặt hái vừa rồi bước sang tháng sáu nước trôi đầy đồng nhà kia, vợ vợ chồng chồng đi làm ngoài đồng sá kể cơm trưa",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Lịch thời vụ chi tiết và sự cần cù, bận rộn quanh năm của vợ chồng nhà nông."
+  },
+  {
+    "text": "một năm chia mười hai kì thiếp ngồi thiếp tính khó gì chẳng ra tháng giêng ân tết ở nhà tháng hai rỗi rãi quay ra nuôi tắm tháng ba đi bán vải thâm tháng tư đi gặt tháng năm trở về tháng sáu em đi buôn bè tháng bảy tháng tám trở về đong ngô chín, mười cắt rạ đồng mùa một chạp vớ được anh đồ dài lưng anh ăn, rồi anh lại nằm làm cho thiếp phải quanh năm lo phiền chẳng thà lấy chú lực điền gạo bồ thóc đống còn phiền nỗi chi ?",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Ca ngợi người phụ nữ đảm đang, chăm chỉ quanh năm và đề cao người chồng lao động chân chất hơn kẻ lười biếng."
+  },
+  {
+    "text": "- chặt củi - tay cầm con dao làm sao cho sắc để mà dễ cắt để mà dễ chặt chặt lấy củi cành trèo lên rừng xanh chạy quanh sườn núi một mình thui thủi chặt cây chặt củi tìm chốn ta ngồi ta ngồi gió mát thảnh thơi ... kìa một đàn chim ở đâu bay đến ? ở đâu bay lại ? con đang cắn trái con đang tha mồi qua lối nọ nó ăn ... cái con hưu kia mày đang ăn lộc lộc vả, lộc sung mày trông thấy tớ tớ không đuổi mày mày qua lối nọ làm chi ?",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Khung cảnh lao động một mình giữa núi rừng thiên nhiên hoang sơ, thanh bình và gần gũi với muôn loài."
+  },
+  {
+    "text": "tháng chạp là tháng trồng khoai tháng giêng trồng đậu, tháng hai trồng cà tháng ba thì đậu đã già ta đi ta hái về nhà phơi khô tháng tư đi tậu trâu bò để ta sắm sửa làm mùa tháng năm sớm ngày đem lúa ra ngâm bao giờ mọc mầm ta sẽ vớt ra gánh đi ta ném ruộng ta đến khi nên mạ thì ta nhổ về sắp tiền mượn kẻ cày thuê cấy xong rồi mới về nhà nghỉ ngơi cỏ lúa đã dọn sạch rồi nước ruộng vơi mười còn độ một hai ruộng thấp đóng một gầu dai ruộng cao thì phải đóng hai gầu sòng chờ cho lúa có đòng đòng bây giờ ta sẽ trả công cho người bao giờ cho đến tháng mười ta đem liềm hái ra ngoài ruộng ta gặt hái ta đem về nhà phơi khô quạt sạch ấy là xong công",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Kể lại trọn vẹn quy trình lao động sản xuất nông nghiệp theo từng tháng trong năm, từ gieo trồng đến thu hoạch."
   }
 ]
