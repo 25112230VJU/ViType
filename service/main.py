@@ -318,7 +318,14 @@ def get_fill_round(
             .strip(".,!?;:")
         )
 
-        if len(normalized_text.split()) < 2:
+        # Giới hạn độ dài câu trong trò chơi Điền từ
+        words = text.split()
+
+        if not 2 <= len(words) <= 16:
+            continue
+
+        # Loại câu chứa ký hiệu đứng riêng
+        if any(not any(c.isalpha() for c in word) for word in words):
             continue
 
         if normalized_text not in seen:
@@ -433,6 +440,11 @@ def get_guess_round(
 
         # Bỏ qua câu thiếu dữ liệu
         if not normalized_text or not normalized_meaning:
+            continue
+
+        # Giới hạn đáp án tối đa 16 từ cho trò chơi Đoán ngôn từ
+        # Không tính các dấu câu đứng riêng
+        if sum(any(c.isalpha() for c in word) for word in text.split()) > 16:
             continue
 
         # Bỏ qua ý nghĩa bị trùng
