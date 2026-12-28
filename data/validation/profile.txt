@@ -1,0 +1,23 @@
+         9088101 function calls (8877292 primitive calls) in 4.132 seconds
+
+   Ordered by: internal time
+   List reduced from 52 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   210458    2.125    0.000    3.659    0.000 levenshtein.py:117(levenshtein_fast)
+  3362212    0.772    0.000    0.772    0.000 {built-in method builtins.min}
+  3593031    0.545    0.000    0.545    0.000 {method 'append' of 'list' objects}
+210448/100    0.398    0.000    4.093    0.041 bktree.py:91(_collect)
+   421016    0.089    0.000    0.155    0.000 levenshtein.py:21(normalize)
+   633588    0.066    0.000    0.066    0.000 {built-in method builtins.len}
+   422242    0.066    0.000    0.066    0.000 {built-in method unicodedata.normalize}
+   210448    0.034    0.000    0.034    0.000 {method 'items' of 'dict' objects}
+      300    0.008    0.000    0.015    0.000 {method 'sort' of 'list' objects}
+     8973    0.006    0.000    0.006    0.000 suggest.py:102(<lambda>)
+      100    0.002    0.000    4.130    0.041 suggest.py:88(suggest)
+      300    0.002    0.000    0.003    0.000 vietnamese_ime.py:93(_replace_pairs)
+      100    0.002    0.000    0.002    0.000 error_gen.py:75(to_telex)
+      100    0.001    0.000    0.019    0.000 suggest.py:62(ime_candidates)
+      600    0.001    0.000    0.009    0.000 vietnamese_ime.py:110(<genexpr>)
+
+

@@ -67,7 +67,7 @@ Dán văn bản vào trình soạn thảo, chọn kiểu gõ rồi bấm **Chuy�
 | [Bigram](core/word_suggestion.py) | Đếm các cặp từ kề nhau trong dữ liệu và xếp hạng từ có thể xuất hiện sau từ vừa nhập. |
 | [Levenshtein](core/levenshtein.py) | Dùng quy hoạch động để tìm số phép chèn, xóa và thay thế ký tự tối thiểu giữa hai chuỗi. |
 | [BK-Tree](core/bktree.py) | Dùng khoảng cách Levenshtein và bất đẳng thức tam giác để loại những nhánh không thể chứa đáp án. |
-| [DFA](core/automata.py) và [Lean 4](core/syllable_proofs.lean) | DFA kiểm tra cấu trúc âm tiết theo các quy tắc đã khai báo. Tệp Lean mô hình hóa một phần quá trình chuyển trạng thái. |
+| [DFA](core/automata.py) và [Lean 4](core/syllable_proofs.lean) | DFA kiểm tra cấu trúc âm tiết theo các quy tắc đã khai báo. Định lý `syllable_correct` đối chiếu DFA với mẫu `onset? vowel+ coda?` cho mọi chuỗi phân đoạn. Phạm vi này chưa bao gồm bảng vần, dấu thanh và xử lý ngoại lệ trong Python. |
 | [Telex/VNI](core/vietnamese_ime.py) và [gợi ý sửa lỗi](core/suggest.py) | Chuẩn hóa Unicode, giải mã chuỗi phím và kết hợp ứng viên hợp lệ với kết quả tìm gần đúng. |
 | [Tập hợp, bộ đếm và Fisher–Yates](service/main.py) | Lọc câu trùng, loại gợi ý nghĩa trùng trong chế độ Đoán ngôn từ và xáo trộn một phần để chọn 10 câu. |
 | [Ngăn xếp](web/static/editor.js) | Hoàn tác theo nguyên tắc vào sau, ra trước (LIFO), lưu tối đa 50 trạng thái. |
@@ -97,12 +97,12 @@ Trình duyệt chạy HTML, CSS và JavaScript. Giao diện gửi yêu cầu đ�
 Sau khi cài các thư viện trong `requirements.txt`, mở PowerShell tại thư mục gốc. Cài thêm pytest để chạy kiểm thử, Hypothesis để sinh dữ liệu kiểm thử theo thuộc tính và Matplotlib để kiểm tra phần biểu đồ.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install pytest hypothesis matplotlib
+.\.venv\Scripts\python.exe -m pip install -r requirements-experiments.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m pytest -q -rs
 ```
 
-Tại commit [c1a1f34](https://github.com/25112230VJU/ViType/commit/c1a1f3441aabfefd0de2d68a2d714aef8f75796c), [GitHub Actions](https://github.com/25112230VJU/ViType/actions/runs/52231386892) ghi nhận **189 bài kiểm thử đạt**. Số lượng bài kiểm thử có thể thay đổi theo phiên bản mã nguồn.
+Bản trước tối ưu có [194 kiểm thử Python và mutation score DFA 84,2%](https://github.com/25112230VJU/ViType/actions/runs/52235572083) cùng [14 kiểm thử Chromium](https://github.com/25112230VJU/ViType/actions/runs/52235572038). Bản tối ưu bổ sung hai kiểm thử đối chứng trong [test_parallel_edit.py](tests/test_parallel_edit.py). Lần chạy cục bộ trên Linux đạt 196/196 bài Python và độ phủ nhánh riêng của `core/` đạt 432/470 (91,91%). Chạy riêng bộ giao diện theo [hướng dẫn Playwright](e2e/browser.py).
 
 Tùy chọn `-rs` hiển thị lý do bỏ qua kiểm thử, chẳng hạn khi thiếu Matplotlib. Bộ kiểm thử Python không bao quát mọi thao tác giao diện.
 
@@ -129,19 +129,33 @@ Bảng dưới lấy từ [eval_benchmark.csv](data/eval_benchmark.csv) với 11
 
 Ở ngưỡng 3, BK-Tree duyệt hơn 70% số nút nên lợi thế về tốc độ thu hẹp đáng kể so với ngưỡng 1.
 
+### Tối ưu truy vấn sửa lỗi
+
+[cProfile](data/validation/profile.txt) ghi nhận 210.458 lần gọi `levenshtein_fast` trong 100 truy vấn trước tối ưu. Chi phí chính đến từ việc tính lại khoảng cách ở từng nút BK-Tree. Thời gian đo bên dưới không bao gồm profiler, khởi tạo từ điển, mạng hay giao diện.
+
+[Chỉ mục song song](core/parallel_edit.py) dành một bit cho mỗi âm tiết. Ở ô (i, j) và ngân sách d, bit bật nếu hai tiền tố có khoảng cách không quá d. Ký tự khớp giữ nguyên d. Các phép chèn, xóa, thay dùng d−1. Đọc mức d nhỏ nhất ở cột kết thúc của từ để lấy khoảng cách chính xác. Cách này dùng thêm bộ nhớ cho các mặt nạ ký tự và xử lý nhiều âm tiết trong một phép toán bit. BK-Tree vẫn dùng để đối chứng, đo các ngưỡng và dự phòng ngoài phạm vi chỉ mục. Việc giải mã Telex/VNI và xếp hạng giữ nguyên.
+
+[Phép đo](data/validation/comparison.csv) trên Linux x86_64, AMD EPYC 9V74, Python 3.12.16, seed 0. Mỗi truy vấn lấy trung vị 3 vòng rồi tính phân bố trên 100 truy vấn. Với gợi ý tiền tố, đo riêng 8 tiền tố, mỗi tiền tố 31 vòng sau khởi động. Xem [cấu hình và mẫu](data/validation/machine.json).
+
+| Hàm | Trung vị (ms) | IQR (ms) | P95 (ms) | Số mẫu ≥ 20 ms |
+|---|---:|---:|---:|---:|
+| Sửa lỗi với BK-Tree | 14,2699 | 15,7128 | 26,7449 | 31/100 |
+| Sửa lỗi với chỉ mục song song | 0,1259 | 0,1561 | 0,5294 | 0/100 |
+| Gợi ý tiền tố trên ứng dụng | 0,0029 | 0,0007 | 0,0039 | 0/8 |
+| Trie trực tiếp | 0,0011 | 0,0002 | 0,0014 | 0/8 |
+| Radix dùng đối chứng | 0,6066 | 7,3713 | 24,5112 | 1/8 |
+
+Đối chiếu riêng trên 2.200 mẫu cho cùng danh sách và thứ tự gợi ý trước và sau tối ưu. Kết quả thời gian chỉ áp dụng cho cấu hình đã đo. Các CSV ở thư mục gốc `data/` lưu phép đo cũ.
+
 ### Tái lập phép đo
 
-Các lệnh sau là tùy chọn và **sẽ ghi lại các tệp kết quả**. Nếu chỉ muốn xem số liệu đã lưu, mở các tệp CSV hoặc trang Thống kê.
+Sau khi cài các phụ thuộc ở mục 1 và 5, chạy từ thư mục dự án trên PowerShell.
 
 ```powershell
-.\.venv\Scripts\python.exe -m core.evaluate
-.\.venv\Scripts\python.exe -m core.perf_stats
+.\.venv\Scripts\python.exe -X utf8 run_experiments.py
 ```
 
-- [core.evaluate](core/evaluate.py) ghi hai bảng CSV nêu trên và xuất biểu đồ vào `data/charts/` nếu có Matplotlib.
-- [core.perf_stats](core/perf_stats.py) ghi [perf_stats.csv](data/perf_stats.csv). Phép đo bổ sung lấy 100 truy vấn, đo 3 vòng cho mỗi truy vấn rồi tổng hợp các trung vị. Thời gian trung vị của `suggest()` trong lần đo đã lưu là 4,5865 ms. Phép đo chi phí Levenshtein riêng dùng 2.000 cặp chuỗi và đơn vị micro giây mỗi cặp.
-
-Thời gian phụ thuộc thiết bị và môi trường chạy. Khi so sánh, cần giữ cùng phương pháp đo, kích thước mẫu và đơn vị.
+[run_experiments.py](run_experiments.py) in đường dẫn thư mục kết quả mới. Tập lệnh so sánh hai cách sửa lỗi, kiểm tra trùng khớp trên 100 truy vấn, ghi hồ sơ cProfile, đo tiền tố, chạy `core.evaluate` và `core.perf_stats` trong bản sao tạm, xuất CSV và biểu đồ. Từ điển cùng bộ lỗi có sẵn được dùng cố định. Thêm `--quick` để chỉ đo trước/sau và các cây tiền tố, hoặc `--output .\ket-qua-01` để chọn thư mục mới. Nếu đường dẫn đã tồn tại, lệnh dừng để bảo toàn dữ liệu.
 
 ## 7. Phân công chính
 

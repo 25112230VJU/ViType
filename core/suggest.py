@@ -6,6 +6,7 @@ from pathlib import Path
 
 from core.automata import VietnameseSyllableDFA
 from core.bktree import BKTree
+from core.parallel_edit import EditIndex
 from core.error_gen import to_telex
 from core.levenshtein import levenshtein_fast
 from core.vietnamese_ime import process_telex, process_vni
@@ -42,6 +43,9 @@ class SpellChecker:
         self.dfa = VietnameseSyllableDFA()
         self.tree = BKTree()
         self.tree.extend(self.syllable_freq)
+        # Chỉ lập chỉ mục cho âm tiết ngắn. Giữ BK-Tree để đối chứng và dự phòng.
+        self.index = (EditIndex(self.syllable_freq)
+                      if max(map(len, self.syllable_freq), default=0) <= 32 else None)
         self.use_ime = True   # False: chỉ dùng khoảng cách chỉnh sửa (để so sánh trước/sau)
 
     @classmethod
@@ -90,7 +94,11 @@ class SpellChecker:
             return [{"word": s, "dist": 0, "freq": self.syllable_freq[s]}]
 
         tol = default_tolerance(s) if max_dist is None else max_dist
-        found = self.tree.search(s, tol)
+        if self.index is not None and tol in (0, 1, 2) and len(self.tree) == len(self.index.words):
+            self.tree.last_visited = 0
+            found = self.index.search(s, tol)
+        else:
+            found = self.tree.search(s, tol)
         found.sort(key=lambda t: (t[0], -self.syllable_freq[t[1]], t[1]))
 
         # Âm tiết giải mã được từ phím Telex/VNI luôn đứng trước các gợi ý theo khoảng cách.
