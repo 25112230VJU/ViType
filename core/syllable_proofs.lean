@@ -86,7 +86,9 @@ theorem rime_correct (xs : List Segment) :
   cases xs with
   | nil => rfl
   | cons s xs =>
-    cases s <;> simp [run, delta, trap_run, tail_correct, isAccepting, validRime]
+    cases s with
+    | vowel => exact tail_correct xs
+    | _ => simp [run, delta, trap_run, isAccepting, validRime]
 
 -- Với mọi độ dài, máy chấp nhận khi và chỉ khi chuỗi khớp đặc tả.
 theorem syllable_correct (xs : List Segment) :
@@ -94,7 +96,9 @@ theorem syllable_correct (xs : List Segment) :
   cases xs with
   | nil => rfl
   | cons s xs =>
-    cases s <;> simp [run, delta, trap_run, rime_correct, tail_correct,
-      isAccepting, validSyllable, validRime]
+    cases s with
+    | onset => exact rime_correct xs
+    | vowel => exact tail_correct xs
+    | _ => simp [run, delta, trap_run, isAccepting, validSyllable, validRime]
 
 end ViTypeProofs
