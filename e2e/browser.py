@@ -240,9 +240,12 @@ def test_algorithm_charts(page):
     navigate(page, "stats")
     with page.expect_response("**/api/stats/spelling", timeout=30000) as response:
         page.click('[data-stats="algorithm"]')
-    count = response.value.json()["summary"]["error_types"]
+    data = response.value.json()
+    count = data["summary"]["error_types"]
     assert count > 0
-    expect(page.locator(".algo-accuracy-row")).to_have_count(count, timeout=30000)
+    # Hàng trục phần trăm cũng dùng lớp algo-accuracy-row.
+    chart = page.locator("#algo-accuracy-chart")
+    expect(chart.locator(".algo-error-label")).to_have_count(count, timeout=30000)
     expect(page.locator("#algo-tree-unit")).to_have_text("nút")
     page.click('[data-tree-metric="time"]')
     expect(page.locator("#algo-tree-unit")).to_contain_text("ms")
@@ -250,4 +253,10 @@ def test_algorithm_charts(page):
     distance.click()
     expect(distance).to_have_attribute("aria-pressed", "true")
     page.select_option("#algo-accuracy-sort", "improvement")
-    expect(page.locator(".algo-track-fill")).to_have_count(count * 2)
+    bars = chart.locator(".algo-track-fill")
+    expect(bars).to_have_count(count * 2)
+    widths = bars.evaluate_all("bars => bars.map(bar => parseFloat(bar.style.width))")
+    ordered = sorted(data["accuracy"], key=lambda row: row["top3_pct"] - row["top1_pct"],
+                     reverse=True)
+    expected = [row[key] for row in ordered for key in ("top1_pct", "top3_pct")]
+    assert widths == pytest.approx(expected)
