@@ -1,0 +1,19 @@
+{
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "x86_64",
+  "python": "3.12.16",
+  "seed": 0,
+  "syllables": 11057,
+  "dictionary": 72528,
+  "samples": 2200,
+  "prefixes": [
+    "c",
+    "ch",
+    "h",
+    "có",
+    "ăn",
+    "người",
+    "uống",
+    "lá"
+  ]
+}

@@ -41,4 +41,60 @@ theorem segment_after_coda_rejected :
 
 theorem single_vowel_accepted : isAccepting (delta State.q0 Segment.vowel) = true := rfl
 
+-- Ngôn ngữ ở mức phân đoạn: onset? vowel+ coda?
+def run : State → List Segment → State
+  | q, [] => q
+  | q, s :: rest => run (delta q s) rest
+
+-- Sau nguyên âm đầu tiên chỉ được thêm nguyên âm và tối đa một âm cuối.
+def validTail : List Segment → Bool
+  | [] => true
+  | .vowel :: rest => validTail rest
+  | [.coda] => true
+  | _ => false
+
+def validRime : List Segment → Bool
+  | .vowel :: rest => validTail rest
+  | _ => false
+
+def validSyllable : List Segment → Bool
+  | .onset :: rest => validRime rest
+  | xs => validRime xs
+
+theorem trap_run (xs : List Segment) : run .q_err xs = .q_err := by
+  induction xs with
+  | nil => rfl
+  | cons s xs ih => simp only [run, error_state_absorbing, ih]
+
+theorem tail_correct (xs : List Segment) :
+    isAccepting (run .q2 xs) = validTail xs := by
+  induction xs with
+  | nil => rfl
+  | cons s xs ih =>
+    cases s with
+    | vowel => exact ih
+    | coda =>
+      cases xs with
+      | nil => rfl
+      | cons t ts =>
+        cases t <;> simp [run, delta, trap_run, isAccepting, validTail]
+    | onset => simp [run, delta, trap_run, isAccepting, validTail]
+    | invalid => simp [run, delta, trap_run, isAccepting, validTail]
+
+theorem rime_correct (xs : List Segment) :
+    isAccepting (run .q1 xs) = validRime xs := by
+  cases xs with
+  | nil => rfl
+  | cons s xs =>
+    cases s <;> simp [run, delta, trap_run, tail_correct, isAccepting, validRime]
+
+-- Với mọi độ dài, máy chấp nhận khi và chỉ khi chuỗi khớp đặc tả.
+theorem syllable_correct (xs : List Segment) :
+    isAccepting (run .q0 xs) = validSyllable xs := by
+  cases xs with
+  | nil => rfl
+  | cons s xs =>
+    cases s <;> simp [run, delta, trap_run, rime_correct, tail_correct,
+      isAccepting, validSyllable, validRime]
+
 end ViTypeProofs
