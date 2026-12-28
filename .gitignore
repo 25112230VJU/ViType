@@ -160,3 +160,7 @@ vite.config.ts.timestamp-*
 __pycache__/
 *.pyc
 .pytest_cache/
+.mutmut-cache/
+.hypothesis/
+.coverage
+coverage.json
