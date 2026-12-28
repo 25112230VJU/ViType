@@ -6,11 +6,10 @@
 - Quy tắc thanh điệu ở âm cuối tắc, nhiều dấu thanh, vị trí đặt dấu và các dạng Unicode NFC.
 - Telex `r` là dấu hỏi, `f` là dấu huyền; cách gõ có chữ hoa, dấu câu, xuống dòng và ký tự/số độc lập.
 - Kiểm thử thuộc tính DFA với Hypothesis: âm tiết hợp lệ vẫn được chấp nhận sau khi đổi NFC/NFD, chữ hoa và khoảng trắng; chuỗi có chữ số/ký tự không phải chữ bị từ chối.
-- Đo độ phủ câu lệnh và nhánh bằng coverage.py; CI yêu cầu tối thiểu 65% độ phủ tổng.
-- Kiểm thử đột biến `core/automata.py` bằng mutmut; CI báo cáo tỷ lệ đột biến bị phát hiện và yêu cầu tối thiểu 80%.
-- Lean 4 được biên dịch trong CI sau khi kiểm tra không có `sorry` hoặc `admit`.
-- Toàn bộ bộ test Python: 120 test đạt, 2 test được bỏ qua.
-- Độ phủ nhánh của `core/automata.py`: 100%; đã bao gồm các nhánh từ chối âm tiết lỗi.
+- GitHub Actions run #23: 122 test đạt; tổng độ phủ câu lệnh/nhánh là 74.59% (ngưỡng CI: 65%).
+- `core/automata.py` đạt 100% độ phủ câu lệnh và nhánh, bao gồm các nhánh từ chối âm tiết lỗi.
+- Mutation score của `core/automata.py`: 83.8% (191/228 mutant bị phát hiện; ngưỡng CI: 80%).
+- Lean 4.37.1 biên dịch thành công trong CI sau khi kiểm tra không có `sorry` hoặc `admit`.
 
 ## Giới hạn
 
