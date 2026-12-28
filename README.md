@@ -94,15 +94,17 @@ Trình duyệt chạy HTML, CSS và JavaScript. Giao diện gửi yêu cầu đ�
 <a id="tests"></a>
 ## 5. Kiểm thử
 
-Trong PowerShell tại thư mục gốc, cài thêm pytest và Matplotlib nếu cần chạy đầy đủ kiểm thử hoặc tạo biểu đồ. Có thể mở cửa sổ PowerShell thứ hai nếu máy chủ đang chạy.
+Sau khi cài các thư viện trong `requirements.txt`, mở PowerShell tại thư mục gốc. Cài thêm pytest để chạy kiểm thử, Hypothesis để sinh dữ liệu kiểm thử theo thuộc tính và Matplotlib để kiểm tra phần biểu đồ.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install pytest matplotlib
+.\.venv\Scripts\python.exe -m pip install pytest hypothesis matplotlib
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m pytest -q -rs
 ```
 
-Kết quả tham chiếu trên Windows với Python 3.13 tại commit [8cbc053](https://github.com/25112230VJU/ViType/commit/8cbc053) là **126 bài kiểm thử đạt**. Tùy chọn `-rs` hiển thị lý do bỏ qua kiểm thử, chẳng hạn khi thiếu Matplotlib. Bộ kiểm thử Python không bao quát mọi thao tác giao diện.
+Tại commit [c1a1f34](https://github.com/25112230VJU/ViType/commit/c1a1f3441aabfefd0de2d68a2d714aef8f75796c), [GitHub Actions](https://github.com/25112230VJU/ViType/actions/runs/52231386892) ghi nhận **189 bài kiểm thử đạt**. Số lượng bài kiểm thử có thể thay đổi theo phiên bản mã nguồn.
+
+Tùy chọn `-rs` hiển thị lý do bỏ qua kiểm thử, chẳng hạn khi thiếu Matplotlib. Bộ kiểm thử Python không bao quát mọi thao tác giao diện.
 
 <a id="results"></a>
 ## 6. Kết quả thực nghiệm
