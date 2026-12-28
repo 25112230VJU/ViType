@@ -88,7 +88,7 @@ Trình duyệt chạy HTML, CSS và JavaScript. Giao diện gửi yêu cầu đ�
 | [core/](core/) | Thuật toán, xử lý tiếng Việt, sinh lỗi và đánh giá |
 | [service/](service/) | API trò chơi, trình soạn thảo và thống kê |
 | [web/](web/) | Giao diện, hình ảnh, biểu đồ và lịch sử chơi |
-| [data/](data/) | Từ điển, câu hỏi, mẫu lỗi và kết quả thực nghiệm |
+| [data/](data/) | Từ điển, câu hỏi, mẫu lỗi và kết quả thực nghiệm. Xem [nguồn dữ liệu và giấy phép](data/README.md). |
 | [tests/](tests/) | Kiểm thử tự động bằng pytest |
 
 <a id="tests"></a>
