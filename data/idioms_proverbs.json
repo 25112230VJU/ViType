@@ -1014,6 +1014,12 @@
     "meaning": "Cái gì càng tỏ ra chê bai, không thích thì đôi khi lại càng dễ gặp phải trong cuộc đời."
   },
   {
+    "text": "chơi dao sắc có ngày đứt tay",
+    "level": "intermediate",
+    "freq": 500,
+    "meaning": "Đùa giỡn với nguy hiểm hoặc làm điều mạo hiểm, gian xảo nhiều lần thì sớm muộn cũng sẽ tự chuốc lấy tai họa."
+  },
+  {
     "text": "dốt đặc còn hơn hay chữ lỏng",
     "level": "intermediate",
     "freq": 500,
@@ -1123,7 +1129,7 @@
   },
   {
     "text": "thuốc chữa bệnh, chẳng chữa được mệnh",
-    "level": "intermediate",
+    "level": "advanced",
     "freq": 500,
     "meaning": "Thuốc men chỉ có thể chữa trị bệnh tật chứ không thể thay đổi được số mệnh hay quy luật sinh tử của con người."
   },
@@ -1215,7 +1221,7 @@
     "text": "đời cha vo tròn, đời con bóp bẹp",
     "level": "advanced",
     "freq": 500,
-    "meaning": " Chỉ sự bất công, trái ngược giữa các thế hệ: đời trước sống sung túc, đầy đủ nhưng đời sau lại phải chịu cảnh thiếu thốn, khó khăn."
+    "meaning": "Chỉ sự bất công, trái ngược giữa các thế hệ: đời trước sống sung túc, đầy đủ nhưng đời sau lại phải chịu cảnh thiếu thốn, khó khăn."
   },
   {
     "text": "cóc có gan cóc, kiến có gan kiến.",
@@ -1404,16 +1410,16 @@
     "meaning": "Làm nghề gì, ở vị trí nào thì hưởng quyền lợi và chịu trách nhiệm tương ứng với vị trí đó."
   },
   {
-    "text": "buôn tàu bán b, không bằng ăn dè hà tiện.",
-    "level": "advanced",
-    "freq": 500,
-    "meaning": "Kiếm được nhiều tiền đến đâu cũng không bằng biết chi tiêu hợp lý, tiết kiệm đúng cách."
-  },
-  {
     "text": "mẹ dạy thì con khéo, bố dạy thì con khôn.",
     "level": "advanced",
     "freq": 500,
     "meaning": "Sự dạy dỗ toàn diện của cả cha lẫn mẹ giúp con cái vừa khéo léo, đảm đang lại vừa thông minh, hiểu biết."
+  },
+  {
+    "text": "buôn tàu bán bè, không bằng ăn dè hà tiện.",
+    "level": "advanced",
+    "freq": 500,
+    "meaning": "Kiếm được nhiều tiền đến đâu cũng không bằng biết chi tiêu hợp lý, tiết kiệm đúng cách."
   },
   {
     "text": "yêu trẻ, trẻ đến nhà; yêu già, già để phúc.",
@@ -1602,10 +1608,10 @@
     "meaning": "Sống rõ ràng thì dễ được nể hoặc được thương; còn người lưng chừng, thiếu nhất quán, không rõ bản lĩnh lại dễ gây khó chịu cho mọi người."
   },
   {
-    "text": "chơi dao sắc có ngày đứt tay # ca dao ## ca dao thời kỳ phong kiến ### lao động và các ngề nghiệp",
+    "text": "anh đi anh nhớ quê nhà nhớ canh rau muống nhớ cà dầm tương nhớ ai dãi nắng dầm sương nhớ ai tát nước bên đường hôm mai.",
     "level": "advanced",
     "freq": 500,
-    "meaning": "Đùa giỡn với nguy hiểm hoặc làm điều mạo hiểm, gian xảo nhiều lần thì sớm muộn cũng sẽ tự chuốc lấy tai họa."
+    "meaning": "Nỗi nhớ da diết về quê hương, những món ăn dân dã và hình ảnh người thương tần tảo lao động."
   },
   {
     "text": "rủ nhau đi cấy đi cày bây giờ khó nhọc có ngày phong lưu trên đồng cạn, dưới đồng sâu chồng cày vợ cấy, con trâu đi bừa",
@@ -1630,12 +1636,6 @@
     "level": "advanced",
     "freq": 500,
     "meaning": "Miêu tả cảnh lao động rộn ràng, thanh bình và sự trù phú của làng quê khi thời tiết thuận lợi."
-  },
-  {
-    "text": "anh đi anh nhớ quê nhà nhớ canh rau muống nhớ cà dầm tương nhớ ai dãi nắng dầm sương nhớ ai tát nước bên đường hôm mai. ​",
-    "level": "advanced",
-    "freq": 500,
-    "meaning": "Nỗi nhớ da diết về quê hương, những món ăn dân dã và hình ảnh người thương tần tảo lao động."
   },
   {
     "text": "lạy trời mưa xuống lấy nước tôi uống lấy ruộng tôi cày lấy đầy bát cơm lấy rơm đun bếp lạy ông nắng lên cho trẻ nó chơi cho già bắt rận cho tôi đi cày.",

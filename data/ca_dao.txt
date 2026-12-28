@@ -250,7 +250,7 @@ Ghét nhau ghét cả tông chi họ hàng.
 **
     Có mình thì giữ.
 **
-    Buôn tàu bán b, không bằng ăn dè hà tiện.
+    Buôn tàu bán bè, không bằng ăn dè hà tiện.
 **
     Đãi cứt sáo lấy hạt đa,
     đãi cứt gà lấy hạt tấm.
@@ -573,13 +573,6 @@ Ghét nhau ghét cả tông chi họ hàng.
 	Ôm rơm nặng bụng
 **
 	Chơi dao sắc có ngày đứt tay
-
-# Ca dao
-
-## Ca dao thời kỳ phong kiến
-
-### Lao động và các ngề nghiệp
-
 **
 	Lạy trời mưa xuống
 	Lấy nước tôi uống
@@ -723,4 +716,4 @@ Mùa nào thức nấy giữ màu cảnh quê
 Nhớ canh rau muống nhớ cà dầm tương
 	Nhớ ai dãi nắng dầm sương
 Nhớ ai tát nước bên đường hôm mai.
-​	
+
