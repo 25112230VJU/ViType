@@ -1,0 +1,208 @@
+"""Kiểm thử giao diện với Chromium và máy chủ ViType cục bộ.
+
+Từ thư mục gốc, sau khi cài requirements.txt:
+    python -m pip install pytest playwright
+    python -m playwright install chromium
+    python -m pytest -v e2e/browser.py
+"""
+import random
+import socket
+import threading
+import time
+import unicodedata
+
+import pytest
+import uvicorn
+from playwright.sync_api import expect, sync_playwright
+
+from service.main import app
+
+
+@pytest.fixture(scope="module")
+def site():
+    host = "127.0.0.1"
+    random.seed(34)
+    config = uvicorn.Config(app, host=host, port=0, access_log=False, ws="none")
+    server = uvicorn.Server(config)
+    with socket.socket() as sock:
+        sock.bind((host, 0))
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+        thread.start()
+        try:
+            deadline = time.monotonic() + 30
+            while not server.started:
+                if not thread.is_alive() or time.monotonic() > deadline:
+                    pytest.fail("Không khởi động được ViType")
+                time.sleep(0.05)
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                try:
+                    yield browser, f"http://{host}:{sock.getsockname()[1]}"
+                finally:
+                    browser.close()
+        finally:
+            server.should_exit = True
+            thread.join(timeout=10)
+
+
+@pytest.fixture
+def page(site):
+    browser, url = site
+    context = browser.new_context(permissions=["clipboard-read", "clipboard-write"])
+    tab = context.new_page()
+    errors = []
+    tab.on("pageerror", lambda error: errors.append(str(error)))
+    tab.set_default_timeout(10000)
+    try:
+        tab.goto(url)
+        yield tab
+        assert not errors, errors
+    finally:
+        context.close()
+
+
+def navigate(page, mode):
+    page.locator(f'.menu [data-mode="{mode}"]').click()
+
+
+def start(page, mode, level):
+    navigate(page, mode)
+    if level != "medium":
+        page.locator(".range").press({"easy": "Home", "hard": "End"}[level])
+    with page.expect_response(f"**/api/game/{mode}/round?level={level}") as response:
+        page.locator(".confirm").click()
+    expect(page.locator("#game-answer")).to_be_editable()
+    questions = response.value.json()["questions"]
+    assert len(questions) == 10
+    return questions
+
+
+@pytest.mark.parametrize("mode,level", [("guess", "hard"), ("fill", "medium")])
+def test_round_replay_and_history(page, mode, level):
+    questions = start(page, mode, level)
+    field = page.locator("#game-answer")
+    check = page.locator("#check-answer")
+    check.click()
+    expect(page.locator("#feedback-title")).to_contain_text("Chưa nhập")
+    expect(field).to_be_editable()
+    for index, item in enumerate(questions):
+        expect(page.locator("#game-round-label")).to_have_text(f"Câu {index + 1} / 10")
+        hint = page.locator("#game-hint")
+        if index < 3:
+            hint.click()
+            expect(page.locator("#game-hint-panel")).to_be_visible()
+        expect(hint).to_be_disabled()
+        answer = item["answer"] if mode == "guess" else " ".join(item["answers"])
+        if index < 7:
+            # Kiểm tra cả chữ hoa, khoảng trắng và dấu tiếng Việt dạng tổ hợp.
+            value = unicodedata.normalize("NFD", answer.upper().replace(" ", "   "))
+            field.fill(f"  {value}  ")
+        else:
+            field.fill("đáp án không khớp")
+        check.click()
+        expect(check).to_be_disabled()
+        expected = "Chính xác" if index < 7 else "Chưa đúng"
+        expect(page.locator("#feedback-title")).to_contain_text(expected)
+        page.locator("#next-question").click()
+
+    for key, value in {"correct": "7", "wrong": "3", "accuracy": "70%",
+                       "timeout": "0", "hints": "3/3"}.items():
+        expect(page.locator("#result-" + key)).to_have_text(value)
+    expect(page.locator("#game-score")).to_have_text("7/10")
+    page.locator("#replay-game").click()
+    expect(field).to_be_editable()
+    expect(page.locator("#game-round-label")).to_have_text("Câu 1 / 10")
+    expect(page.locator("#hint-count")).to_have_text("3/3")
+    page.reload()
+    navigate(page, "stats")
+    select = page.locator("#stats-mode-filter")
+    select.select_option(mode)
+    expect(page.locator("#stats-total-games")).to_have_text("1")
+    expect(page.locator("#stats-accuracy")).to_have_text("70%")
+    expect(page.locator("#history-table-body tr")).to_have_count(1)
+    select.select_option("guess" if mode == "fill" else "fill")
+    expect(page.locator("#stats-empty")).to_be_visible()
+    page.locator("#stats-empty .stats-play-button").click()
+    expect(page.locator(".menu .active")).to_have_attribute(
+        "data-mode", "guess" if mode == "fill" else "fill")
+
+
+def test_timeout_and_next_question(page):
+    page.clock.install()
+    page.reload()
+    start(page, "fill", "easy")
+    page.clock.fast_forward(61000)
+    expect(page.locator("#feedback-title")).to_contain_text("Hết thời gian")
+    expect(page.locator("#game-answer")).to_be_disabled()
+    expect(page.locator("#game-hint")).to_be_disabled()
+    page.locator("#next-question").click()
+    expect(page.locator("#game-answer")).to_be_editable()
+
+
+@pytest.mark.parametrize("failure", ["offline", "empty"])
+def test_failed_round_can_retry(page, failure):
+    def fail(route):
+        if failure == "offline":
+            route.abort()
+        else:
+            route.fulfill(json={"mode": "guess", "level": "medium", "questions": []})
+
+    navigate(page, "guess")
+    page.route("**/api/game/guess/round**", fail, times=1)
+    page.locator(".confirm").click()
+    expect(page.locator("#level-status")).to_contain_text("Chưa tải được")
+    page.locator(".confirm").click()
+    expect(page.locator("#game-answer")).to_be_editable()
+
+
+@pytest.mark.parametrize("method,source,target", [
+    ("telex", "Tooi đang hocj trên Google.", "Tôi đang học trên Google."),
+    ("vni", "To6i d9ang hoc5 tie6ng1 Vie6t5.", "Tôi đang học tiếng Việt."),
+])
+def test_conversion_copy_and_undo(page, method, source, target):
+    navigate(page, "editor")
+    field = page.locator("#editor-input")
+    field.fill(source)
+    page.select_option("#input-method", method)
+    page.click("#convert-text")
+    expect(field).to_have_value(target)
+    page.click("#editor-copy")
+    expect(page.locator("#editor-copy")).to_contain_text("Đã sao chép")
+    assert page.evaluate("navigator.clipboard.readText()") == target
+    page.click("#editor-undo")
+    expect(field).to_have_value(source)
+
+
+def test_replace_and_ignore_after_emoji(page):
+    navigate(page, "editor")
+    field = page.locator("#editor-input")
+    field.fill("😀 Tooi khoong hiêur gì heestt.")
+    page.click("#check-spelling")
+    expect(page.locator(".spelling-error")).to_have_count(4)
+    for _ in range(3):
+        page.locator(".replace-button").first.click()
+    page.locator(".ignore-button").click()
+    expect(field).to_have_value("😀 Tôi không hiểu gì heestt.")
+    expect(page.locator(".spelling-error")).to_have_count(0)
+
+
+def test_learn_selected_word(page):
+    navigate(page, "editor")
+    field = page.locator("#editor-input")
+    field.fill("vitypethunghiem")
+    field.press("ControlOrMeta+a")
+    page.click("#editor-learn")
+    expect(page.locator("#editor-status")).to_contain_text("Đã học thành công")
+    field.fill("vitypethungh")
+    expect(page.locator("#word-suggestions")).to_contain_text("vitypethunghiem")
+
+
+@pytest.mark.parametrize("width,height", [(390, 844), (768, 1024), (1366, 768)])
+def test_navigation_and_width(page, width, height):
+    page.set_viewport_size({"width": width, "height": height})
+    for mode, screen in [("guess", "level-selector"), ("fill", "level-selector"),
+                         ("editor", "editor-screen"), ("stats", "stats-screen"),
+                         ("home", "home-screen")]:
+        navigate(page, mode)
+        expect(page.locator("#" + screen)).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), mode
