@@ -26,10 +26,36 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-          python -m pip install pytest pytest-cov mypy matplotlib
+          python -m pip install pytest pytest-cov mypy matplotlib hypothesis mutmut
 
       - name: Run test suite with coverage
-        run: python -m pytest -v --cov=core --cov=service --cov-report=term-missing
+        run: python -m pytest -v --cov=core --cov=service --cov-branch --cov-report=term-missing --cov-fail-under=65
+
+      - name: Run mutation testing and report score
+        run: |
+          mutmut run
+          mutmut export-cicd-stats
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          stats = json.loads(Path(".mutmut-cache/mutmut-cicd-stats.json").read_text())
+          killed = stats["killed"]
+          survived = stats["survived"]
+          total = killed + survived
+          score = 0.0 if total == 0 else killed * 100 / total
+          print(f"Mutation score: {score:.1f}% ({killed}/{total} mutants killed)")
+          if (
+              total == 0
+              or score < 80
+              or stats["no_tests"]
+              or stats["suspicious"]
+              or stats["timeout"]
+              or stats["check_was_interrupted_by_user"]
+              or stats["segfault"]
+          ):
+              raise SystemExit("Mutation score is below 80% or mutation results are incomplete.")
+          PY
 
       - name: Check Python types with mypy
         run: python -m mypy --check-untyped-defs --follow-imports=skip core/automata.py
@@ -42,5 +68,9 @@ jobs:
 
       - name: Check Lean proof
         run: |
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' core/*.lean; then
+            echo "Lean proofs must not contain sorry or admit."
+            exit 1
+          fi
           lean --version
           lean core/syllable_proofs.lean
