@@ -4,6 +4,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from core.automata import VietnameseSyllableDFA
 from core.bktree import BKTree
 from core.error_gen import to_telex
 from core.levenshtein import levenshtein_fast
@@ -38,6 +39,7 @@ class SpellChecker:
         for phrase, freq in word_freq.items():
             for syllable in clean(phrase).split():
                 self.syllable_freq[syllable] += freq
+        self.dfa = VietnameseSyllableDFA()
         self.tree = BKTree()
         self.tree.extend(self.syllable_freq)
         self.use_ime = True   # False: chỉ dùng khoảng cách chỉnh sửa (để so sánh trước/sau)
@@ -79,11 +81,12 @@ class SpellChecker:
         found.sort(key=lambda w: (-self.syllable_freq[w], w))
         return found
 
-    def suggest(self, syllable: str, k: int = 3, max_dist: int | None = None) -> list[dict]:
+    def suggest(self, syllable: str, k: int = 3, max_dist: int | None = None,
+                *, check_structure: bool = False) -> list[dict]:
         s = clean(syllable)
         if not s or " " in s:
             return []
-        if s in self.syllable_freq:
+        if not check_structure and s in self.syllable_freq:
             return [{"word": s, "dist": 0, "freq": self.syllable_freq[s]}]
 
         tol = default_tolerance(s) if max_dist is None else max_dist
@@ -94,14 +97,38 @@ class SpellChecker:
         results = []
         if self.use_ime:
             for w in self.ime_candidates(s):
+                if check_structure and not self._valid_structure(w):
+                    continue
                 results.append({"word": w, "dist": levenshtein_fast(s, w),
                                 "freq": self.syllable_freq[w], "source": "ime"})
         seen = {r["word"] for r in results}
         for d, w in found:
+            if 0 <= k <= len(results):
+                break
+            if check_structure and (not d or not self._valid_structure(w)):
+                continue
             if w not in seen:
                 results.append({"word": w, "dist": d, "freq": self.syllable_freq[w],
                                 "source": "edit"})
         return results[:k]
+
+    def _valid_structure(self, word: str) -> bool:
+        # DFA hiện thiếu một số vần. Chỉ áp dụng ngoại lệ cho mục đã có từ điển.
+        if self.dfa.accepts(word):
+            return True
+        if word not in self.syllable_freq or not word.isalpha():
+            return False
+        if word in {"gửi", "ngửi", "chửi", "cửi", "gìn", "gíp", "tuýp"}:
+            return True
+        # Từ mượn viết liền như video, ôtô có nhiều cụm nguyên âm.
+        groups = 0
+        previous = False
+        for char in word:
+            vowel = char in self.dfa.vowels
+            if vowel and not previous:
+                groups += 1
+            previous = vowel
+        return groups > 1
 
     def check_text(self, text: str, k: int = 3) -> list[dict]:
         """Kiểm tra cả đoạn văn. Dấu câu, chữ số, khoảng trắng bị bỏ qua khi kiểm tra,
@@ -126,25 +153,26 @@ class SpellChecker:
                 continue  # chỉ có chữ số, không phải từ
             index += 1
             if syllable in self.syllable_freq:
-
-                # Giữ nguyên từ hợp lệ hoặc từ không chứa "oo"
-                if not self.use_ime or "oo" not in syllable or syllable in self.phrases:
+                if not syllable.isalpha():
+                    continue
+                check_ime = self.use_ime and "oo" in syllable and syllable not in self.phrases
+                if not check_ime and (self._valid_structure(syllable) or original.isupper()):
                     continue
 
-                # Kiểm tra cụm từ với từ đứng trước
+                # Giữ các thành tố trong cụm đã biết, ví dụ Chiềng Khoong, ka beo.
                 if pos and clean(text[tokens[pos - 1].start():m.end()]) in self.phrases:
                     continue
-
-                # Kiểm tra cụm từ với từ đứng sau
                 if pos + 1 < len(tokens) and clean(text[m.start():tokens[pos + 1].end()]) in self.phrases:
                     continue
 
-                # Thử giải mã Telex nếu không thuộc cụm từ hợp lệ
-                words = self.ime_candidates(syllable)[:k]
-
+                if check_ime:
+                    words = self.ime_candidates(syllable)[:k]
+                    if not words and self._valid_structure(syllable):
+                        continue
+                else:
+                    words = []
                 if not words:
-                    continue
-
+                    words = [o["word"] for o in self.suggest(syllable, k=k, check_structure=True)]
                 suggestions = [match_case(original, w) for w in words]
 
             elif any(ch.isdigit() for ch in syllable):
@@ -154,7 +182,7 @@ class SpellChecker:
                     continue  # mã, số hiệu như "mp3", "A12"
                 suggestions = [match_case(original, w) for w in words]
             else:
-                options = self.suggest(syllable, k=k)
+                options = self.suggest(syllable, k=k, check_structure=True)
                 suggestions = [match_case(original, o["word"]) for o in options]
             errors.append({
                 "index": index,
