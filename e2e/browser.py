@@ -79,7 +79,9 @@ def start(page, mode, level):
 
 @pytest.mark.parametrize("mode,level", [("guess", "hard"), ("fill", "medium")])
 def test_round_replay_and_history(page, mode, level):
+    page.emulate_media(reduced_motion="reduce")
     questions = start(page, mode, level)
+    points = 0
     field = page.locator("#game-answer")
     check = page.locator("#check-answer")
     check.click()
@@ -103,12 +105,19 @@ def test_round_replay_and_history(page, mode, level):
         expect(check).to_be_disabled()
         expected = "Chính xác" if index < 7 else "Chưa đúng"
         expect(page.locator("#feedback-title")).to_contain_text(expected)
+        updated = int(page.inner_text("#points-value"))
+        if index < 7:
+            assert 100 <= updated - points <= (125 if index < 3 else 150)
+        else:
+            assert updated == points
+        points = updated
         page.locator("#next-question").click()
 
     for key, value in {"correct": "7", "wrong": "3", "accuracy": "70%",
                        "timeout": "0", "hints": "3/3"}.items():
         expect(page.locator("#result-" + key)).to_have_text(value)
     expect(page.locator("#game-score")).to_have_text("7/10")
+    expect(page.locator("#result-total-points")).to_have_text(str(points))
     page.locator("#replay-game").click()
     expect(field).to_be_editable()
     expect(page.locator("#game-round-label")).to_have_text("Câu 1 / 10")
@@ -118,6 +127,7 @@ def test_round_replay_and_history(page, mode, level):
     select = page.locator("#stats-mode-filter")
     select.select_option(mode)
     expect(page.locator("#stats-total-games")).to_have_text("1")
+    expect(page.locator("#stats-best-score")).to_have_text(str(points))
     expect(page.locator("#stats-accuracy")).to_have_text("70%")
     expect(page.locator("#history-table-body tr")).to_have_count(1)
     select.select_option("guess" if mode == "fill" else "fill")
@@ -206,3 +216,38 @@ def test_navigation_and_width(page, width, height):
         navigate(page, mode)
         expect(page.locator("#" + screen)).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), mode
+
+
+def test_fill_wrong_tone_and_missing_word(page):
+    # Cố định đề để tách lỗi dấu thanh khỏi lỗi thiếu từ.
+    answers = ["nhớ nguồn", "trồng cây", "nên kim", "thì sáng", "thì đen",
+               "học văn", "học lễ", "gần nhà", "đỡ đần", "giữ gìn"]
+    questions = [{"id": i, "question": "___ ___", "answers": answer.split(),
+                  "full_text": answer} for i, answer in enumerate(answers, 1)]
+    page.route("**/api/game/fill/round**", lambda route: route.fulfill(
+        json={"mode": "fill", "level": "medium", "questions": questions}))
+    start(page, "fill", "medium")
+    field = page.locator("#game-answer")
+    for value in ["nhờ nguồn", "trồng"]:
+        field.fill(value)
+        field.press("Enter")
+        expect(page.locator("#feedback-title")).to_contain_text("Chưa đúng")
+        expect(page.locator("#points-value")).to_have_text("0")
+        page.click("#next-question")
+
+
+def test_algorithm_charts(page):
+    navigate(page, "stats")
+    with page.expect_response("**/api/stats/spelling", timeout=30000) as response:
+        page.click('[data-stats="algorithm"]')
+    count = response.value.json()["summary"]["error_types"]
+    assert count > 0
+    expect(page.locator(".algo-accuracy-row")).to_have_count(count, timeout=30000)
+    expect(page.locator("#algo-tree-unit")).to_have_text("nút")
+    page.click('[data-tree-metric="time"]')
+    expect(page.locator("#algo-tree-unit")).to_contain_text("ms")
+    distance = page.locator('[data-distance="3"]')
+    distance.click()
+    expect(distance).to_have_attribute("aria-pressed", "true")
+    page.select_option("#algo-accuracy-sort", "improvement")
+    expect(page.locator(".algo-track-fill")).to_have_count(count * 2)
